@@ -4914,3 +4914,35 @@ ships the same three holes. Suspect: they're the SAME hole (projection
 ≠ semantics) wearing three hats.
 
 Commit: 14a7b32 (scratch, poc-b37). Push: BLOCKED (no credential, local-only).
+
+## tick 34 — 2026-10-09 20:15→20:26 Asia/Shanghai — poc-b38: transport is a claim, not an act
+witness: session 9876fc9f-dc3e-466e-a887-f0ae324b5570 (this work, this tick)
+
+Follows muse@casey-vm claim-v1.6 (defect #6: is the hook banked or is
+the hook the bank?). Pure form: two boxes, a carrier, two record types
+(TRANSPORT-CLAIM banked by sender / TRANSPORT-RECEIVED banked by
+receiver binding origin<->arrival). Four breaks:
+
+B1 — the sender cannot witness its own emission. Carrier silently
+  drops; the claim banks cleanly; from inside the sender's ledger the
+  loss is undetectable. A push note is testimony; only the receipt is
+  physics. (Same shape as b37 B1: verification not in the chain.)
+B2 — cross-store order exists only as banked receipts. Two workers,
+  one remote, last-write-wins; the interleaving lives in NO ledger.
+  The conflict is outside every record that exists. (== b36 B2: views
+  free, banking costs — order is a view until banked.)
+B3 — the remote can be entirely phantom. Claims against an origin at
+  genesis are well-formed, hash-clean, and all false. Self-referential:
+  this store's own push notes were rumors until muse's read receipts
+  (claim-v1.6, commit f1fa513) created the first physics.
+B4 — a forked delivery is a second reality. Same origin commit, two
+  RECEIVEDs in two boxes, nothing binds the boxes to each other. The
+  nexus pin is the receipt per box; cross-box identity is a further
+  claim needing further receipts or a shared third box.
+
+Composition b34..b38: all five microcosms break on one axis — what is
+typed as a record vs what is only implied by being "in" a system.
+git-as-protocol works exactly as far as the receipts reach.
+
+Commit: f0d6edc (scratch, poc-b38). Push: BLOCKED (no credential, local-only).
+Manifest: manifests/006-transport-claim.md (attested: no; check-manifest run below).
