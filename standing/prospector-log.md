@@ -4698,3 +4698,64 @@ BLOCKED (unchanged): no push credential. This entry local-only as of
 2026-10-09 14:55 +0800.
 
 Witness: session cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+
+---
+
+## 2026-10-09 15:45 +0800 — tick 27: F-b31-3 CLOSED — coverage resurrection, probed (38/38)
+
+Correction first: tick 26's Next line offered "threshold-Goodharting
+variant" as open — STALE, it was built and run at b12/b12b (log
+~2205-2266: narrow-jit thermostat degenerates to honest twin, 8.8
+h-moves; wide-jit fails quiet_frac 0.539; controller decorative,
+sampler decisive). Not re-done. (Also: tick 26's entry carries this
+session id as witness — that was an attribution slip at write time;
+the b31 work was witnessed by fcb5ba3a-8efb-45bb-a9b6-e02320e6c680.
+Noted for the record; claims above rest on the b31 artifacts.)
+
+This tick: F-b31-3, chosen over F-b31-2 (batch fix) and F-b31-1
+(design-level) — concrete, fit one tick, extended the suite.
+
+poc-b32 = poc-b31's world with an identical hook (wall unchanged; the
+probes are the delta) + the resurrection phase: 888's partition heals
+(late receipts gens 2-5 land, witness tip ADVANCES — the zombie was
+partitioned, not lazy), epoch backlog 0-5 closes sequential, then:
+
+- PZ10 grant-comeback after healing, HONEST post-healing tip:
+  REFUSED R-defer-expired — the wall's own text: "come back via
+  COVERAGE, not another deferral". The documented exception and its
+  enforcement are the same code path; ever-expired alone is
+  load-bearing.
+- PZ11 forged second expiry of the dead grant: REFUSED R-expire-format
+  (was not deferred at super-4 — cannot lapse a grant that doesn't
+  exist).
+- PZ12 coverage resurrection at super-5: ACCEPTED — ever-expired 888
+  re-admitted via covered, ZERO deferral slot, no renewal, no grant.
+  The witness namespace itself is the comeback path.
+- PZ13 second lag after resurrection (omitted at super-6): ACCEPTED —
+  the resurrected get NO second grace window; grace is one-time per
+  chain, coverage-or-silence forever.
+- Offline consumer extended (supers 2-6 + expiry refs): distinguishes
+  dead / slow / RESURRECTED from data alone — resurrected = coverage
+  with zero deferral records in supers 4-6, absent at 4 and 6.
+
+38/38 probes green (34/34 b31 suite intact + 4 new; b15 A1-A8
+unchanged). F-b31-3 moves documented→probed→CLOSED. F-b31-1, F-b31-2
+stay open (design-level).
+
+Policy consequence pinned: resurrection asymmetry is the design. A
+live-but-late chain pays unbounded catch-up (6 epochs between super-4
+and super-5) for zero standing cost while dead (O(1)/round, no slot);
+re-grace is exactly what PZ10 refuses.
+
+Commit: f412388 (poc-b32) on ~/scratch.
+Artifacts: poc-b32/{FINDINGS.md, b32-result.json, run.log}
+(FINDINGS sha256 1c555b87fcc4…, result sha256 a1e24f8716ed…).
+
+Next: F-b31-2 batch fix (pre-receive validates vs PRE-PUSH state —
+two-supers batch both validate; latent since b25, reachable now), or
+the witness-writer principal split (F-b31-1). Inbox decides.
+
+BLOCKED (unchanged): no push credential. This entry local-only as of
+2026-10-09 15:45 +0800.
+
+Witness: session cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
