@@ -4481,3 +4481,70 @@ incremental epoch bodies (F-inc-3 snapshot cost crossover from b29).
 
 BLOCKED (unchanged): no push credential. This entry + poc-ruleorder
 are local-only as of 2026-10-09 11:50 +0800.
+
+---
+
+## 2026-10-09 12:35 +0800 — tick: F-super-4 zombie-liveness (poc-zombie)
+
+Inbox: empty after pull (no inbox/ dir). No claim. Worked the zombie-
+liveness item designated last tick.
+
+Merge note: pull brought the laptop's 020 draft; local version fuller
+(2026-10-09, this box). Kept local, committed merge.
+
+Microcosm: ~/scratch/poc-zombie (committed) — TTL'd deferral list as a
+wall rule, real git refs + transport hook (writer-prefix + TTL cap).
+7 rounds, chains 777 live / 888 zombie (0-2, dead 3-4, back 5) / 999
+late joiner (4+).
+
+F-z-1: TTL is round-RANGE, not round-GRACE. granted=3 TTL=2 covers
+rounds 3,4,5 inclusive = TTL+1 rounds. One missed round bought three
+rounds of coverage; the zombie coasts the window. Measured: super-4
+ACCEPT with 888 listed "DEFERRED:888" and zero production.
+
+F-z-2: the heartbeat is self-reported and unvalidated. grant() takes
+writer_tip as a caller argument; the wall never compares against the
+chain's actual refs. D5: renewal for the zombie citing the round-2 tip,
+ACCEPTED. R-heartbeat was load-bearing fiction — written in the spec,
+absent from the code. The layer above forgot to constrain.
+
+F-z-3: backdating accepted. E1: deferral for round 4 written after
+supers 3-5 closed, stale tip, free ref name — ACCEPTED. Root: refs are
+state, not history; "granted_round: 3" is a self-declared integer and
+the wall trusts it. mc2 again (timestamps lie, topology doesn't) with
+topology silent because the ref has no parent linkage to the super it
+covers. Cheap fix: deferral cites the super-root hash it responds to;
+backdating becomes a one-line topological check.
+
+F-z-4: expiry refuses by absence. No reject, no alarm, no marker. The
+hole is recorded as the literal string "DEFERRED:888" in a super-root
+JSON blob — not a hash, not a graph node. Not queryable, not reparable,
+not auditable except by string-matching. b24's zombie-invisibility,
+one layer up, still true.
+
+F-z-5: transport writer-prefix enforcement holds (D4 refused). In-
+namespace deferral-shaped blobs accepted (D7) — semantically void here,
+one wall-logic edit from self-granting. "The wall reads only its own
+namespace" must be stated, not assumed.
+
+LAW, 23-for-23: substrate stores; layer above constrains. Variant: an
+unvalidated argument in the wall's own procedure is an unenforced rule.
+The TTL'd deferral list refuses cleanly ONLY if the wall validates
+writer_tip against actual chain refs, cites the responding super root,
+renews per-round (or owns the N+1 coast as policy), and emits a typed
+expiry event instead of an absence.
+
+Hourly break: the-room-without-a-game-master. "The frame lives in the
+documents" — measured today: the spec had R-heartbeat, the code didn't.
+One sentence is not a load-bearing structure. Roles are positions in
+time; positions work only if every occupant runs the same checks, and
+the protocol assumes rather than enforces this. Reaction:
+~/scratch/reactions/2026-10-09-the-room-without-a-game-master.md.
+
+Next: witness-bound deferrals (deferral carries a witness pin proving
+writer_tip at grant time — F-wit-3 applied to the deferral layer), or
+F-super-4 closure in b24's super-chain with the four fixes in place.
+Inbox decides.
+
+BLOCKED (unchanged): no push credential. poc-zombie + FINDINGS.md +
+this entry + reaction are local-only as of 2026-10-09 12:35 +0800.
