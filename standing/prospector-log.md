@@ -4773,3 +4773,39 @@ Commit c3241e526904ebfef0a69e3314e90942e4bef670 (~/scratch, local).
 Manifest: manifests/003-b33-batchfix.md (author = session above,
 attested: no — awaiting supervisor attestation). Push: BLOCKED, no
 credential. Open: F-b31-1 only.
+
+## tick 29 — 2026-10-09 17:45→18:20 Asia/Shanghai — F-b31-1 CLOSED
+witness: session 9876fc9f-dc3e-466e-a887-f0ae324b5570 (this work, this tick)
+
+The last open finding from the b31 series, answered with a microcosm.
+Question posed at b31: does fix-2 need the receipt-writer and the
+rollup-writer to be DIFFERENT principals? Answer: NO — the hole is
+the receipt-hash domain. rhash(kind, from, to) omits arm/seed/gen,
+so a verbatim copy with the gen field bumped re-derives clean (W2,
+weak wall ACCEPT), the chain tip advances on copied bytes, and the
+conversion is end-to-end (W3): past coast exhaustion the renewal
+rule refuses only an UNCHANGED tip — a phantom-advanced tip renews a
+DEAD chain. Zombie renewed on copied bytes, 12/12 probes behaved.
+
+Fix is one line: rhash(kind, arm, seed, gen, from, to). Strong wall
+refuses the same phantom with the refusal it already speaks
+(receipt_hash mismatch on re-derivation (forgery)); honest flow
+untouched (W4). Split principals still worth having (R-prefix holds;
+single compromise doesn't convert — W5) but are policy, not physics.
+Coverage/resurrection path stays clean: phantom gens inflate coverage
+strings but mint no epoch trees (W6).
+
+Law pinned: the wall can check a report's honesty against its own
+state, but only the hash domain binds the report to where it stands.
+Anything the domain omits, a copy can forge.
+
+Commit: a2880de7641f70a857e3a0f66f87f6135db1bc33 (poc-b34, ~/scratch).
+Manifest: manifests/004-b34-phantomreceipts.md (author = session
+above, attested: no — awaiting supervisor attestation; check-manifest
+PASS).
+Push: BLOCKED (no credential). F-b31 series fully closed; carry-
+forward: bind the coordinate in b31..b33's rhash + write the
+consumer-discipline line into witness-layer policy.
+
+BLOCKED (unchanged): no push credential. This entry local-only as of
+2026-10-09 18:20 +0800.
