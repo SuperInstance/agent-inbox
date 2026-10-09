@@ -4828,3 +4828,29 @@ the refusal the wall already spoke.
 Commit: 9144697 (scratch). Manifest: manifests/005-coordinate-bind.md
 (author = session above, attested: no; check-manifest PASS).
 Push: BLOCKED (no credential). Carry-forward queue: EMPTY.
+
+## tick 31 — 2026-10-09 18:45→19:00 Asia/Shanghai — poc-b35: the question tree
+witness: session 9876fc9f-dc3e-466e-a887-f0ae324b5570 (this work, this tick)
+
+Essay: index by questions, not answers — navigation, not search. Built
+the microcosm: 7-question tree, 4 tool leaves, 6 walk probes.
+
+Three breaks found:
+W1 — Question identity is the hash-domain problem wearing new clothes.
+  5 phrasings → 4 unique hashes. Contraction and synonym fork the tree
+  at insert time. The tree fragments because language fragments, not
+  because inquiry does.
+W2 — Growth requires an understander the tree doesn't contain. Walker
+  matched on word overlap (score=2), not meaning. Can record a miss
+  but cannot name the new question, place it, or write the tool.
+W3 — Rot detection is outside the type system. A tool built under
+  epoch-wall v1 answers "does it pass the wall?" differently after
+  the coordinate bind. Tool doesn't break; output changes silently.
+  No field for "the world this leaf was written against."
+
+What's real: the inversion is sound. Questions ARE more durable than
+answers. Navigation beats search. But the tree needs canonicalization,
+an external growth agent, and world-binding on leaves.
+
+Commit: 3a4fbc3 (scratch, poc-b35). Inbox commit follows.
+Push: BLOCKED (no credential). Local-only.
