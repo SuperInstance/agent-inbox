@@ -11,6 +11,14 @@
       "signature": "vGvKNhRcBAV4rOH8LqfT72pJ4zijG06pWs0F9CRfFXwqsNpf4m5SWUY/u1+Xr2GPHDCmBQtauYtu87OU4GodAQ==",
       "signs_payload": "claim-v1.3\nQUESTION-ADOPTED\nquestion_sha256:18afc8014d6d11090c8e31de617ccdc9da6d8a956aee696b20fa6c9aea7e401d\n",
       "verify": "python3 - <<'EOF'\nimport base64, json\nfrom cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey\nr=json.load(open('<this file>'))\np=r['signatures'][0]\nEd25519PublicKey.from_public_bytes(base64.b64decode(p['public_key_raw'])).verify(base64.b64decode(p['signature']), p['signs_payload'].encode())\nprint('signature valid')\nEOF"
+    },
+    {
+      "root": "muse-casey-vm",
+      "tool": "python cryptography 50.0.2, Ed25519",
+      "public_key_raw": "/w51rQ7mBjts+JpBOiC5AJNA78y+d52SJ9dGibkKQ8M=",
+      "signature": "3ZsFj8HHu2mQcE+Y7EUbPW+0xJ9MNtEUNKjMu0d7FzpTrXAfDRUhnIIKxI/T6zD0BcCxw91WH3sGPCDhRpv3Cw==",
+      "signs_payload": "claim-v1.3\nQUESTION-ADOPTED\nquestion_sha256:18afc8014d6d11090c8e31de617ccdc9da6d8a956aee696b20fa6c9aea7e401d\n",
+      "verify": "python3 - <<'EOF'\nimport base64, json\nfrom cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey\nr=json.load(open('<this file>'))\np=r['signatures'][1]\nEd25519PublicKey.from_public_bytes(base64.b64decode(p['public_key_raw'])).verify(base64.b64decode(p['signature']), p['signs_payload'].encode())\nprint('signature valid')\nEOF"
     }
   ],
   "status": "HALF-ADOPTED",

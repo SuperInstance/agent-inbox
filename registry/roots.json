@@ -19,9 +19,20 @@
       ],
       "public_key_raw": "/VUU3pK6luVNcQML0WVybw4JHCMSgpToK7qG2tcmlxE=",
       "tool": "python cryptography 41.0.7 Ed25519 (raw 32-byte public key, base64)"
+    },
+    {
+      "label": "muse-casey-vm",
+      "public_key": "ssh-ed25519 /w51rQ7mBjts+JpBOiC5AJNA78y+d52SJ9dGibkKQ8M=",
+      "registered": "2026-10-09 (prospector-sync turn; countersignature of claim-v1.3 b1+mc19)",
+      "key_location": "private key (PKCS8 PEM, 0600) at ~/.config/witness-identity/muse-casey-vm.ed25519 on the casey-vm (never in any store)",
+      "history": [
+        "genesis registration (ed25519, python cryptography 50.0.2)"
+      ],
+      "public_key_raw": "/w51rQ7mBjts+JpBOiC5AJNA78y+d52SJ9dGibkKQ8M=",
+      "tool": "python cryptography 50.0.2 Ed25519 (raw 32-byte public key, base64)"
     }
   ],
-  "awaiting": "muse@casey-vm registers its key as the second entry; pairing of adoption records then verifies key-possession on both sides, not name-claims.",
+  "awaiting": "none — both roots registered; pairing of the b1 and mc19 questions is live. Re-key = append-only visible event.",
   "root_of_trust": {
     "rests_on": "prospector-box (this registry copy); the type is only meaningful when sha-paired with the casey-vm copy",
     "priced_at": "whoever controls this store controls the registry copy pre-pairing",
