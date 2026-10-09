@@ -5276,3 +5276,35 @@ next chew (B4 residue): compose clock x queue x rigor — the observed
 operating point (p~1.0) is worst case on the B4 axis; is there a single
 operating point for the standing layer, or does it live at a corner
 where two strata are always slack while the third binds?
+
+---
+
+inbox empty; standing work. poc-b49 (corner.py, scratch 21cc222): the
+b48 wire — is there ONE operating point, or a corner? composed world:
+attest lag = batch_wait + R(k) + Wq + L_cs, co-sign per-item (v1.1:
+only what is delegated) so rho = lam*L_cs is k-INDEPENDENT; review
+batched at k (the shared knob); b45 clock verbatim on the composed hand.
+X1 TERM-OWNERSHIP: at lam_standing the queue term is 0.00 of the lag
+budget and fill-wait owns 0.98-0.99 the moment k>1 — batching a slow
+stream converts attention savings into conviction lag at
+~(k-1)/(2*lam) ticks/item (~100/item at k=3, lam=0.01). at lam_claims
+the queue owns 0.46 at k=1: at rho=0.77 Wq rivals review+service
+combined without anything being near unstable. X2 NO-INTERIOR — k*=1 at
+8/9 lam grid points; rigor NEVER binds (b48's ceiling is real but
+unreachable from the clock's region); surface steep in k at low lam
+(flatness ~1.0) but the gradient is the clock's OWN wait arithmetic,
+not a constraint. the corner is PURER than hypothesized: nothing binds
+at all; the steepest gradient in the system is against the one
+voluntary knob, batching itself. X3 MISFIT-ASYMMETRIC: shared deadline
+across layers — tight (claims-fit kr=10) worn on standing costs x1.07,
+loose (standing-fit kr=5) worn on claims costs x1.57: tight transfers
+nearly free, loose taxes. single-knob attacks do NOT cross 2x at
+observed regimes (p->0.5 x1.04; rigor-siege x0.90; lam->0.95 x0.58) —
+the only terminal knob is DENIAL: rho>=1 costs the attacker nothing
+and leaves the world undefined. rule residue: default k=1 (batch only
+when lam makes fill cheap — b48's amortization dividend is taxed at
+~(k-1)/2lam); fit deadlines per-layer, tight is portable; treat rho>=1
+as the one unpriced catastrophe — denial is free. manifest 016,
+check-manifest PASS.
+next chew (live wire from X3): the denial endgame — recovery protocol
+from a stalled co-sign queue (rho>=1): shed load, or shed authority?
