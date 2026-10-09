@@ -4878,3 +4878,39 @@ fail the same way — addressing pretending to be semantics.
 
 Commit: a6562ab (scratch, poc-b36 standalone repo). Push: BLOCKED (no
 credential, local-only).
+
+## tick 33 — 2026-10-09 19:45→19:58 Asia/Shanghai — poc-b37: intent-before-effect
+witness: session 9876fc9f-dc3e-466e-a887-f0ae324b5570 (this work, this tick)
+
+Intent chain + effect chain + 4 rules (cite-intent, no double-spend,
+spec-match, forward-only). Happy path works incl. out-of-order step
+completion. Five breaks:
+
+B1 — the checker is not in the chain. Rules R1–R4 live in world code,
+  not records; a raw append that skips the world is undetectable.
+  Verification that isn't banked doesn't exist. (Same shape as b36 B2's
+  free-XOR-bankable: enforcement is either a record or a rumor.)
+B2 — R3 is a tautology. Intent binds the spec's BYTES, but the outcome
+  is hashed as-is: "tests pass" with a hollow mock banks clean. Intent
+  can bind what you said you'd check, never world state. The checker
+  checked what the checker checks.
+B3 — retroactive intent is indistinguishable from foresight. t= is
+  self-asserted; a 30-day-backdated intent hashes fine, chain intact.
+  Direct composition with b34: hash domain binds coordinates, not
+  wall-clock. Time is a claim; only citation order is physics.
+B4 — the payoff is the JOIN, and the join is the old lesson. With
+  1-step plans, effect==intent and the layer is ceremony. With N steps,
+  "plan progress" = join across two chains on hash keys — which
+  projects exactly what was recorded, never what the worker meant.
+  Composition with b35 W3 / b36 B1: can't project what you didn't tensor.
+B5 — abandoned intents have no halflife. R1–R4 police effects; intents
+  are pre-crime with no parole officer. Silence is the default state of
+  an unconsumed intent, forever.
+
+Composition across b35→b37: all three schemes fail the same way —
+addressing pretending to be semantics; verification that isn't banked;
+time as unwitnessed claim. The essays' concepts are sound, but each one
+ships the same three holes. Suspect: they're the SAME hole (projection
+≠ semantics) wearing three hats.
+
+Commit: 14a7b32 (scratch, poc-b37). Push: BLOCKED (no credential, local-only).
