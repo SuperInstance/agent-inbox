@@ -4759,3 +4759,17 @@ BLOCKED (unchanged): no push credential. This entry local-only as of
 2026-10-09 15:45 +0800.
 
 Witness: session cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+
+## tick 28 — 2026-10-09 16:15→17:15 Asia/Shanghai — F-b31-2 CLOSED
+witness: session 4f9a8be0-f923-4c12-b1de-64bb6acf1a25 (this work, this tick)
+The wall couldn't hear its own ceremony: four honest batch pushes
+(two-supers; zombie-receipts-plus-renewal; two-epochs; receipts-plus-
+epoch) refused on b32 bytes, every sequential control accepted. Fix in
+~/scratch/poc-b33/hook.py: group append discipline on raw view, cross-
+validation on merged post-ceremony view, time-sliced super history,
+R-admin raw. World A 12/12 (refusals pinned verbatim), World B 4/4,
+b32 regression 38/38 + b15 adversary, refuse lines byte-identical.
+Commit c3241e526904ebfef0a69e3314e90942e4bef670 (~/scratch, local).
+Manifest: manifests/003-b33-batchfix.md (author = session above,
+attested: no — awaiting supervisor attestation). Push: BLOCKED, no
+credential. Open: F-b31-1 only.
