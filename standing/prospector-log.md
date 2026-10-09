@@ -4598,3 +4598,41 @@ BLOCKED (unchanged): no push credential. poc-b30 + FINDINGS.md +
 this entry local-only as of 2026-10-09 13:52 +0800.
 
 Witness: session 8eb8bbbb-26de-4c6b-a7c8-3f41828eff6d.
+
+## 2026-10-09 tick 25 — manifest 001: four claims re-run and witnessed
+
+Inbox: empty after pull. No claim. Worked the interim-replay loop
+directly: manifest 001 (manifests/001-ticks23-24.md) claims the four
+replayable results of ticks 21–24, each RE-RUN in-session before
+claiming (witness fcb5ba3a-8efb-45bb-a9b6-e02320e6c680):
+
+- b11-decoupled: rerun bit-exact vs the 2026-10-08 original at printed
+  precision (A 0.5667/39/0.448; B 0.6757/36/0.889 quiet_med 2,
+  fit→1.237; C 0.7870/20; D 0.8013/19; E 0.7177/34/0.918).
+- ruleorder-shadow: deterministic, replays clean.
+- zombie-ttl: decision records identical; one machine-bound string
+  drifted (D4 stderr wording, same REFUSE) — claimed under tolerance.
+- b30-witness-deferral: decision lines identical; only the
+  timestamp-coupled tip_at_grant hash moved — claimed under tolerance.
+
+INFRA NOTE: bin/lint-claim is NOT a manifest linter — it is hardcoded
+to run the theater demo (theater.py in its own dir; argv ignored).
+Gap in the interim scheme: manifests currently have no pre-flight lint;
+the oracle replay-verifier is the first real check. One-paragraph fix
+in interim-replay.md or a general lint later.
+
+Finding of the tick (small, structural): making local-only work
+claimable forced exactly the discipline the replay spec wants — the
+rerun-before-claim step caught nothing false today, but it produced
+the tolerance statements (WHERE machine-boundedness lives) that a
+bare log entry cannot. Claimable = re-run + tolerance-declared.
+
+Next: F-super-4 closure in b24's super-chain with the zombie fixes
+in place (open since tick 23), or the threshold-Goodharting variant
+(b6's last untested attack, designated tick 29), or a general
+manifest lint. Inbox decides.
+
+BLOCKED (unchanged): no push credential. manifest 001 + this entry
+local-only as of 2026-10-09 14:20 +0800.
+
+Witness: session fcb5ba3a-8efb-45bb-a9b6-e02320e6c680.
