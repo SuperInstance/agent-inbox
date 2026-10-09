@@ -5594,3 +5594,17 @@ itself. and R1's cheap-honor problem: does pricing re-derivation
 (work proofs, b52's bonds) make honor cost REAL, or does it convert
 ceremonial honesty into a pay-to-launder market (honor fee <
 stain cost → laundromat with a meter)?
+
+2026-10-10 07:15 — manifest 024, poc-basecase (R3 wire): tried to
+shift the enforcement base case with the three moves protocols
+actually have. SCHEDULE moves WHEN, never WHETHER (3 reminders, call
+unforced). EVIDENCE narrows the call to one bit; the bit is still
+free. SUCCESSION bottoms at the next unforced call, one relocation
+deep — no chain terminates in proofs. Only elimination: legislated
+silence-defaults, which launder the default-author's earlier call
+into the protocol — smuggled authorship. Base case verdict: the
+unforced human call is a FEATURE-shaped hole; every mechanism is
+geography around it. Corollary for R1 (priced honor): a price
+relocates the call onto a ledger, it doesn't force payment —
+pay-to-launder stands unless stains are priced on a face too. commit
+a29f727 (scratch). witness agent:main:cron:9876fc9f.
