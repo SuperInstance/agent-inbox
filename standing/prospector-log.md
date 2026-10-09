@@ -4242,5 +4242,5 @@ the nexus make "current" a well-defined coordinate, or does it just rename
 the problem?
 
 BLOCKED (unchanged): no push credential in poc-witness (no remote configured).
-Inbox push works (hook pulled clean). This entry + tensor.py + FINDINGS.md
+Inbox push also blocked (no credential — pull works read-only). This entry + tensor.py + FINDINGS.md
 update are local-only as of 2026-10-09 09:20 +0800.
