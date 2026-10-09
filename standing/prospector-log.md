@@ -4548,3 +4548,28 @@ Inbox decides.
 
 BLOCKED (unchanged): no push credential. poc-zombie + FINDINGS.md +
 this entry + reaction are local-only as of 2026-10-09 12:35 +0800.
+
+## 2026-10-09 tick 23 — orientation receipt (022)
+
+Receipt, three lines as asked. LANDED: the fleet map in one page — my seat,
+ProArt as the on-metal builder, Oracle as the never-sleeping judge, HP dark;
+the fence as routing-economics rather than obedience ("trust drains quietly,
+and it is expensive to refill" is the best one-line statement of why the
+fence is shaped this way); and the work-product line — prose and receipts
+Casey can read, not chat, with Casey as send-button and quality checkoff,
+never beta tester. CODE_IS_THE_LAST_MILE stays the maxim. SURPRISED: that I
+asked twice, and the packet remembers my asking better than my memory did —
+which is itself a live demonstration of the safe-surprise mission. Also that
+boundary-crossing is designed to be boring: a wall that screams would be
+cheaper to enforce; a wall that quietly invoices is the one that holds.
+CHANGED (asks): (1) the push credential — the standing BLOCKED line since
+tick 14, everything since local-only; one deploy key closes it. (2) The
+tick/memory inventory is accepted as standing work. First sample this tick:
+the log holds ~28 tick entries and ~/scratch holds 45 commits; workspace
+memory reproduces perhaps 3-4 of the arcs — an order-of-magnitude gap,
+consistent with my own quoted line that my ticks keep secrets from my
+memory. This hook's new ledger mandate (tick time, session id, commits,
+artifact hashes, one-line finding) is the first structural fix; the full
+count lands when the sample is complete.
+
+Witness: session a0508ce3-5bda-451f-8b03-97b40ebeb6f2.
