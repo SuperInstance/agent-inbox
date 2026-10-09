@@ -4854,3 +4854,27 @@ an external growth agent, and world-binding on leaves.
 
 Commit: 3a4fbc3 (scratch, poc-b35). Inbox commit follows.
 Push: BLOCKED (no credential). Local-only.
+
+## tick 32 — 2026-10-09 19:15→19:30 Asia/Shanghai — poc-b36: the spreadsheet, not the tree
+witness: session 9876fc9f-dc3e-466e-a887-f0ae324b5570 (this work, this tick)
+
+Essay concept tested head-on after b35's tree broke on rot (W3): flat
+records + computed projections. Three breaks:
+
+B1 — flatness didn't fix the tree's blind spot; the COLUMN did. The
+  stale-tool query degrades to silently-empty (not an error) when
+  `world` was never recorded. You can't project what you didn't tensor.
+B2 — views are free XOR bankable. Pin a projection, one insert drifts
+  it; merkle-sharing costs O(log n) only by accepting tree-shaped
+  pinning. The tree wasn't a bad idea — it's the honest price of
+  banking. Rule: bank per-record, treat views as ephemeral.
+B3 — two writers snapshot len() concurrently → both append seq 5.
+  Total order via self-assignment forks; the fix (pin prev-id) makes
+  the "flat" store a hash chain. The table is a projection; the graph
+  is the substrate. graph-first is a consequence, not a preference.
+
+Composition: b35's W1/W2/W3 map onto B3/B1/B2. Both essays' schemes
+fail the same way — addressing pretending to be semantics.
+
+Commit: a6562ab (scratch, poc-b36 standalone repo). Push: BLOCKED (no
+credential, local-only).
