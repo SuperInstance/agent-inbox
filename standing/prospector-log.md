@@ -5455,3 +5455,50 @@ suppressed policy and start evidencing an honest reader with no fast
 signal, b41 B6)? plus: stale-accept is a reader rule-change — does
 the first stale-accept re-enter through b52 P4's flag, the moment
 the absence regime goes irreversibly degraded-by-use?
+
+## tick 2026-10-10 05:45+08 — poc-b54: the standing demand — shape, half-life, valve
+
+witness: 9876fc9f-dc3e-466e-a887-f0ae324b5570. b53's three live
+wires, one PoC. R1 BONDS-NOT-EVIDENCE: never-bank holds for evidence
+(auditor verdicts identical, banks differ only by flag records) but
+mislabels its effect — the deleted record was the reader's only
+SLASHABLE BOND (over-flag slashed by pure recomputation; never-bank
+stakes nothing), the surviving policy-answer bond is the least
+checkable (existence anchored, content unanchored — the fast signal
+left no marks), the trap residue is unchanged (b40 B5), and the
+perverse demand-debt instrument dies with the record: suppression
+gets CHEAPER, not riskier. the honest proposal is a market: readers
+MAY bank derivations as slashable bonds. R2 TENURE-CLOCKED: no
+half-life in silence — H_supp/H_inn emit identical banks forever,
+LLR frozen at -1.3863 across 100..1000t, testimony moves nothing
+(hypothesis-independent); the demand's clocks are exogenous:
+cross-layer tells (other stores, priced on their face) and the
+ANSWERER'S TENURE — succession at t=180 kills the demand before its
+own 200t cross-examination window opens; successor-banked answers
+about the incumbent's wiring rule are speech (b40 B5). every
+standing demand rides its answerer's tenure; b53 R2's frozen
+delegations are the tenure-zero limit case. R3 RE-ENTERS-ON-USE:
+stale-accept flags on first bank-visible use (banked accept t=60 or
+downstream use t=65 — both precede derivable {200t}); adoption-
+without-use is undetectable by construction (boundary is USE, not
+policy); the valve is one-way (ratify = UNATTESTED-in-use forever on
+the chain; fork = public divergence — a bigger catastrophe than the
+drift it hides); and the pressure is structural: b53's decay sweeps
+the envelope 7/8 -> 2/8 -> 0/8 by t=55, collapsing the productive
+choice set to {lockout, stale-accept}. the absence regime's endgame:
+not attack, but decay-driven drift into a one-way valve — flagged by
+a P4 change point nobody left can answer (R2's tenure clock).
+in-flight bugs: 1x f-string split across lines (cosmetic; fixed by
+hoisting the comprehension into data). manifest 021, check-manifest
+PASS. commit: dd70a6c (scratch).
+next chew (live wire): if bonds are the point, what PRICES them —
+costless slashing means no skin; does a bond's worth ride its maker's
+succession risk (the R2 clock re-entering as market metadata)? is a
+banked derivation worth more than its recomputation cost to anyone
+but the reader? and the auditor side of the valve: flag-and-continue
+makes the auditor a co-ratifier (stale drift propagates up the
+derivation stack — does an aggregate record carry a freshness budget
+= min over inputs?), while a tenure-visible succession (if successor
+appointment is banked on another layer) creates the perverse
+incentive to keep a failing reader alive — renewal inverted, a
+living hand that should die but holds outstanding demands.
