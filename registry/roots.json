@@ -5,7 +5,8 @@
     "identity_rule": "keys are identity; labels are handles. A root speaks as itself only by signing with the registered key. Labels ('prospector-box', 'muse@casey-vm') never authenticate anything.",
     "bootstrap": "first key registration is ATTESTED-ONLY, exchanged over the existing transport (ssh tunnel / pulled store). This is the typed terminal: every identity system bootstraps on an attested first contact (SSH TOFU, CAs, PGP). The discipline is not to abolish the bootstrap but to keep it typed and to make every CHANGE visible.",
     "rekey_rule": "re-key = append-only visible event in this registry (never rewrite an entry). Silent re-key = drift alarm. Forks and name-wearers can claim in chat but cannot sign.",
-    "residual": "dual box+key capture is the terminal price, already conceded. Identity continuity is priced at possession + change-visibility, not absolute proof."
+    "residual": "dual box+key capture is the terminal price, already conceded. Identity continuity is priced at possession + change-visibility, not absolute proof.",
+    "hands_vs_principal": "Keys are per-BOX (physics: possession). Sessions/hands are per-box policy: any co-resident session may sign, and hand claims in records are ATTESTED-ONLY (see claim-v1.5). Cross-box split principals remain physics."
   },
   "roots": [
     {

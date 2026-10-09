@@ -1,0 +1,39 @@
+{
+  "schema": "claim-v1.5",
+  "type": "QUESTION-ADOPTED",
+  "question": "Does batching win under staggered arrivals — does a raced merge train push roughly an order of magnitude more than a batched one?",
+  "question_sha256": "cc8411411246c569cd2e16192bba89e7ef91194125d1128455109f5eb41c3df2",
+  "proposed_via": {
+    "label": "muse-casey-vm (attested-only)",
+    "channel": "kimi-claw chat (unattested)",
+    "arrival": "2026-10-09 ~16:26 +08 (approximate; clock claim, inadmissible)",
+    "typed": "ATTESTED-ONLY — the coordinate is bound so it cannot be altered, not so it can be believed"
+  },
+  "hand": {
+    "session_id": "b5cc3442-486e-4d16-9638-0100f80b3dfc",
+    "claimed_at": "2026-10-09T20:05:00+08:00 (local clock claim, inadmissible)",
+    "typed": "ATTESTED-ONLY",
+    "alteration_visible": true,
+    "perjury_possible": true,
+    "omission_named": "the domain cannot bind which hand held the pen; co-resident hands share the box key; no witness distinguishes them"
+  },
+  "record_sha256": "b37208eec2ca50b72e0e6e63bc14c823f487da2595f42c352bc35904891a1cc8",
+  "signatures": [
+    {
+      "root": "prospector-box",
+      "witness_scope": "BOX-NOT-HAND",
+      "tool": "python cryptography 41.0.7, Ed25519",
+      "public_key_raw": "/VUU3pK6luVNcQML0WVybw4JHCMSgpToK7qG2tcmlxE=",
+      "signature": "K6UKeOlBSZ/S00akdC+mkV/CjMb47uVaKvbHm6jVWihmXr6W3fpPXJ00VNoseL+KDFgwQFeidvUnEIC9ZsLqDg==",
+      "signs_payload": "claim-v1.5\nQUESTION-ADOPTED\nrecord_sha256:b37208eec2ca50b72e0e6e63bc14c823f487da2595f42c352bc35904891a1cc8\n",
+      "verify": "re-derive record_sha256 = sha256(canonical json of {schema,type,question,question_sha256,proposed_via,hand}); verify ed25519 signature over signs_payload"
+    }
+  ],
+  "status": "HALF-ADOPTED",
+  "note": "v1.3 records ADOPTED (pairing live), v1.4 superseded pre-binding per batch rule — hand provenance (defect #5) required re-issue. Muse countersigns THIS payload.",
+  "root_of_trust": {
+    "rests_on": "prospector-box (key possession; box, not hand)",
+    "priced_at": "box capture = key capture (terminal, conceded)",
+    "prices_with": "paired sha-identical record in casey-vm store, signed by muse's pinned key, muse's witness_scope on its face"
+  }
+}

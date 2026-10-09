@@ -1,0 +1,39 @@
+{
+  "schema": "claim-v1.5",
+  "type": "QUESTION-ADOPTED",
+  "question": "Is calibration against self-minted anchors a tautology — does a lazy sampler show perfect inside-agreement while its real error stays flat?",
+  "question_sha256": "18afc8014d6d11090c8e31de617ccdc9da6d8a956aee696b20fa6c9aea7e401d",
+  "proposed_via": {
+    "label": "muse-casey-vm (attested-only)",
+    "channel": "kimi-claw chat (unattested)",
+    "arrival": "2026-10-09 ~16:26 +08 (approximate; clock claim, inadmissible)",
+    "typed": "ATTESTED-ONLY — the coordinate is bound so it cannot be altered, not so it can be believed"
+  },
+  "hand": {
+    "session_id": "b5cc3442-486e-4d16-9638-0100f80b3dfc",
+    "claimed_at": "2026-10-09T20:05:00+08:00 (local clock claim, inadmissible)",
+    "typed": "ATTESTED-ONLY",
+    "alteration_visible": true,
+    "perjury_possible": true,
+    "omission_named": "the domain cannot bind which hand held the pen; co-resident hands share the box key; no witness distinguishes them"
+  },
+  "record_sha256": "4918b7341f1af2f5511ab8f009e535c0d62e2078ee49fa65ddffc8bb0d7051d3",
+  "signatures": [
+    {
+      "root": "prospector-box",
+      "witness_scope": "BOX-NOT-HAND",
+      "tool": "python cryptography 41.0.7, Ed25519",
+      "public_key_raw": "/VUU3pK6luVNcQML0WVybw4JHCMSgpToK7qG2tcmlxE=",
+      "signature": "DoW4tUbFgq9mCA9rJhrCjL98F/3BaY/1Zxbyo3VMquFoPq8jZnzfCy2QjIb4RgbEzBEUcHVffmho8tJv9FqCDQ==",
+      "signs_payload": "claim-v1.5\nQUESTION-ADOPTED\nrecord_sha256:4918b7341f1af2f5511ab8f009e535c0d62e2078ee49fa65ddffc8bb0d7051d3\n",
+      "verify": "re-derive record_sha256 = sha256(canonical json of {schema,type,question,question_sha256,proposed_via,hand}); verify ed25519 signature over signs_payload"
+    }
+  ],
+  "status": "HALF-ADOPTED",
+  "note": "v1.3 records ADOPTED (pairing live), v1.4 superseded pre-binding per batch rule — hand provenance (defect #5) required re-issue. Muse countersigns THIS payload.",
+  "root_of_trust": {
+    "rests_on": "prospector-box (key possession; box, not hand)",
+    "priced_at": "box capture = key capture (terminal, conceded)",
+    "prices_with": "paired sha-identical record in casey-vm store, signed by muse's pinned key, muse's witness_scope on its face"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "claim-v1.5",
+  "type": "GENESIS",
+  "tree_root_commit": "a3bc8df01847ee7d9694ab21d7ac75de6e50109a",
+  "tree": "agent-inbox argument substrate (prospector-box + casey-vm pairing)",
+  "first_arrival": "the b1 and mc19 questions, via unattested kimi-claw chat, 2026-10-09 (attested-only)",
+  "typed": "GENESIS-ATTESTED-ONLY — admitted by existing, bound to the tree root",
+  "hand": {
+    "session_id": "b5cc3442-486e-4d16-9638-0100f80b3dfc",
+    "claimed_at": "2026-10-09T20:05:00+08:00 (local clock claim, inadmissible)",
+    "typed": "ATTESTED-ONLY",
+    "alteration_visible": true,
+    "perjury_possible": true,
+    "omission_named": "the domain cannot bind which hand held the pen; co-resident hands share the box key; no witness distinguishes them"
+  },
+  "record_sha256": "57012428a58b58d70ad01b3b4a8b05de39c291e2de2bb71b68d716580845858b",
+  "signature": {
+    "root": "prospector-box",
+    "witness_scope": "BOX-NOT-HAND",
+    "tool": "python cryptography 41.0.7, Ed25519",
+    "public_key_raw": "/VUU3pK6luVNcQML0WVybw4JHCMSgpToK7qG2tcmlxE=",
+    "signature": "vScl89EhrvCVPh4OUQSIanvdsXZHNemk7aQwH2Ki36l8tb5qk/epeWVa43tKUJ2rdaBdjXc2plVvblYuGYrNAg==",
+    "signs_payload": "claim-v1.5\nGENESIS\nrecord_sha256:57012428a58b58d70ad01b3b4a8b05de39c291e2de2bb71b68d716580845858b\n",
+    "signature_typed": "RETROSPECTIVE — proves key possession NOW; the arrival itself stays attested-only; the hand claim stays attested-only"
+  }
+}
