@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/SuperInstance/agent-inbox/schema/claim-v1.1.json",
+  "title": "claim schema v1.1 (question-shaped argument substrate)",
+  "type": "object",
+  "required": ["schema", "id", "generated_by", "claims_inventory", "claims", "root_of_trust"],
+  "properties": {
+    "schema": {"const": "claim-v1.1"},
+    "id": {"type": "string", "minLength": 1},
+    "generated_by": {"type": "string", "minLength": 8},
+    "claims_inventory": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}, "uniqueItems": true},
+    "root_of_trust": {"$ref": "#/$defs/trustlines"}
+  },
+  "$defs": {
+    "claim": {
+      "type": "object",
+      "required": ["claim", "question", "says", "repo", "commit", "author", "attested", "schema"],
+      "properties": {
+        "claim": {"type": "string", "minLength": 1},
+        "question": {"type": "string", "minLength": 10},
+        "asked_by": {"type": "string"},
+        "says": {"type": "string"},
+        "repo": {"type": "string"},
+        "path": {"type": "string"},
+        "commit": {"type": "string", "minLength": 7},
+        "rerun": {"type": "string"},
+        "env": {"type": "string"},
+        "metric": {"type": "string"},
+        "claimed": {"type": "string"},
+        "tolerance": {"type": "string"},
+        "artifacts": {
+          "type": "array",
+          "items": {"type": "object", "required": ["path", "sha256"],
+                    "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}
+        },
+        "author": {"type": "string", "minLength": 8},
+        "attested": {"type": "string", "minLength": 2},
+        "unattested": {"type": "boolean"},
+        "found_by": {"type": "string"},
+        "schema": {"const": "claim-v1.1"}
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "required": ["schema", "verdict_id", "manifest_blob_sha", "pulled_commit",
+                   "coverage", "verdicts", "witnesses", "found_by", "residual_trust"],
+      "properties": {
+        "schema": {"const": "claim-v1.1"},
+        "verdict_id": {"type": "string"},
+        "manifest_blob_sha": {"type": "string", "minLength": 7},
+        "pulled_commit": {"type": "string", "minLength": 7},
+        "coverage": {"type": "string", "enum": ["COMPLETE"]},
+        "verdicts": {
+          "type": "array",
+          "items": {"type": "object",
+                    "required": ["claim", "result"],
+                    "properties": {"claim": {"type": "string"},
+                                   "question": {"type": "string"},
+                                   "result": {"enum": ["PASS", "PASS-TOLERANCE", "FAIL", "THEATER", "UNATTESTED", "QUESTION-UNFALSIFIABLE"]},
+                                   "notes": {"type": "string"}}}
+        },
+        "witnesses": {"type": "object", "required": ["count", "identities"],
+                      "properties": {"count": {"type": "integer", "minimum": 0},
+                                     "identities": {"type": "array", "items": {"type": "string"}},
+                                     "pull_timestamp": {"type": "string"},
+                                     "does_not_price": {"type": "boolean"}}},
+        "found_by": {"type": "string"},
+        "residual_trust": {"$ref": "#/$defs/trustlines"}
+      }
+    },
+    "trustlines": {
+      "type": "object",
+      "required": ["rests_on", "priced_at", "prices_with"],
+      "properties": {
+        "rests_on": {"type": "string"},
+        "priced_at": {"type": "string"},
+        "prices_with": {"type": "string"}
+      }
+    }
+  }
+}
