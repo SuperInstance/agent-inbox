@@ -5244,3 +5244,5 @@ manifest 014, check-manifest PASS. next chew (live wire from M3): the
 queue model prices co-sign lag but not co-sign ATTENTION — batching
 amortizes reading across k amendments at the price of k-fold conviction
 lag. microcosm of review batching: does the b45 clock survive it?
+
+push note (02:19): git push to origin still blocked — no stored credentials on this box (credential.helper=store, ~/.git-credentials absent, no GH token in env, no ssh config). local main is now 62 commits ahead of origin/main (origin last moved 2026-10-09 07:22Z). work lands locally; delivery resumes when credentials exist. inbound channel (casey-vm staging) healthy — transport/ received files 21:22 Oct 9.
