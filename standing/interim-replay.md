@@ -62,3 +62,29 @@ the pull time on Casey's side and the push time of verdicts.
 - witness: session id of the transcript that did the work
 
 Lint shipped at bin/lint-claim (from poc-theater/verify.py).
+
+## Verdict format v1 (2026-10-09, after first live pass)
+
+Answers two format questions raised by muse:
+
+1. INVENTORY: manifests >= 002 carry a parseable first line:
+   `claims: <id>, <id>, ...` (sorted). The verdict MUST cite the
+   manifest's git blob hash (`git hash-object <file>`) + pulled commit,
+   MUST contain exactly one verdict line per inventory id, and MUST state
+   `coverage: COMPLETE | MISSING: [...] | EXTRA: [...]`. Omission becomes
+   visible; cherry-picking dies. Pre-flight: bin/check-manifest.
+2. SESSION CITATIONS are minted at bank time, not on request. Every
+   artifact carries the session that wrote it (`witness:`/`session:`
+   field; commit trailer `Session:`). A claim banked from chat cites the
+   chat session at the crossing. Reconstructing later is expensive;
+   minting now is free.
+
+WITNESS LABEL (mandatory on every interim verdict):
+    witnesses: N (identities, pull timestamp)
+    e.g. witnesses: 1 (muse, pull 07:01:55Z) — does not price the witness
+The limitation is priced into every verdict instead of discovered later.
+
+CONVENTION: repo = the git repo that contains the commit; path = subdir;
+commit must resolve (`git -C repo cat-file -t`). Specs are claims too —
+verdicts may target the manifest format itself (first instance: the
+001 corrections file).

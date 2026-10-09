@@ -1,0 +1,26 @@
+#!/bin/bash
+# check-manifest <manifest.md> — make the claim inventory checkable.
+# Validates: (a) `claims:` inventory line == '## claim:' headers present;
+# (b) every claim's commit resolves in its named repo;
+# (c) the rerun's script exists at repo[/path].
+# Exit 0 iff all pass. Prints one line per claim + summary.
+set -u
+M="${1:-}"; [ -f "$M" ] || { echo "usage: check-manifest <manifest.md>" >&2; exit 2; }
+SCRATCH="${SCRATCH_DIR:-$HOME/scratch}"
+
+inv="$(grep -m1 '^claims:' "$M" | sed 's/^claims:[[:space:]]*//' | tr ',' '\n' | sed 's/^ *//; s/ *$//' | sort -u)"
+hdrs="$(grep '^## claim:' "$M" | sed 's/^## claim:[[:space:]]*//' | sort -u)"
+if [ "$inv" = "$hdrs" ]; then echo "INVENTORY: OK ($(echo "$inv" | wc -l | tr -d ' ') claims)"
+else echo "INVENTORY: MISMATCH"; echo "-- claims: line --"; echo "$inv"; echo "-- headers --"; echo "$hdrs"; fail=1; fi
+
+fail=0
+awk '/^## claim:/{c=$3} /^repo:/{r=$2} /^path:/{p=$2} /^commit:/{h=$2} /^rerun:/{print c"|"r"|"p"|"h"|"$0}' "$M" |
+while IFS='|' read -r c r p h rerunline; do
+  [ -n "$c" ] || continue
+  repo="$SCRATCH"; case "$r" in /*) repo="$r";; scratch/*) repo="$HOME/${r#scratch/}";; scratch) repo="$SCRATCH";; esac
+  if ! git -C "$repo" cat-file -t "$h" >/dev/null 2>&1; then echo "$c: COMMIT MISS ($h not in $repo)"; fail=1; continue; fi
+  script="$(echo "$rerunline" | sed 's/^rerun:[[:space:]]*//' | awk '{print $1}')"
+  [ -f "$repo/${p:+$p/}$script" ] || { echo "$c: RERUN FILE MISS ($script)"; fail=1; continue; }
+  echo "$c: OK"
+done
+exit $fail
