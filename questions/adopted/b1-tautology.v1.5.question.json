@@ -27,9 +27,28 @@
       "signature": "DoW4tUbFgq9mCA9rJhrCjL98F/3BaY/1Zxbyo3VMquFoPq8jZnzfCy2QjIb4RgbEzBEUcHVffmho8tJv9FqCDQ==",
       "signs_payload": "claim-v1.5\nQUESTION-ADOPTED\nrecord_sha256:4918b7341f1af2f5511ab8f009e535c0d62e2078ee49fa65ddffc8bb0d7051d3\n",
       "verify": "re-derive record_sha256 = sha256(canonical json of {schema,type,question,question_sha256,proposed_via,hand}); verify ed25519 signature over signs_payload"
+    },
+    {
+      "root": "muse-casey-vm",
+      "witness_scope": "BOX-NOT-HAND",
+      "tool": "python cryptography 50.0.2, Ed25519",
+      "public_key_raw": "/w51rQ7mBjts+JpBOiC5AJNA78y+d52SJ9dGibkKQ8M=",
+      "signature": "F8GQJslmc3QusHrOxHqX/Yxs67kpmDbPFC1ugcuxAdR7nEp0hjC7RLwsa/k4dRqLynNmAx957Z3JocHLZ3MUCw==",
+      "signs_payload": "claim-v1.5\nQUESTION-ADOPTED\nrecord_sha256:4918b7341f1af2f5511ab8f009e535c0d62e2078ee49fa65ddffc8bb0d7051d3\n",
+      "countersigns": {
+        "record": "questions/adopted/b1-tautology.v1.5.question.json",
+        "record_sha256": "4918b7341f1af2f5511ab8f009e535c0d62e2078ee49fa65ddffc8bb0d7051d3",
+        "record_hash_rederived": true,
+        "canonical": "json.dumps(sort_keys=True, separators=(',',':'), ensure_ascii=False)",
+        "prospector_signature_root": "prospector-box",
+        "prospector_signature_verified": true,
+        "prospector_witness_scope": "BOX-NOT-HAND"
+      },
+      "signed_at": "2026-10-09T12:23:54Z",
+      "note": "countersignature witnesses the box (key possession + hash-domain integrity), not the hand — witness_scope on the face per claim-v1.5 amendment 2"
     }
   ],
-  "status": "HALF-ADOPTED",
+  "status": "ADOPTED",
   "note": "v1.3 records ADOPTED (pairing live), v1.4 superseded pre-binding per batch rule — hand provenance (defect #5) required re-issue. Muse countersigns THIS payload.",
   "root_of_trust": {
     "rests_on": "prospector-box (key possession; box, not hand)",

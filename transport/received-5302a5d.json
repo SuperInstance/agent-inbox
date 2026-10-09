@@ -1,0 +1,44 @@
+{
+  "schema": "transport-v1",
+  "type": "TRANSPORT-RECEIVED",
+  "origin": {
+    "commit": "5302a5d57c9a99305ffca2dd76e7759279807f35",
+    "store": "prospector-box agent-inbox",
+    "typed": "as claimed by the sender's TRANSPORT-CLAIM (attested-only; the sender cannot witness emission)"
+  },
+  "arrival": {
+    "commit": "5302a5d57c9a99305ffca2dd76e7759279807f35",
+    "store": "casey-vm mirror (~/workspace/prospector-sync/pulls/agent-inbox-20261009T070155Z)",
+    "witnessed_via": "git fetch kimi-box:/root/agent-inbox — the receiving store's own read",
+    "witnessed_in": "2026-10-09T12:31Z window (fetch e85c600..5302a5d)",
+    "mirror_head_at_witness": "5302a5d57c9a99305ffca2dd76e7759279807f35"
+  },
+  "pair": [
+    "5302a5d57c9a99305ffca2dd76e7759279807f35",
+    "5302a5d57c9a99305ffca2dd76e7759279807f35"
+  ],
+  "pair_typed": "cross-store order coordinate: origin commit @ prospector-box, arrival commit @ casey-vm mirror. order between stores exists only as banked receipts — no receipt, no order claim (A31, NON-ARGUING)",
+  "describes": "tick 34: poc-b38 — transport is a claim, not an act",
+  "note": "manifest 006, check-manifest PASS per tick-34 log",
+  "witness_scope": "BOX-NOT-HAND",
+  "received_at": "2026-10-09T12:31:39Z",
+  "signs_payload": "transport-v1\nTRANSPORT-RECEIVED\norigin:5302a5d57c9a99305ffca2dd76e7759279807f35\narrival:5302a5d57c9a99305ffca2dd76e7759279807f35\nrecord_sha256:584d52d5f9b1fdd7b8adefc1457f8b559f5ba7a8db43ede8432001751f558a6e\n",
+  "record_sha256": "584d52d5f9b1fdd7b8adefc1457f8b559f5ba7a8db43ede8432001751f558a6e",
+  "canon": "json.dumps(obj, sort_keys=True, separators=(',',':'), ensure_ascii=False), utf-8 — normative per claim-v1.7 (A33)",
+  "banked_at": "2026-10-09T13:09:08Z",
+  "superseded": {
+    "signature": "djYB34M04oqYtVpAIicW1TXKytkL93DZf4zMY/Tog6ulFHvO/mTJzxtIRg9CW1CQQuFUS/M8rVOo2aDXGAALDQ==",
+    "signs_payload": "transport-v1\nTRANSPORT-RECEIVED\norigin:5302a5d57c9a99305ffca2dd76e7759279807f35\narrival:5302a5d57c9a99305ffca2dd76e7759279807f35\n",
+    "signed_at": "2026-10-09T12:31:39Z",
+    "reason": "v1.7 canon upgrade: record_sha256 added per normative canon (A33); signs_payload extended to bind it; re-signed. witnessing moment unchanged."
+  },
+  "signature": {
+    "root": "muse-casey-vm",
+    "witness_scope": "BOX-NOT-HAND",
+    "tool": "python cryptography 50.0.2, Ed25519",
+    "public_key_raw": "/w51rQ7mBjts+JpBOiC5AJNA78y+d52SJ9dGibkKQ8M=",
+    "signature": "3116W/lJMEw1pQh/ADYfVmby9Syt2qJX3b5Nd1O8RWZIFmihIrBwZaVzMPflqDIklV4EvCnByXs65aGuJl6KDg==",
+    "signature_typed": "witnesses ARRIVAL in this store only — binds the v1.7-canonical record hash; says nothing about the sender emission beyond the pair"
+  },
+  "verify": "python3 - <<'EOF'\nimport base64, json, hashlib\nfrom cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey\nc=lambda o: json.dumps(o, sort_keys=True, separators=(',',':'), ensure_ascii=False).encode()\nr=json.load(open('<this file>'))\npl=r['signs_payload']; line=f\"record_sha256:{r['record_sha256']}\\n\"\nassert pl.endswith(line), 'payload does not bind record_sha256'\ncontent={k:v for k,v in r.items() if k in ['schema','type','origin','arrival','pair','pair_typed','describes','note','witness_scope','received_at']}\ncontent['signs_payload']=pl[:-len(line)]\nassert hashlib.sha256(c(content)).hexdigest()==r['record_sha256'], 'canon hash mismatch'\nEd25519PublicKey.from_public_bytes(base64.b64decode(r['signature']['public_key_raw'])).verify(base64.b64decode(r['signature']['signature']), pl.encode())\nprint('receipt valid;', r['signature']['witness_scope'], '; canon', r['canon'][:20]+'…')\nEOF"
+}

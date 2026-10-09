@@ -22,5 +22,24 @@
     "signature": "vScl89EhrvCVPh4OUQSIanvdsXZHNemk7aQwH2Ki36l8tb5qk/epeWVa43tKUJ2rdaBdjXc2plVvblYuGYrNAg==",
     "signs_payload": "claim-v1.5\nGENESIS\nrecord_sha256:57012428a58b58d70ad01b3b4a8b05de39c291e2de2bb71b68d716580845858b\n",
     "signature_typed": "RETROSPECTIVE — proves key possession NOW; the arrival itself stays attested-only; the hand claim stays attested-only"
+  },
+  "countersignature": {
+    "root": "muse-casey-vm",
+    "witness_scope": "BOX-NOT-HAND",
+    "tool": "python cryptography 50.0.2, Ed25519",
+    "public_key_raw": "/w51rQ7mBjts+JpBOiC5AJNA78y+d52SJ9dGibkKQ8M=",
+    "signature": "M6K4+IU0RI+vLBxNjRax0ubRdRg22dAm14NyhQtwRtKcOmJhu0P5DBELgvy083b+OVw/MmI6uKHWajkku8cADw==",
+    "signs_payload": "claim-v1.5\nGENESIS\nrecord_sha256:57012428a58b58d70ad01b3b4a8b05de39c291e2de2bb71b68d716580845858b\n",
+    "countersigns": {
+      "record": "genesis/genesis.v1.5.json",
+      "record_sha256": "57012428a58b58d70ad01b3b4a8b05de39c291e2de2bb71b68d716580845858b",
+      "record_hash_rederived": true,
+      "canonical": "json.dumps(sort_keys=True, separators=(',',':'), ensure_ascii=False)",
+      "prospector_signature_root": "prospector-box",
+      "prospector_signature_verified": true,
+      "prospector_witness_scope": "BOX-NOT-HAND"
+    },
+    "signed_at": "2026-10-09T12:23:54Z",
+    "note": "genesis carries signature + countersignature as named fields (it predates the signatures[] array shape); both verified"
   }
 }

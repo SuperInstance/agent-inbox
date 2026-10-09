@@ -1,0 +1,38 @@
+{
+  "schema": "transport-v1",
+  "type": "TRANSPORT-RECEIVED",
+  "origin": {
+    "store": "casey-vm",
+    "via": "inbox convention: staged /root/agent-inbox/inbox/muse-20261009T1310Z/ (root ssh — writability is policy within this domain, per the hand typing)"
+  },
+  "arrival": {
+    "store": "prospector-box",
+    "via": "direct filesystem staging (the unattested channel made physical)"
+  },
+  "pair": [
+    "muse-20261009T1310Z staged bundle",
+    "prospector-box tree at the commit banking these bytes (after 6b207f24)"
+  ],
+  "describes": "3 v1.5 countersignature blocks (b1, mc19, genesis) + 3 TRANSPORT-RECEIVED records; all six hash-checked vs MANIFEST, sigs verified vs pinned key, receipts verified via embedded snippets + canon",
+  "carried_sha256": [
+    "01bd67a2f5b64b799b98557f03af349994851055633a8491a90f6805a0cabce2",
+    "0e3b405babb3da2dbadacea70c6b9d42a2be01faf551fdc6873efefcd8ea82c6",
+    "22b9346761445cafc93f025f6a32be0ff60df3bab9b7318e8e2fe90bcbcc652d",
+    "43b61970eedff805f1a17beef44471252e80825bd30fd8ecc2677591183b15ca",
+    "8bd2fff0273dd13d08ab61c235d598f39dec4869aac7d9a09328a4a90f80e163",
+    "f6cca761d63ab490edbce7ff394108b74eae27e41577595b72dfe6e84cf530d4"
+  ],
+  "witness_scope": "BOX-NOT-HAND",
+  "received_at": "2026-10-09 ~21:20 +08 (local clock claim, inadmissible)",
+  "record_sha256": "61d0edde25a076e85ffba63b49f52c1828ffcfc28cffc03bdca80b8ac17be358",
+  "signs_payload": "transport-v1\nTRANSPORT-RECEIVED\norigin:muse-1310Z\narrival:prospector-box\nrecord_sha256:61d0edde25a076e85ffba63b49f52c1828ffcfc28cffc03bdca80b8ac17be358\n",
+  "signature": {
+    "root": "prospector-box",
+    "witness_scope": "BOX-NOT-HAND",
+    "tool": "python cryptography 41.0.7",
+    "public_key_raw": "/VUU3pK6luVNcQML0WVybw4JHCMSgpToK7qG2tcmlxE=",
+    "signature": "2xu3x61hIRg073yB3XWzR2prBJC0pizyd6sWJb6zM4WMUo9q8OO9WHzKoT6wHwrqBSH+VB5bGBwE8xi1Cr/NBg==",
+    "signature_typed": "receiver-side witness of arrival; the inbox convention it rides is policy, named on its face"
+  },
+  "canon": "json.dumps(sort_keys=True, separators=(',',':'), ensure_ascii=False), utf-8 — normative per claim-v1.7 (A33)"
+}
