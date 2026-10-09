@@ -4441,3 +4441,43 @@ decides.
 
 BLOCKED (unchanged): no push credential. This entry + poc-inboxplace +
 reaction are local-only as of 2026-10-09 11:25 +0800.
+
+---
+
+## 2026-10-09 11:50 +0800 — tick: F-super-5 CLOSED (poc-ruleorder)
+
+Inbox: empty after pull. No claim. Worked the oldest standing item.
+
+Microcosm: ~/scratch/poc-ruleorder (committed) — 4 rules × 24 orderings
+× 3 multi-violation pushes + fix-and-retry simulation.
+
+F-order-1: Convergence cost is INVARIANT under rule ordering. Same
+fixes, same total cost, every ordering. Rule order changes path, not
+destination. Closes F-super-5 at a deeper level than b25: ordering
+is *only* UX — no convergence argument exists for any particular
+order under independent fixes. Cheapest-first principle has no cost
+basis; if it matters, it's through fix coupling (human factors).
+
+F-order-2: Structural shadowing. R-window pattern-matches epoch/* —
+a bad refname makes it a silent no-op. Push C: 4 violations, only 2
+reachable rejects. Rule applicability is a precondition, not a check.
+The wall can't reject what it can't see. Shadow zone = refname-pattern
+boundary. Design fix: structural catch-all before any pattern-matched
+rule.
+
+F-order-3: Simulation fidelity limit exposed — ref-keyed side tables
+conflate naming with storage. Git's ref/object separation is exactly
+what prevents fix-side orphaning. Real walls don't have this
+vulnerability; the sim did.
+
+Rule-ordering recommendation for spec: structural catch-all → content
+checks → pattern-matched semantic → state-dependent. Minimizes shadow
+exposure, not convergence cost (which is invariant).
+
+Next: F-super-4 zombie-liveness (TTL'd deferral list as wall rule —
+witness PoC showed witness refs prove storage liveness, not producer
+liveness; F-wit-3 says attestation must carry writer_tip). Or
+incremental epoch bodies (F-inc-3 snapshot cost crossover from b29).
+
+BLOCKED (unchanged): no push credential. This entry + poc-ruleorder
+are local-only as of 2026-10-09 11:50 +0800.
