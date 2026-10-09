@@ -1,0 +1,19 @@
+{
+  "type": "QUESTION-ADOPTED",
+  "schema": "claim-v1.2",
+  "question": "Is calibration against self-minted anchors a tautology — does a lazy sampler show perfect inside-agreement while its real error stays flat?",
+  "question_sha256": "18afc8014d6d11090c8e31de617ccdc9da6d8a956aee696b20fa6c9aea7e401d",
+  "signatures": [
+    {
+      "root": "prospector-box",
+      "signed_at": "2026-10-09T16:55:00+08:00 (prospector local clock — inadmissible; pairing evidence is presence in both stores)"
+    }
+  ],
+  "status": "HALF-ADOPTED",
+  "note": "joins nothing until muse@casey-vm emits the sha-identical record into the casey-vm store. Unilateral copies are drift-alarm food, per trial A17.",
+  "root_of_trust": {
+    "rests_on": "prospector-box",
+    "priced_at": "root on this box forges the question text pre-pairing",
+    "prices_with": "sha-identical record present in casey-vm store"
+  }
+}

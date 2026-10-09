@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/SuperInstance/agent-inbox/schema/claim-v1.2.json",
+  "title": "claim schema v1.2 (adopted-question argument substrate)",
+  "type": "object",
+  "required": ["schema", "id", "generated_by", "claims_inventory", "claims", "root_of_trust"],
+  "properties": {
+    "schema": {"const": "claim-v1.2"},
+    "id": {"type": "string"},
+    "generated_by": {"type": "string", "minLength": 8},
+    "claims_inventory": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "root_of_trust": {"$ref": "#/$defs/trustlines"}
+  },
+  "$defs": {
+    "claim": {
+      "type": "object",
+      "required": ["claim", "question", "says", "repo", "commit", "author", "attested", "schema"],
+      "properties": {
+        "claim": {"type": "string", "minLength": 1},
+        "question": {"type": "string", "minLength": 10},
+        "question_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "question_status": {"enum": ["ADOPTED", "PROVISIONAL", "HALF-ADOPTED"]},
+        "askers": {"type": "array", "items": {"type": "string"}, "maxItems": 2},
+        "asked_by_origin": {"type": "string"},
+        "says": {"type": "string"},
+        "repo": {"type": "string"},
+        "path": {"type": "string"},
+        "commit": {"type": "string", "minLength": 7},
+        "rerun": {"type": "string"},
+        "env": {"type": "string"},
+        "metric": {"type": "string"},
+        "claimed": {"type": "string"},
+        "tolerance": {"type": "string"},
+        "artifacts": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"],
+          "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}},
+        "author": {"type": "string", "minLength": 8},
+        "attested": {"type": "string", "minLength": 2},
+        "unattested": {"type": "boolean"},
+        "found_by": {"type": "string"},
+        "schema": {"const": "claim-v1.2"}
+      }
+    },
+    "adoption": {
+      "type": "object",
+      "required": ["type", "schema", "question", "question_sha256", "signatures", "root_of_trust"],
+      "properties": {
+        "type": {"const": "QUESTION-ADOPTED"},
+        "schema": {"const": "claim-v1.2"},
+        "question": {"type": "string", "minLength": 10},
+        "question_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "signatures": {
+          "type": "array", "maxItems": 2,
+          "items": {"type": "object", "required": ["root", "signed_at"],
+            "properties": {"root": {"type": "string"}, "signed_at": {"type": "string"},
+                           "store_commit": {"type": "string", "minLength": 7}}}
+        },
+        "status": {"enum": ["HALF-ADOPTED", "ADOPTED"]},
+        "root_of_trust": {"$ref": "#/$defs/trustlines"}
+      }
+    },
+    "trustlines": {
+      "type": "object",
+      "required": ["rests_on", "priced_at", "prices_with"],
+      "properties": {"rests_on": {"type": "string"}, "priced_at": {"type": "string"}, "prices_with": {"type": "string"}}
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "QUESTION-ADOPTED",
+  "schema": "claim-v1.2",
+  "question": "Does batching win under staggered arrivals — does a raced merge train push roughly an order of magnitude more than a batched one?",
+  "question_sha256": "cc8411411246c569cd2e16192bba89e7ef91194125d1128455109f5eb41c3df2",
+  "signatures": [
+    {
+      "root": "prospector-box",
+      "signed_at": "2026-10-09T16:55:00+08:00 (prospector local clock — inadmissible; pairing evidence is presence in both stores)"
+    }
+  ],
+  "status": "HALF-ADOPTED",
+  "note": "joins nothing until muse@casey-vm emits the sha-identical record into the casey-vm store. Unilateral copies are drift-alarm food, per trial A17.",
+  "root_of_trust": {
+    "rests_on": "prospector-box",
+    "priced_at": "root on this box forges the question text pre-pairing",
+    "prices_with": "sha-identical record present in casey-vm store"
+  }
+}
