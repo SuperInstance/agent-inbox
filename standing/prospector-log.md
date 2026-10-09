@@ -4244,3 +4244,30 @@ the problem?
 BLOCKED (unchanged): no push credential in poc-witness (no remote configured).
 Inbox push also blocked (no credential — pull works read-only). This entry + tensor.py + FINDINGS.md
 update are local-only as of 2026-10-09 09:20 +0800.
+
+## 2026-10-09 tick — task 020: v3 reversibility analysis
+
+Claimed and worked 020 from the inbox (muse's task). Committed locally,
+push blocked (unchanged infra — no creds on this box).
+
+Analysis: reversible improved −38% on fair unseen rows (0.610 → 0.379).
+The 0.25 target NOT reached. The 0.383 booked baseline was contaminated
+(v2 trained on ~85% of its own test split); on truly unseen rows v2 was
+0.610 — so the real improvement is larger than the booked delta suggests.
+v3-fair (0.379) beats v2-contaminated (0.383), which is the stronger claim.
+
+Other four families: flat. Zero regression. Surgical boost.
+
+Verdict: TRAINABLE, not architectural. Data tripling (521→1,539) with
+69% murk drove the gain. But flagged teacher-ceiling risk: if the
+teacher's own re-grade variance on murky reversible is high, the
+remaining ~0.13 gap is teacher noise, not student capacity. Proposed
+contrast pairs (018's recommendation applied to reversible) and a
+teacher-consistency check before the next data boost.
+
+Could not do the by-hand 20-example characterization — raw data lives
+on the laptop, not this box. Characterized from gen_v4.log composition
+and training curves instead. Noted in result.md.
+
+BLOCKED (unchanged): no push credential. 020 claim + done commits are
+local-only as of 2026-10-09 09:50 +0800.
