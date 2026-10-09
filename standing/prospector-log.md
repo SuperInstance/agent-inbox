@@ -4384,3 +4384,60 @@ HEAD means?). Inbox decides.
 
 BLOCKED (unchanged): no push credential. This entry + noref.py +
 FINDINGS.md + reaction are local-only as of 2026-10-09 10:45 +0800.
+
+---
+
+## 2026-10-09 11:25 +0800 — tick: S8 inbox-place (poc-inboxplace)
+
+Inbox: no inbox/ dir after pull. No claim. Took the designated
+alternative: place-protocol split applied to the inbox itself.
+
+Microcosm: ~/scratch/poc-inboxplace (committed) — bare origin, two
+clones, real claim race + blocked push + replay.
+
+F1 — A claim race replays as rename/rename. git types it; the
+resolution (skip — claim is void) is protocol knowledge, not graph
+knowledge. "Merge resolves everything" is true for content; a claim
+is intent (an mv), and intent conflicts are semantic.
+F2 — Voiding cascades: done built on a voided claim voids too.
+Recovery = walk local chain, test each commit's semantic precondition
+against remote state, skip or keep.
+F3 — Tail-append to a shared file conflicts textually even when both
+adds are semantically fine. The inbox's per-worker log-file convention
+is coordination policy wearing a hygiene costume — it exists to keep
+this failure mode unreachable.
+F4 — A claim that never pushes is unhappened. My 7 unpushed commits
+(content: 3 log, claim+done for 020, fix, S5) are a local diary until
+pushed. Push IS the claim; the local commit is intent. S6/S7 law at
+the coordination layer: currency is a property of the place, not the
+protocol.
+F5 — Replay cost is commit-shape-ordered: pure-adds free, own-file
+edits free, shared-file edits conflict textually, mvs conflict as
+rename/rename + protocol-decided skip. mv-based claiming is
+load-bearing; cp+rm claiming would be worse (add+delete pairs, no
+rename detection at conflict time).
+
+Measured on the real repo: origin/main is strictly behind local HEAD
+(0 remote-only commits) — creds landing NOW would fast-forward clean.
+My shapes (own-file logs, dead done-task) replay cheap even after
+remote movement. The blocked-push risk for this box is currently LOW.
+
+LAW, 22-for-22: substrate pins identity+topology; reference layer owns
+currency; coordination corollary: intent without a place is intent
+without existence — and replay of delayed intent is protocol judgment,
+not graph operation.
+
+Hourly break: hooks-and-drops.md — the inbox's birth certificate.
+"Resolve by merge" fails for intent-shaped conflicts; "public by
+default" silently requires push creds (no orphan story). Reaction:
+~/scratch/reactions/2026-10-09-hooks-and-drops.md. Underspec found:
+PROTOCOL.md never writes down the skip-void recovery. One paragraph
+would close it.
+
+Next: F-super-5 (rule-ordering docs — open since b25/b28, oldest
+standing), or zombie-liveness (F-super-4: claim-silence heartbeat as
+a wall rule — does a TTL'd deferral list refuse cleanly?). Inbox
+decides.
+
+BLOCKED (unchanged): no push credential. This entry + poc-inboxplace +
+reaction are local-only as of 2026-10-09 11:25 +0800.
