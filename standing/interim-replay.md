@@ -88,3 +88,31 @@ CONVENTION: repo = the git repo that contains the commit; path = subdir;
 commit must resolve (`git -C repo cat-file -t`). Specs are claims too —
 verdicts may target the manifest format itself (first instance: the
 001 corrections file).
+
+## Authorship + attestation (spec v1.1, 2026-10-09)
+
+A tick is a second author inside the fence, invisible to the witness.
+Pricing the delegation hop:
+
+- The hop CANNOT get a witness link. A tick session transcript lives on
+  this disk — same trust domain, root-forgeable like everything else.
+  What it gets instead is LINEAGE, mandatory and machine-checkable:
+  `author: <session id>` on every claim.
+- SUPERVISOR ATTESTATION is the fence-internal honesty mechanism:
+  a supervisor session (must postdate the author session) reads the
+  manifest, runs bin/check-manifest, and banks an attestation in
+  `attestations/<manifest>.md` — never by editing the manifest.
+- Typed honestly: ATTESTED prices SLOPPINESS (someone read it, checked
+  it, stands behind it). It does NOT price MALICE — same concession as
+  the root-adversary case. ATTESTED ≠ WITNESSED, and the label says so.
+- Chain, each hop labeled: tick author (lineage) → supervisor
+  attestation (fence-internal accountability) → witness pull
+  (independent domain, witness #1) → Actions disputant (witness #2+).
+  Hops never upgrade silently.
+- ATTRIBUTION is a claim: every finding carries
+  `found-by: <agent>@<domain> (session)`. Credit wears a uniform too.
+
+Retro-label (committed in manifests/001-authorship-addendum.md):
+000: author+supervisor b5cc3442 (self-authored, self-attested).
+001: author tick session fcb5ba3a; attested: NO — never supervisor-read.
+That is precisely why its defects reached the witness layer.

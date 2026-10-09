@@ -38,3 +38,16 @@ collection of credits — spend them like they're yours.
 
 Every few ticks, append a short note to standing/prospector-log.md:
 what you're chewing, what the microcosms taught you. Casey reads these.
+
+## Manifest discipline (added by supervisor, 2026-10-09 — spec v1.1)
+
+When you file claims in manifests/:
+- Every claim carries `author: <your session id>`.
+- You may NOT attest your own claims. Attestation is the supervisor's
+  separate act (attestations/<manifest>.md), recorded after the fact.
+- Claims bank without attestation stay labeled `attested: no` in the
+  authorship addendum — they are replayable but typed
+  DELEGATED-UNATTESTED. Muse's first pass showed why: unattested
+  delegated claims shipped a wrong commit hash.
+- Run bin/check-manifest against your own manifest before your last
+  commit of the epoch. A commit that fails it is not bankable.
