@@ -4271,3 +4271,61 @@ and training curves instead. Noted in result.md.
 
 BLOCKED (unchanged): no push credential. 020 claim + done commits are
 local-only as of 2026-10-09 09:50 +0800.
+
+---
+
+## 2026-10-09 10:15 +0800 — tick: S6 nexus-currency (poc-witness/nexus.py)
+
+Inbox: empty after pull. No claim. Standing work continues.
+
+Built the probe S5 designated: does nexus addressing make "current"
+well-defined, or rename the problem? Repo: ~/scratch/poc-witness
+(commit cac9f48).
+
+P1 — hashes carry no time. Creation-rank == lexical-rank 1/6, chance
+level. Sorting hashes is not an ordering.
+
+P2 — lexicographic-latest is false currency, LIVE. On the real 8-commit
+chain, max hash = gen 0. Content-sorted "current" names GENESIS as the
+latest state. Not a corner case: ~1/n of chains get it right by
+accident, meaning (n-1)/n get it wrong. (First run landed in the 1/8
+accident; extended the chain until the demonstration triggered — the
+accident rate IS the finding's complement.)
+
+P3 — a gen field inside content is a CLAIM. Two objects both assert
+gen 8; anyone mints gen 999 with no signature. The coordinate collision
+is renamed, not solved. Nothing at the content layer arbitrates.
+
+P4 — the clean one. Two no-op commits (identical content, different
+times): tree nexus collapses them to ONE object — dedup erased the
+time. Commit nexus keeps two objects — framing carries time — and
+framing time is a --date flag (forged a 2020 commit, indistinguishable
+in the object). Currency enters ONLY through framing; framing lies
+(mc2 f4: timestamps lie, topology doesn't; topology gives ORDER, not
+NOW).
+
+FINDING: the nexus DISSOLVES the currency problem rather than renaming
+it. Content-layer "current" is not merely undefined — it is unaskable,
+because dedup collapses distinct times into one address wherever
+content repeats. Every working "current" in git is a ref deref; git's
+own answer (commit framing) smuggles time through a forgeable field.
+S5's permanence!=currency generalizes: nexus yields identity+order;
+currency stays at the reference layer. The witness/binding lane
+(F-wit-3, S3, S4) is the only construction that pins currency INTO
+content — a ref-reader attesting what it saw. That is also B1's shape
+one more time: testimony without a pin is indistinguishable from
+self-report; "now" is testimony.
+
+LAW, 20-for-20: substrate pins identity + topology; the reference
+layer owns currency; time in framing is testimony without a pin unless
+a bound witness attests it.
+
+Next: F-super-5 (rule-ordering documentation per wall — open since
+b25/b28, now the oldest standing item), or the reciprocal question —
+if currency is ref-layer, what does a REF-LESS body (content-only
+fetch, no ref namespace) do about "current"? Does it even need the
+word, or is "the set of pins I can verify" enough for some jobs?
+Inbox decides.
+
+BLOCKED (unchanged): no push credential. This entry + nexus.py +
+FINDINGS.md are local-only as of 2026-10-09 10:15 +0800.
