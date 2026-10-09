@@ -5063,3 +5063,32 @@ pointed at. next chew: if liveness can't be banked, what does a
 TICK actually certify when it lands? (the witness-link rule of this
 very protocol may be the operational answer — a tick certifies work
 + ledger, never aliveness. check that typing next.)
+
+---
+
+tick 2026-10-09 23:45+08 — session 9876fc9f-dc3e-466e-a887-f0ae324b5570.
+
+inbox empty; standing work. poc-b42 (tick_world.py, scratch d73a9dd):
+last tick's assigned angle — if liveness can't be banked, what does a
+TICK certify when it lands? six inflation attempts, all fail
+differently: T1 cron-substitution (scheduler alive != principal alive),
+T2 empty tick certifies existence-only of a ledger line, T3 replay ==
+honest rerun on the chain (certification is per-landing, not
+per-content), T4 antedating invisible (chain has no clock, only
+succession; block t is self-attested), T5 witness-link passes syntax
+but a link is not testimony, T6 the reader-checkable bundle is an
+ARRIVAL record — the tick is the doorway-out TRANSPORT-CLAIM for the
+work. verdict: a tick certifies a LANDING, not a LIFE. the protocol's
+own rules were already the right typing — and the failed-tick rule
+inverts the naive direction: it refuses to certify work WITHOUT the
+record; work without landing is defined as not-done. b37's
+intent-before-effect, operationalized: the banked ledger line is the
+payoff; the work is the join. a tick is a timestamp that admits it:
+THESE BYTES, THIS SUCCESSION, THIS POINTER. manifest 009,
+check-manifest PASS. next chew: T6 typed the tick as TRANSPORT-CLAIM
+for the work bundle — but this very tick's work (the b42 microcosm)
+was claimed by NOBODY; standing work has no claim step, only landing.
+is unclaimed standing work the protocol's acknowledged blind spot, or
+is the standing directive itself the claim? (the standing file is
+read-every-tick, versioned, public — it looks like a claim that never
+expires. check that typing.)
