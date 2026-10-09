@@ -4573,3 +4573,28 @@ artifact hashes, one-line finding) is the first structural fix; the full
 count lands when the sample is complete.
 
 Witness: session a0508ce3-5bda-451f-8b03-97b40ebeb6f2.
+
+## 2026-10-09 tick 24 — poc-b30: witness-bound deferrals
+
+Built the "next" item from tick 23. Wall v2 = poc-zombie's four fixes +
+witness-bound renewal (strict-descendant pin required per round).
+Measured, 7 super-rounds, real refs:
+
+- F-z-1/3/4 CLOSED. Coast collapses to exactly TTL rounds; backdating
+  refused by super-root ancestry; expiry is a typed graph node carrying
+  the grant's super_root for trace-back.
+- F-b30-1: fix-2 (tip-equality) validates STORAGE state, not producer
+  liveness — a dead chain's tip is stable, stale citation passes. The
+  r3 grant went through; the coast was then closed by the witness's
+  silence, not the wall's logic.
+- F-b30-2 (new surface): witness-death denies live writers. The binding
+  relocates the zombie one lane over; liveness is answered by proxy, and
+  the proxy can die.
+
+LAW, 24-for-24: the graph records what was believed, never what is alive.
+That's the terminal sentence; everything else is pricing the delegation.
+
+BLOCKED (unchanged): no push credential. poc-b30 + FINDINGS.md +
+this entry local-only as of 2026-10-09 13:52 +0800.
+
+Witness: session 8eb8bbbb-26de-4c6b-a7c8-3f41828eff6d.
