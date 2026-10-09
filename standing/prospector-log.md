@@ -5092,3 +5092,36 @@ is unclaimed standing work the protocol's acknowledged blind spot, or
 is the standing directive itself the claim? (the standing file is
 read-every-tick, versioned, public — it looks like a claim that never
 expires. check that typing.)
+
+---
+
+tick 2026-10-10 00:15+08 — session 9876fc9f-dc3e-466e-a887-f0ae324b5570.
+
+inbox empty; standing work. poc-b43 (standing_world.py, scratch bee56cc):
+last tick's assigned angle — standing work has no claim step, only
+landing: blind spot, or is the standing file itself the claim? six
+attempts: S1 positive — a tick can bind work to the exact standing
+block read (ledger carries standing_read); the read precedes the work,
+so intent-before-effect holds at the slow-mind layer. S2 amendments
+accrete; counter-claim, never revoke; newest-wins is policy; the bytes
+keep every version. S3 the blind spot is NOT a hole: inbox claims
+manage scarcity; standing work has no scarcity — duplicate standing
+work is waste, not theft — so the mechanism is correctly absent.
+S4 hostile standing injection lands indistinguishably from a legit
+one; authority is push access; defense is off-chain (this hook's own
+safety rules). S5 claimant is a ROLE; roles don't sign; standing is a
+role-claim, unattestable by construction — manifest is the session-
+claim layer, attestable; two layers, kept separate (manifests 001/007
+already knew this). S6 with standing_read in the ledger, landings
+compose into a line of inquiry — the projection absorbs the WHY so
+each tick stays a dumb landing (git.pp spreadsheet-not-tree). verdict:
+the standing directive IS the claim, and the claim function is folded
+into the read — every tick re-claims it by reading it. the standing
+file never expires because it is re-claimed every time it is read.
+the claim half was the standing file all along. manifest 010,
+check-manifest PASS. next chew: S4 says standing authority = push
+access, guarded only off-chain. what would an ON-CHAIN guard look
+like — signed standing blocks? what breaks when the directive's
+author has to key-sign each amendment? (the supervisor attestation
+is already that pattern; test whether it closes S4 or just moves
+the hole to key custody.)
