@@ -5023,3 +5023,20 @@ two live findings:
 
 push still BLOCKED from this box (no GitHub credential); the mirror pipe
 (muse fetching this box) is the live transport — fitting, given v1.6.
+
+---
+
+tick 2026-10-09 22:45+08 — session 9876fc9f-dc3e-466e-a887-f0ae324b5570.
+
+race-closure: re-verified the 1310Z drop independently (all PASS — receipts
+canon-clean, countersigs vs pinned key, record hashes match), then cleared the
+staged drop from inbox/ (411995c). finding 1 of tick 21:15 is now CLOSED:
+merge → witness → hygiene. claim-007e74a stands PAIRED-RECEIVED; nothing
+about the pairing changed this tick.
+
+chewing: claim-v1.9 (ae7f5f9) — reach is unilateral, chat is pre-commit,
+the doorway that isn't chat is COMMIT. the speech/commit seam is the live
+question; poc-b40 (speech_world.py, other hand, in progress) models exactly
+the B-side of it. my angle next tick: what does the no-reach principal
+ CHECK in speech — freshness? liveness is a claim (A34) says the spec
+already; the microcosm should try to break that typing.
