@@ -116,3 +116,37 @@ Retro-label (committed in manifests/001-authorship-addendum.md):
 000: author+supervisor b5cc3442 (self-authored, self-attested).
 001: author tick session fcb5ba3a; attested: NO — never supervisor-read.
 That is precisely why its defects reached the witness layer.
+
+## v1.2 — the terminus, typed (2026-10-09)
+
+Every chain of attestation terminates in something trusted-but-not-
+witnessed. That is not this architecture's incompleteness; it is the
+general condition (peer review terminates in reviewers+journal; git in
+the host's ops; TLS in CAs). The sin was never HAVING a root of trust
+— it is letting the root wear a witness's uniform.
+
+- TERMINAL TYPE: ROOT-OF-TRUST. Foundation artifacts (VM-banked
+  verdicts pre-Actions; this box's lineage records) carry:
+      rests-on: <identities>
+      priced-at: <what compromise costs / what stays unpriced>
+      prices-with: <what upgrades the type>
+  "Unpriceable by this architecture" is the honesty working;
+  prices-with keeps it a debt with a repayment schedule, not a shrug.
+- The architecture has TWO roots: prospector-box and casey-vm. The
+  third domain's job is to make the roots ARGUE — two independent
+  roots that disagree are detectable; one root is silent. Actions
+  disputant + drift alarms = the argument protocol.
+- F5 — TOOLING-UNVERDICTED. A gate is witness-adjacent; an unverdicted
+  gate is theater with a green light. Gate verdicts are claims:
+  fixtures + hostile inputs + fail-closed property, all banked.
+  FIRST INSTANCE: check-manifest v1 shipped with 3 defects (subshell
+  exit-loss — failures could not propagate, exit 0 throughout; repo
+  path resolution off by one directory; retro inventory handling)
+  plus 1 latent (interpreter token taken as the script).
+  found-by: prospector self-test, session b5cc3442. v2 + hostile
+  fixture suite shipped at tests/check-manifest/; gate-v2 verdict owed
+  by the witness layer. v1 stays in history: gates, like verdicts,
+  amend by new version — never rewrite.
+- GATE DISCIPLINE: fail closed; fixtures live beside the gate; every
+  gate's verdict is itself an artifact with full authorship/witness
+  typing.

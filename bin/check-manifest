@@ -1,26 +1,100 @@
-#!/bin/bash
-# check-manifest <manifest.md> — make the claim inventory checkable.
-# Validates: (a) `claims:` inventory line == '## claim:' headers present;
-# (b) every claim's commit resolves in its named repo;
-# (c) the rerun's script exists at repo[/path].
-# Exit 0 iff all pass. Prints one line per claim + summary.
-set -u
-M="${1:-}"; [ -f "$M" ] || { echo "usage: check-manifest <manifest.md>" >&2; exit 2; }
-SCRATCH="${SCRATCH_DIR:-$HOME/scratch}"
+#!/usr/bin/env python3
+"""check-manifest v2 — gate for bankable manifests. Fails CLOSED:
+any defect (bad citation, missing rerun file, inventory mismatch,
+unparseable block, missing field) -> exit 1. Retro mode: no
+`claims:` line -> '## claim:' headers are the inventory of record."""
+import os, re, subprocess, sys
 
-inv="$(grep -m1 '^claims:' "$M" | sed 's/^claims:[[:space:]]*//' | tr ',' '\n' | sed 's/^ *//; s/ *$//' | sort -u)"
-hdrs="$(grep '^## claim:' "$M" | sed 's/^## claim:[[:space:]]*//' | sort -u)"
-if [ "$inv" = "$hdrs" ]; then echo "INVENTORY: OK ($(echo "$inv" | wc -l | tr -d ' ') claims)"
-else echo "INVENTORY: MISMATCH"; echo "-- claims: line --"; echo "$inv"; echo "-- headers --"; echo "$hdrs"; fail=1; fi
+SCRATCH = os.path.expanduser("~/scratch")
+HOME = os.path.expanduser("~")
+INTERP = {"python3", "python", "python2", "bash", "sh", "node", "Rscript", "ruby", "perl"}
 
-fail=0
-awk '/^## claim:/{c=$3} /^repo:/{r=$2} /^path:/{p=$2} /^commit:/{h=$2} /^rerun:/{print c"|"r"|"p"|"h"|"$0}' "$M" |
-while IFS='|' read -r c r p h rerunline; do
-  [ -n "$c" ] || continue
-  repo="$SCRATCH"; case "$r" in /*) repo="$r";; scratch/*) repo="$HOME/${r#scratch/}";; scratch) repo="$SCRATCH";; esac
-  if ! git -C "$repo" cat-file -t "$h" >/dev/null 2>&1; then echo "$c: COMMIT MISS ($h not in $repo)"; fail=1; continue; fi
-  script="$(echo "$rerunline" | sed 's/^rerun:[[:space:]]*//' | awk '{print $1}')"
-  [ -f "$repo/${p:+$p/}$script" ] || { echo "$c: RERUN FILE MISS ($script)"; fail=1; continue; }
-  echo "$c: OK"
-done
-exit $fail
+
+def resolve_repo(r: str) -> str:
+    r = r.strip()
+    if r.startswith("/"):
+        return r
+    if r == "scratch":
+        return SCRATCH
+    if r.startswith("scratch/"):
+        return os.path.join(HOME, r)
+    return os.path.join(SCRATCH, r)  # bare name, e.g. judgment-log
+
+
+def script_from(rerun: str) -> str:
+    for tok in rerun.strip().split():
+        if "=" in tok and not tok.startswith("./") and "." not in tok.split("=")[0]:
+            continue  # env assignment
+        if tok in INTERP:
+            continue
+        return tok
+    return ""
+
+
+def main() -> int:
+    if len(sys.argv) != 2 or not os.path.isfile(sys.argv[1]):
+        print("usage: check-manifest <manifest.md>", file=sys.stderr)
+        return 2
+    text = open(sys.argv[1]).read().splitlines()
+    inv_line = next((l for l in text if l.startswith("claims:")), None)
+    headers, blocks, cur = [], [], None
+    for l in text:
+        m = re.match(r"## claim:\s*(\S+)", l)
+        if m:
+            headers.append(m.group(1))
+            cur = {"id": m.group(1)}
+            blocks.append(cur)
+            continue
+        if cur is not None:
+            m = re.match(r"(repo|path|commit|rerun|unattested):\s*(.+)", l)
+            if m:
+                v = m.group(2).strip()
+                if m.group(1) in ("repo", "path"):
+                    v = v.split(" (")[0].strip()  # strip parenthetical glosses
+                cur.setdefault(m.group(1), v)
+    if inv_line:
+        inv = sorted(x.strip() for x in inv_line[7:].split(",") if x.strip())
+        if inv != sorted(headers):
+            print("INVENTORY: MISMATCH")
+            print("  claims: line ->", inv)
+            print("  headers      ->", sorted(headers))
+            return 1
+        print(f"INVENTORY: OK ({len(headers)} claims)")
+    else:
+        print(f"INVENTORY: RETRO (no claims: line; {len(headers)} header claims are the inventory)")
+
+    fails = 0
+    for b in blocks:
+        missing = [k for k in ("repo", "commit") if k not in b]
+        if not b.get("unattested"):
+            missing += [k for k in ("rerun",) if k not in b]
+        if missing:
+            print(f"{b['id']}: MALFORMED (missing {', '.join(missing)})")
+            fails += 1
+            continue
+        repo = resolve_repo(b["repo"])
+        sub = os.path.join(repo, b.get("path", "").strip()) if b.get("path") else repo
+        if not os.path.isdir(sub):
+            print(f"{b['id']}: REPO MISS ({sub})")
+            fails += 1
+            continue
+        if subprocess.run(["git", "-C", sub, "cat-file", "-t", b["commit"].split()[0]],
+                          capture_output=True).returncode != 0:
+            print(f"{b['id']}: COMMIT MISS ({b['commit'].split()[0]} not in {sub})")
+            fails += 1
+            continue
+        script = script_from(b["rerun"]) if "rerun" in b else ""
+        if "rerun" not in b:
+            print(f"{b['id']}: UNATTESTED (no rerun required; repo/commit checked)")
+            continue
+        if not script or not os.path.isfile(os.path.join(sub, script)):
+            print(f"{b['id']}: RERUN FILE MISS ({script or 'unparseable'})")
+            fails += 1
+            continue
+        print(f"{b['id']}: OK")
+    print("SUMMARY:", "FAIL" if fails else "PASS")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
