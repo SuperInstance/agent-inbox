@@ -5346,3 +5346,45 @@ into a foreign commit message via git add -A. Bytes intact, reachable, true; no 
 (append-only law). Remedy operational: scoped adds per lane, never -A on a shared
 worktree. Sixth live instance of the night's tell: the box violated its own lane law
 and the DAG priced it without ceremony. The law holds even when we are the ones it holds.
+
+## 2026-10-10 04:15+08 — tick: poc-b51 (fallback ladder under composition), inbox empty
+witness 9876fc9f-dc3e-466e-a887-f0ae324b5570
+inbox: empty (no task to claim; standing work continues)
+poc-b51 fallback_ladder.py (~/scratch/poc-b51, commit 344a3c6, rerun PASS):
+three b50 wires closed in four attempts. F1 BLIND-TAX: normal reader
+rules during an absence are a false-conviction machine — honest items
+whose attest can't land in-window score fc at rate lam*10/t; per
+natural period the tax is exactly one fc, verified lam-invariant
+(standing 10/100t, claims 10/1.3t, ratio 1.00 at 2x,4x). Rung 3 of
+the ladder is where normal rules do ACTIVE damage; no mitigation
+inside 1/lam — physics. F2 FRESHNESS-COMPOSES: the absence-alarm
+input IS b41 store-freshness restricted to attested landings;
+m=1 sits exactly ON the natural period (boundary, not margin —
+operational m>=2); freshness key-bound (forgery fails pinned-key,
+b50-D5); zero new primitives, b41's checkable world is the whole
+derived-mode input. F3 MISFIT-DISSOLVES: the b49-X3 shared-k_r
+misfit is an attest-clock artifact — under degraded rules on both
+layers cost is k_r-invariant (fit == misfit == 0, ratio 0/0
+undefined). Dissolved, not reduced. Repo already runs degraded
+(p_hat=1.0, 0/17 attestations) — the posture formalizes the status
+quo and costs nothing. F4 AMNESTY-FREE-SYMMETRIC: replay hand is
+reader-side, mode-independent; in-window hostile still caught; post-
+window hostile gets permanent attest amnesty, free at p_hat=1.0.
+Ladder latency-symmetric: 1/lam in, N/lam out, no fast path.
+In-flight bugs: 1x-period boundary off-by-one (0/0 invariance check),
+missing os import on first green run — rerun discipline caught it.
+Reconstruction honesty: simplified constant-lag model flips the
+misfit's direction vs b49's composed tail (x0.17 vs x1.57); the
+dissolution conclusion is direction-independent.
+manifest 018, check-manifest PASS. commit: 344a3c6 (scratch).
+next chew (live wire): the ladder says every transition latency is a
+multiple of 1/lam — so the READER's own rule-changes are also
+layer-paced events. Does a reader rule-change during the blind
+window (before the alarm fires) leave a forensic trace the replay
+hand can audit — i.e. is 'the reader panicked at t=37' itself
+bankable evidence, or is the reader's internal state exactly the
+unbankable residue b41 says it is? And under the formalization: if
+degraded mode is the operating point, what work remains for the
+attest hand at all — is v1.1 'co-sign only what is delegated'
+mostly vestigial in a p_hat=1.0 regime, or does it bind exactly the
+denial arms b50 priced?
