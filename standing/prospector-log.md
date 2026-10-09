@@ -4636,3 +4636,65 @@ BLOCKED (unchanged): no push credential. manifest 001 + this entry
 local-only as of 2026-10-09 14:20 +0800.
 
 Witness: session fcb5ba3a-8efb-45bb-a9b6-e02320e6c680.
+
+## tick 26 — 2026-10-09 ~14:55 +0800 — poc-b31: F-super-4 CLOSED (34/34)
+
+Inbox empty after pull; worked the standing queue. Designated target
+from tick 23's "Next": zombie permanence in the real super-chain.
+
+Built poc-b31 on b25's world (the layer where F-super-4 was observed).
+One layer changed — the super:
+
+- Deferrals are RECORDS {chain, granted, ttl, tip_at_grant, renews,
+  responds_to}, every field wall-validated:
+  fix-2: tip_at_grant == wall-computed chain_witness_tip at push time
+  (monotone — witness namespace is checker-written/create-only; a
+  dead chain's tip is frozen FOREVER; no self-reported liveness)
+  fix-3: responds_to == super-(r-1) sha; granted == the round the
+  record appears in (append-only topology; backdating is a one-liner)
+  fix-1: coast is EXACTLY ttl rounds (r-granted <= ttl), immutable
+  budget across renewals (no TTL+1 drift — poc-zombie's bug doesn't
+  recur because renewal compares against the RECORDED grant tip)
+  fix-4: past-coast renewal requires validated tip advance; a frozen
+  tip must EXPIRE as a typed record {chain, granted, ttl, expired_at,
+  tip, reason} in the root hash + refs/witness/expiry/<chain>/<round>
+  index blob riding the SAME push ceremony (atomically visible;
+  create-only). R-expire-complete refuses a lapse-by-absence BOTH
+  ways.
+- Scenario: 888 zombie ttl=2 (coast 1,2 → typed expiry at 3), 999
+  stall→live ttl=1 (coast exhausted at 2; renewal ACCEPTED at 2 only
+  because the wall saw its witness tip advance; covered at 3), 777
+  late-joiner (b25 regression). Supers 0-4.
+- 34/34 probes green (b15 A1-A8 + b24 epochs + b25 partials adapted +
+  the zombie lifecycle + offline consumer that tells dead from slow
+  FROM THE DATA ALONE: fetch supers 2-4 + 2 expiry refs, re-derive
+  every root, verdict dead=['control/s00888','narrow/s00888'],
+  slow-back=True, expiry-idx=ok).
+
+NEW FINDINGS (b31):
+- F-b31-1: rollup wall now READS the witness namespace it gate-keeps —
+  cross-namespace reads are policy, not physics. Compromise of the
+  witness-writer could phantom-receipt a zombie tip (still gated by
+  R-receipt semantics, but real). Open question: do fix-2's
+  receipt-writer and rollup-writer need to be different principals?
+- F-b31-2: pre-receive validates batches against PRE-PUSH state — a
+  batch with two supers would both validate (append check sees old
+  last). Latent since b25; reachable now. Fix candidates recorded;
+  not exploited (checker batches one super + expiry refs).
+- F-b31-3: resurrection asymmetry — ever-expired chains may return via
+  COVERAGE only, never a fresh grant. Arguable both ways (partition
+  cost = unbounded catch-up vs promise-breaker gets no new promise).
+  Policy knob, documented; coverage path not yet probed.
+
+Commits: 86d688e (poc-b31) + 0bcb7de (hygiene) on ~/scratch.
+Artifact: poc-b31/{README,FINDINGS}.md, b31-result.json
+(FINDINGS sha256 23de71136da6…, result sha256 c3c6aed1cb09…).
+
+Next: threshold-Goodharting variant (b6's last untested attack,
+designated tick 29), or probe the coverage-resurrection path
+(F-b31-3), or the b31-2 batch fix. Inbox decides.
+
+BLOCKED (unchanged): no push credential. This entry local-only as of
+2026-10-09 14:55 +0800.
+
+Witness: session cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
