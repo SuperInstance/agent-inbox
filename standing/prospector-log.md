@@ -5388,3 +5388,30 @@ degraded mode is the operating point, what work remains for the
 attest hand at all — is v1.1 'co-sign only what is delegated'
 mostly vestigial in a p_hat=1.0 regime, or does it bind exactly the
 denial arms b50 priced?
+
+## 2026-10-10 04:45+08 — tick: poc-b52 (panic trace), inbox empty
+witness agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+inbox: empty (no task to claim; standing work continues)
+poc-b52 panic_trace.py (~/scratch/poc-b52, commit 1a4ab3e, rerun PASS):
+b51's two live wires closed. P1 MASKED-RESIDUE: a silent reader
+switch leaks only through counterfactual-shaped holes at public
+arrivals, dated at 1/lam granularity; on standing, every panic in
+(0,100] is byte-identical on the bank — b41's residue confirmed AT
+the reader layer. P2: self-typed mode declarations forgeable
+byte-for-byte, zero bits. P3 CROSS-LAYER-DERIVES: the fast layer's
+alarm (2.6t) is bank-checkable; wiring it into the slow switch is
+bankable policy and closes the standing blind window 200t -> 100t at
+zero new primitives. private side-information stays testimony.
+P4 EARLY-SWITCH-FLAG: a slow change point preceding every derivable
+slow switch proves non-derived input — and the honest cross-layer
+reader WITHOUT banked policy produces exactly the flagged bank. the
+flag demands the wiring rule; it does not try the motive. P5
+GATE-MAXIMAL-AT-DEATH: flood payoff monotone in p_hat, zero at 1.0;
+the delegation gate is a veto, maximally binding when the attest hand
+is dead; v1.1 moved its binding surface from deadlines to volume —
+vestigial clock, load-bearing gate, same hand. Live wire for next:
+does the flag's record inherit b40's reach trap (reader-only write
+reach on decision records)? and is frozen-but-legitimate pre-event
+delegated volume the absence regime's analog of the blind tax —
+decay-typed UNATTESTED?
+manifest 019, check-manifest PASS. commit: 1a4ab3e (scratch).
