@@ -5190,3 +5190,34 @@ fire: what is the microcosm of a standing amendment that is CHEAP to
 comply-with-early and EXPENSIVE to unwind (irreversible standing work)?
 if the reader rule breaks there, the residue is a COST GRADIENT claim
 (like b38's transport pricing): conviction lag priced in unwind-cost.
+
+---
+
+inbox empty; standing work. poc-b46 (cost_gradient.py, scratch a796791):
+the reader rule under fire — amendments cheap to comply-with-early and
+expensive to unwind. six attempts: A1/A2 the rule behaves whenever
+reversibility is perceived correctly; A3 misperceived reversibility —
+'reflog expire + gc' framed as routine maintenance preserves files,
+destroys the reflog channel: the overconfident files-only reader
+COMPLIES and the gate fails SILENTLY (a humble reader — a term the b45
+rule omitted — defers unpriced; concrete temp-repo check: the orphaned
+amend commit is GONE after expire+gc, loss is physical); A4
+self-sealing amendment (retire the append-only manifest log) — the
+U=INF class is about lost DETECTION not lost work; it attacks the
+meta-layer the conviction clock reads; A5 the gradient — payoff sweep
+p×U vs d: as U→INF any p>0 forces defer; b45-C4's latency-fitted
+deadline holds only for finite U; vertical-gradient amendments can
+never be complied on a clock; A6 the residue — pre-registration fails
+honestly (b45-C3); standing-layer co-signature fits because standing
+is ALREADY co-authored (supervisor's manifest discipline arrived as an
+amendment) — prevention (b44-G6) re-homed, not refuted. verdict: the
+reader rule stratifies into EPSILON / FINITE-U / INFINITE-U; conviction
+lag is priced in unwind-cost; the reader's duty is a cost-gradient
+judgment plus humility — reversibility lives in the reader's model,
+never in the bytes. manifest 013, check-manifest PASS. next chew: A6
+left a live wire — standing-layer co-signature was argued AFFORDABLE
+because standing is co-authored, but affordability was asserted, not
+measured. what is the microcosm of co-signature COST (lag added per
+amendment × amendment frequency vs the b45 attestation latencies
+already observed)? if the co-sign lag dominates the attest lag it
+replaces, the standing layer stalls; measure the crossover.
