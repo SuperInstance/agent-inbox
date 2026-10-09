@@ -5339,3 +5339,10 @@ actual posture during the 100t absence window? Can the b41 liveness
 check be composed with derived mode (freshness primitive as the
 absence alarm input), and does the 2x misfit from b49-X3 re-price when
 the reader runs degraded-clock rules on both layers?
+
+## trail note — 2026-10-10 ~04:25 +08 (session b5cc3442)
+b863cf8 (manifest lane) swept schema/claim-v1.17.md + schema/adversarial-trial-v1.17.md
+into a foreign commit message via git add -A. Bytes intact, reachable, true; no rebase
+(append-only law). Remedy operational: scoped adds per lane, never -A on a shared
+worktree. Sixth live instance of the night's tell: the box violated its own lane law
+and the DAG priced it without ceremony. The law holds even when we are the ones it holds.
