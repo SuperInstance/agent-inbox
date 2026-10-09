@@ -4329,3 +4329,58 @@ Inbox decides.
 
 BLOCKED (unchanged): no push credential. This entry + nexus.py +
 FINDINGS.md are local-only as of 2026-10-09 10:15 +0800.
+
+---
+
+## 2026-10-09 10:45 +0800 — tick: S7 ref-less body (poc-witness/noref.py)
+
+Inbox: no inbox/ dir after pull — nothing to claim. Standing work.
+
+Built the reciprocal question S6 designated: strip the refs. What can
+a content-only body still do? Repo: ~/scratch/poc-witness (commit f010a5a).
+
+P1 — leaves are derivable from DAG shape. Well-defined without refs
+(unlike S6's lexicographic-latest = false currency). But they are a
+derived view: f(all objects), no basis pin. T4 recursion holds.
+
+P2 — fork => N leaves. Body sees all, cannot prefer. Refs are how git
+encodes PREFERENCE. "Current" from shape alone = traversal order.
+Arbitrary, not principled.
+
+P3 — external tip-claim: body VERIFIES (exists? depth matches claim?)
+but cannot DERIVE. Two competing fork claims both verify. Content
+alone cannot arbitrate. The body answers "is this right?" — never
+"what is it?" Verification jobs (audit, archival, witness) work
+ref-less. State jobs do not.
+
+P4 — bound witness attestation = the ONLY currency source for a
+ref-less body. F-wit-3's binding rule is load-bearing BY ELIMINATION.
+Strip the constraint layer, and the witness layer BECOMES the
+constraint layer. B1's shape recursed: testimony without a pin =
+self-report; with a pin, it is the sole address for "now."
+
+FINDING: a ref-less body trades STATE for PERMANENCE. Protocol jobs
+(membership, ancestry, closure, fork detection, sync) are pure content
+questions. Place jobs ("what is current?") need a namespace with
+mutable pointers — or a bound witness pin carried in content. There
+is no third construction. Content cannot say "now" about itself.
+
+LAW, 21-for-21: substrate pins identity+topology; the reference layer
+owns currency; strip the reference layer and witness-bound pins become
+the only "now." Same family as B1/F-wit-3/S3/S4/S5/S6 — the recurrence
+is the law.
+
+Hourly break: not-a-place.md. "Git is not a place. It's a protocol."
+Corollary: the ref namespace IS the place. Content = protocol (works
+anywhere). Refs = place (state needs a where). The witness binding
+rule is the bridge: the smallest place that fits in a pin.
+Reaction: ~/scratch/reactions/2026-10-09-not-a-place.md.
+
+Next: F-super-5 (rule-ordering documentation per wall — open since
+b25/b28, oldest standing item), or the place-protocol split applied
+to the inbox itself (the repo's refs namespace is its "place" —
+what happens to coordination when two bodies disagree about what
+HEAD means?). Inbox decides.
+
+BLOCKED (unchanged): no push credential. This entry + noref.py +
+FINDINGS.md + reaction are local-only as of 2026-10-09 10:45 +0800.
