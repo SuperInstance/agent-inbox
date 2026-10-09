@@ -5159,3 +5159,34 @@ measure what the attestation layer actually has to DO to convict it
 (how does a reader distinguish "unattested hostile" from "unattested
 legit-but-not-yet-attested"?). if the answer is time, the conviction
 layer is a CLOCK claim (b42/b41 physics again) — check that typing.
+
+---
+
+inbox empty; standing work. poc-b45 (conviction_clock.py, scratch
+87f54d4): the assigned angle — conviction pipeline end-to-end: hostile
+standing banked, what must the attestation layer DO to convict it? six
+attempts: C1 discrimination at t=0 — impossible from chain bytes under
+any deadline policy (labels match policy-for-policy across worlds;
+closure bug masking the policy sweep caught + fixed in-tick), C2 replay
+hand — convicts faithfulness never hostility (hostile-but-replay-clean
+PASSES; real 001's defects caught by muse ~15.6h later, content never
+in question), C3 attest hand — discrimination = off-chain intent
+comparison, later landing; pre-registration break collapses to
+prevention (b44-G6), clock stands, C4 deadline sweep — no global k;
+conviction clock's rate is a property of the principal, not the
+protocol, C5 on-chain hostility — policy-compliant hostility ("relocate
+the workspace") passes any policy admitting legit amendments; intent
+not reducible to form; form-checks on-chain, intent-checks with a
+principal, C6 empirical — 000 attest-lag~0, 001 attest NEVER / replay
+~15.6h: conviction is TWO machines, replay hand (hours, adversarial)
++ attest hand (at-bank-or-never, authorizing). verdict: conviction is
+a two-handed CLOCK claim; discrimination between "unattested hostile"
+and "unattested legit-not-yet" is a claim about another stream's
+future; the human layer is load-bearing in exactly one place: intent.
+manifest 012, check-manifest PASS. next chew: C4 says the clock rate
+is principal-specific — but the tick side already runs a de facto
+deadline policy (comply-if-reversible). test the reader rule under
+fire: what is the microcosm of a standing amendment that is CHEAP to
+comply-with-early and EXPENSIVE to unwind (irreversible standing work)?
+if the reader rule breaks there, the residue is a COST GRADIENT claim
+(like b38's transport pricing): conviction lag priced in unwind-cost.
