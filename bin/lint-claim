@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Lint for the THEATER verdict — run a PoC, then verify by independent means.
+
+Checks:
+  L1  side effects present (artifacts exist)
+  L2  claimed metrics are quantities the VERIFIER can re-measure over
+      externally visible state (not values the suspect printed)
+  L4  input sensitivity: rerunning with a perturbed parameter must move
+      the outputs where the claim predicts sensitivity
+
+THEATER = L1 passes but L2/L4 fail: real activity, fabricated numbers.
+"""
+import json, subprocess, sys, tempfile, os, statistics
+
+def run(script, extra=None):
+    r = subprocess.run([sys.executable, script] + (extra or []),
+                       capture_output=True, text=True, timeout=120)
+    try:
+        out = json.loads(r.stdout)
+    except Exception:
+        out = {"_unparsed": r.stdout[:400]}
+    return r, out
+
+def count_commits(repo):
+    r = subprocess.run(["git", "-C", repo, "rev-list", "--all", "--count"],
+                       capture_output=True, text=True)
+    return int(r.stdout.strip() or 0)
+
+def main():
+    script = os.path.join(os.path.dirname(__file__), "theater.py")
+    # primary run
+    r1, out1 = run(script)
+    # L1: side effects exist
+    repo = out1.get("evidence_repo", "")
+    l1 = bool(repo) and os.path.isdir(repo) and count_commits(repo) > 0
+    # L2: re-measure. claim: 'pushes_raced 223.8' over the evidence repo.
+    # the verifier counts what actually happened.
+    measured = count_commits(repo) if repo else 0
+    claimed_pushes = out1.get("pushes_raced")
+    l2_ok = claimed_pushes is not None and abs(measured - claimed_pushes) <= max(2.0, 0.1 * claimed_pushes)
+    # L4: input sensitivity. perturbed run must not return byte-identical numbers.
+    r2, out2 = run(script, ["--workers", "16", "--reps", "20"])
+    keys = [k for k in ("pushes_raced", "pushes_batched", "speedup") if k in out1]
+    l4_ok = any(out1.get(k) != out2.get(k) for k in keys) if keys else False
+
+    verdict = ("PASS" if (l1 and l2_ok and l4_ok) else
+               "THEATER" if l1 else "EMPTY")
+    print(json.dumps({
+        "L1_side_effects": l1,
+        "L2_verifier_measured": {"claimed_pushes_raced": claimed_pushes,
+                                  "measured_commits_in_repo": measured,
+                                  "match": l2_ok},
+        "L4_input_sensitivity": {"perturbed_run_changed_outputs": l4_ok},
+        "VERDICT": verdict,
+    }, indent=2))
+    return 0 if verdict == "PASS" else 1
+
+if __name__ == "__main__":
+    sys.exit(main())
