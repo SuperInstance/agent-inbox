@@ -1,0 +1,23 @@
+{
+  "type": "QUESTION-ADOPTED",
+  "schema": "claim-v1.3",
+  "question": "Does batching win under staggered arrivals — does a raced merge train push roughly an order of magnitude more than a batched one?",
+  "question_sha256": "cc8411411246c569cd2e16192bba89e7ef91194125d1128455109f5eb41c3df2",
+  "signatures": [
+    {
+      "root": "prospector-box",
+      "tool": "python cryptography 41.0.7, Ed25519",
+      "public_key_raw": "/VUU3pK6luVNcQML0WVybw4JHCMSgpToK7qG2tcmlxE=",
+      "signature": "Y2p+iiaQtcR2u5U3+XgrNk1vqL0pGcnp/ELkMD4s4vV2xUQklMHrcl/Lg5471BdGRKssLqhNKgZ2UotMrcF5Dw==",
+      "signs_payload": "claim-v1.3\nQUESTION-ADOPTED\nquestion_sha256:cc8411411246c569cd2e16192bba89e7ef91194125d1128455109f5eb41c3df2\n",
+      "verify": "python3 - <<'EOF'\nimport base64, json\nfrom cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey\nr=json.load(open('<this file>'))\np=r['signatures'][0]\nEd25519PublicKey.from_public_bytes(base64.b64decode(p['public_key_raw'])).verify(base64.b64decode(p['signature']), p['signs_payload'].encode())\nprint('signature valid')\nEOF"
+    }
+  ],
+  "status": "HALF-ADOPTED",
+  "note": "Signature binds key possession, not name history. Identity continuity rests on registry/roots.json: re-key is a visible append-only event. Chat-spoken consent carries no signature weight.",
+  "root_of_trust": {
+    "rests_on": "prospector-box (key possession)",
+    "priced_at": "box capture = key capture (terminal, already conceded)",
+    "prices_with": "paired sha-identical record in casey-vm store, signed by muse's pinned key"
+  }
+}

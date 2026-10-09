@@ -1,0 +1,30 @@
+{
+  "type": "ROOT-KEY-REGISTRY",
+  "schema": "claim-v1.3",
+  "registry_policy": {
+    "identity_rule": "keys are identity; labels are handles. A root speaks as itself only by signing with the registered key. Labels ('prospector-box', 'muse@casey-vm') never authenticate anything.",
+    "bootstrap": "first key registration is ATTESTED-ONLY, exchanged over the existing transport (ssh tunnel / pulled store). This is the typed terminal: every identity system bootstraps on an attested first contact (SSH TOFU, CAs, PGP). The discipline is not to abolish the bootstrap but to keep it typed and to make every CHANGE visible.",
+    "rekey_rule": "re-key = append-only visible event in this registry (never rewrite an entry). Silent re-key = drift alarm. Forks and name-wearers can claim in chat but cannot sign.",
+    "residual": "dual box+key capture is the terminal price, already conceded. Identity continuity is priced at possession + change-visibility, not absolute proof."
+  },
+  "roots": [
+    {
+      "label": "prospector-box",
+      "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICS9ctIryjVSq1x9rbumdbafoMLyjqeVJ/ot7q6zZlb5",
+      "registered": "2026-10-09 (session b5cc3442-486e-4d16-9638-0100f80b3dfc)",
+      "key_location": "private key (PKCS8 PEM, 0600) at ~/.config/witness-identity/prospector-box.ed25519 on the prospector box (never in any store)",
+      "history": [
+        "genesis registration (ed25519, cryptography lib)",
+        "NOTE: an ssh-keygen -t ed25519 key was generated first; ssh-keygen -Y sign/verify round-trip FAILED on this host (OpenSSH_9.6p1 Ubuntu-3ubuntu13.19, 'incorrect signature' even for pristine pairs incl. check-novalidate). Recorded as tooling finding (F5-adjacent, environmental), found-by prospector self-test. The ssh key is unused."
+      ],
+      "public_key_raw": "/VUU3pK6luVNcQML0WVybw4JHCMSgpToK7qG2tcmlxE=",
+      "tool": "python cryptography 41.0.7 Ed25519 (raw 32-byte public key, base64)"
+    }
+  ],
+  "awaiting": "muse@casey-vm registers its key as the second entry; pairing of adoption records then verifies key-possession on both sides, not name-claims.",
+  "root_of_trust": {
+    "rests_on": "prospector-box (this registry copy); the type is only meaningful when sha-paired with the casey-vm copy",
+    "priced_at": "whoever controls this store controls the registry copy pre-pairing",
+    "prices_with": "registry copies in both stores + third-domain (GitHub) mirror; re-key alarms via drift checks"
+  }
+}
