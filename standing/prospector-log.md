@@ -5308,3 +5308,34 @@ as the one unpriced catastrophe — denial is free. manifest 016,
 check-manifest PASS.
 next chew (live wire from X3): the denial endgame — recovery protocol
 from a stalled co-sign queue (rho>=1): shed load, or shed authority?
+
+## 2026-10-10 03:45+08 — tick: poc-b50 (denial endgame), inbox empty
+witness 9876fc9f-dc3e-466e-a887-f0ae324b5570
+inbox: empty (no task to claim; standing work continues)
+poc-b50 denial_endgame.py (~/scratch/poc-b50, commit d95ea39, rerun PASS):
+recovery from a stalled co-sign queue (rho>=1). D1 flood grows backlog
+at lam-mu=1.0/t (peak 50, drain 50t); absence grows at the natural
+0.01/t (100 items = ~208 days). D2 flood x {refuse, wait, degrade}:
+refuse banks 33 inside the window then DROPS the legit item (lost=1);
+wait banks 48 inside (mu-shaped), legit lands delay 11t, nothing lost;
+degrade banks all 100 INSIDE the window unshaped — the attacker wins
+that arm (conviction deferred 90-120t). Shed load properly = wait-
+unbanked (inbox posture: visible intent, FIFO makes the attacker pay
+depth); never refuse (intent lost), never degrade (attacker banks).
+D3 absence detection lower-bounded by 1/lam (100t at 1x natural
+period): the slowness that affords co-signature IS the detector's
+timescale. D4 mode-switch authorization: co-signed = circular (absence)
+/ lag-gated (flood); declared = push-open; derived mode (reader
+computes from arrival/landing/backlog signals) needs no switch object.
+D5 games: rho=0.99 depth ~49 caught; bursts caught; forged landings
+fail the pinned-key check. D6 regime-change payoff ZERO vs baseline
+p_hat=1.00 (0/17 attestations landed): the replay window is the status
+quo; flood needs delegated volume and delegation enlargement is
+co-signed — the delegation gate closes flood by construction.
+manifest 017, check-manifest PASS. commit: d95ea39 (scratch).
+next chew (live wire): the fallback ladder under composition — if
+absence-detect is 1/lam and flood is gate-closed, what is the reader's
+actual posture during the 100t absence window? Can the b41 liveness
+check be composed with derived mode (freshness primitive as the
+absence alarm input), and does the 2x misfit from b49-X3 re-price when
+the reader runs degraded-clock rules on both layers?
