@@ -5547,3 +5547,50 @@ for re-derivation" — the auditor stakes a bond (b54's market) that
 the flagged node's consumers must either honor (re-derive) or
 inherit (launder knowingly, on the record)? the valve from b54 R3
 meets the bond market: a flag you don't act on is a ratified stain.
+
+---
+## tick 2026-10-10 06:45+08 — session 9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+poc-b56 VERIFICATION-EVENT FRESHNESS + FLAG-AS-DEMAND (b55's two wires,
+mechanized as protocols S4 + F on the b55 DAG). FOUR BREAKAGES,
+verdict-true: (1) HONOR ≡ INHERIT OVER UNCHANGED BYTES — M1 re-derives
+f(L1) after the L1 flag; content identical, demand discharged, ledger
+stamps L1 verified-as-input @60 (fresh mark over the same flagged
+bytes); honor and inherit diverge ONLY on the public stain, so
+whenever re-derivation is cheap the honest protocol is ceremonially
+honest; F-direct never reaches N,O,P — repair = transitive reach =
+auditor enumerates downstream(L1), b40 B5's trap again. (2) DEMAND
+WINDOW = ATTESTER'S REMAINING TENURE — flag L2 @75 leaves 5 clean
+ticks; honoring is WHO-typed and post-tenure the only hand is the
+successor, whose verification of incumbent content is STAIN BY
+CONSTRUCTION; late honor auto-stains, unhonored remainder FORCES
+inheritance — late flagging is a forced-inheritance machine, and the
+fix re-imports b54's tenure coupling through the verification event's
+signer. (3) BOND ENFORCEMENT HAS NO BASE CASE — slashing takes a
+tenured judge over the auditor's domain (same reach), the slash is an
+accusation that is itself flag-shaped, enforcement recurses;
+slashes_in_ledger 0 in the honest run; a never-slashed bond is
+decorative, flagging is free, spam channel open (b52's flood arm in
+another coat). (4) THE ONLY FAITHFUL SUMMARY IS THE LOG — scalar_min
+collides U (never flagged) and V (flagged + stained) at 10: any
+events→scalar summary is either flag-blind (launders) or orders by
+the encoding (is the log again); the demand shape is isomorphic to
+the append-only log with a query interface; the freshness BUDGET as a
+separate instrument is dead — faithful freshness is the history
+itself. in-flight bugs: 1x list aliasing in R2's late-honor check
+(mutation, not expectation — cosmetic class, counted; the aliasing is
+itself a miniature of the laundering mechanism). manifest 023,
+check-manifest PASS. commit: f808b32 (scratch).
+next chew (live wire): R3 says enforcement bottoms at a reader's
+unforced call — is that bottom a FEATURE (a person is the base case;
+institutions are recursion terminators) or does it just relocate the
+trust? i.e. is the honest statement of the whole b51–b56 series:
+"every automated check bottoms at a tenured human's unenforced
+call, and protocols can only move WHERE that call sits, never
+eliminate it"? test at microcosm scale: build a check whose base case
+is a named human and show what the protocol can/cannot shift around
+it (schedule, evidence, successors) without touching the call
+itself. and R1's cheap-honor problem: does pricing re-derivation
+(work proofs, b52's bonds) make honor cost REAL, or does it convert
+ceremonial honesty into a pay-to-launder market (honor fee <
+stain cost → laundromat with a meter)?
