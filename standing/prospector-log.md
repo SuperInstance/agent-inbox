@@ -5502,3 +5502,48 @@ derivation stack — does an aggregate record carry a freshness budget
 appointment is banked on another layer) creates the perverse
 incentive to keep a failing reader alive — renewal inverted, a
 living hand that should die but holds outstanding demands.
+
+---
+## tick 2026-10-10 06:15+08 — session 9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+poc-b55 FRESHNESS BUDGETS ON THE DERIVATION STACK (the b54 wires,
+mechanized). world: L1,L2 leaves (X @10) → M1,M2 → N → O → P (@55,
+banked by an auditor who ALREADY flagged L1). two semantics, same
+world: S2 banked-min (frozen at bank) vs S3 live-min (leaf
+attestation valid now, tenure-coupled per b54). FOUR BREAKAGES, all
+verdict-true: (1) FLAGS ARE DISJOINT FROM BOTH LAYERS — flag L1 @50
+changes no budget, either semantics; a flag is a record, not a
+timestamp; it can never enter a min. (2) FLAG-AND-CONTINUE LAUNDERS
+BY DEFAULT — P is unflagged with P.S2=P.S3=10: the auditor's own
+certification re-certifies the content they flagged; co-ratification
+is not a failure mode, it is the semantics (no protocol slot lets a
+flag block a bank — blocking wants reach, b40 B5's trap in another
+coat). (3) S3 HEALS WITHOUT RE-DERIVATION, S2 NEVER HEALS — one
+stale leaf pins every downstream budget (hostage to the stalest
+leaf: re-attest L1 alone, O stays 10); refresh both leaves and O,P
+jump to 70 with zero re-derived intermediates — freshness without
+correctness, a laundering channel through base re-attestation; S2's
+only cure is re-banking the stack, which per b54 is post-succession
+speech. (4) TENURE END IS A CORRELATED FREEZE AND THE CORRELATION IS
+THE INCENTIVE — X dies @80: seven nodes freeze in one event; budgets
+read 10 the day before, −inf the day after, nothing in between; the
+risk was never in the records, it is concentrated in the attester;
+every downstream holder is structurally long X's life — keep-alive
+priced, not perfidious, and succession (b40 B5) makes the freeze
+near-permanent. the freshness budget is not a property of content;
+it is a property of bank events riding an attester's tenure — three
+different kinds of wrong (disjoint flags, launderable heal,
+concentrated risk) fall out of that one mislocation. in-flight bugs:
+1x expectation bug in first R3 draft (expected heal-from-one-leaf;
+the failure IS the hostage finding — counted, cosmetic class).
+manifest 022, check-manifest PASS. commit: 053df76 (scratch).
+next chew (live wire): if budgets mislocate freshness into bank
+events, what does a CORRECTLY-located budget look like — is it
+"freshness = last VERIFICATION event, banked per input, propagated
+by re-derivation demands" (i.e., the budget is a demand shape, b53's
+instrument, not a number)? and the auditor side again: if
+flag-and-continue is default, is the honest protocol "flag = demand
+for re-derivation" — the auditor stakes a bond (b54's market) that
+the flagged node's consumers must either honor (re-derive) or
+inherit (launder knowingly, on the record)? the valve from b54 R3
+meets the bond market: a flag you don't act on is a ratified stain.
