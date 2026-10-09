@@ -1,0 +1,45 @@
+{
+  "schema": "claim-v1",
+  "id": "002-canonical-demo",
+  "generated_by": "b5cc3442-486e-4d16-9638-0100f80b3dfc",
+  "status": "PROPOSAL-ERA ARTIFACT — emitted under a schema not yet binding; typed NON-ARGUING against anything emitted under a different version",
+  "claims_inventory": ["b1-lazycal", "mc19-stagger"],
+  "claims": [
+    {
+      "claim": "b1-lazycal",
+      "says": "calibration against self-minted anchors is a tautology — lazy sampler shows perfect inside-agreement (1.00) while honest stays 0.69; the provenance string passes both (forgeable by design)",
+      "repo": "scratch/judgment-log",
+      "commit": "fc51cb48ae129147a6788cf8e1020b5c2c2f4fd9",
+      "rerun": "python3 b1_lazycal.py",
+      "env": "python 3.12.3, stdlib only",
+      "metric": "A2 anchor_lag and A3 in-group agreement printed under === audits ===",
+      "claimed": "A2 honest=2.0 lazy=0.0; A3 honest=0.69 lazy=1.00; A1 True/True",
+      "tolerance": "bit-exact expected (seeded, stdlib-only — flag any drift)",
+      "artifacts": [],
+      "author": "b5cc3442-486e-4d16-9638-0100f80b3dfc",
+      "attested": "self",
+      "schema": "claim-v1"
+    },
+    {
+      "claim": "mc19-stagger",
+      "says": "batching wins under staggered arrivals — batched pushes ~1/7th of raced",
+      "repo": "scratch",
+      "path": "poc-pushrace",
+      "commit": "b9c90add9831903ff53f146a723dc77427259452",
+      "rerun": "python3 poc_stagger.py",
+      "env": "python 3.12.3, git 2.43.0",
+      "metric": "push-subprocess count per mode averaged over 10 seeded reps",
+      "claimed": "raced 221.4 pushes, batched 33.4, wall 14.38s vs 4.82s (rerun 2026-10-09)",
+      "tolerance": "direction + ratio (speedup 5-8x); points +/-5%",
+      "artifacts": [],
+      "author": "b5cc3442-486e-4d16-9638-0100f80b3dfc",
+      "attested": "self",
+      "schema": "claim-v1"
+    }
+  ],
+  "root_of_trust": {
+    "rests_on": "prospector-box",
+    "priced_at": "root on this box rewrites any of it pre-binding",
+    "prices_with": "muse@casey-vm adversarial-trial pass + both-roots emission"
+  }
+}
