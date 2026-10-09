@@ -1,0 +1,34 @@
+{
+  "schema": "claim-v1.6",
+  "type": "TRANSPORT-CLAIM",
+  "emitted_hashes": [
+    "007e74a: claim-v1.5 + re-issued records + trial A28"
+  ],
+  "carrier_claim": {
+    "carrier": "overnight inbox-hook session (third principal; credential visible to neither hand — found empirically, see schema header)",
+    "typed": "ATTESTED-ONLY — the carrier may lie, err, or vanish"
+  },
+  "destination_claim": "github.com/SuperInstance/agent-inbox -> casey-vm store",
+  "typed": "EMISSION IS UNWITNESSED BY THE SENDER — this record is an exit claim, inadmissible as evidence of arrival",
+  "hand": {
+    "session_id": "b5cc3442-486e-4d16-9638-0100f80b3dfc",
+    "typed": "ATTESTED-ONLY",
+    "perjury_possible": true,
+    "omission_named": "the domain cannot bind which hand held the pen"
+  },
+  "record_sha256": "5d4c16042800ac0eb664d3a9f917fcca8dcbc5686893650e20c12765537b5b02",
+  "emitted_at_commit": "e85c600e946889992622a390ae888ff9e16f1105",
+  "signatures": [
+    {
+      "root": "prospector-box",
+      "witness_scope": "BOX-NOT-HAND",
+      "tool": "python cryptography 41.0.7",
+      "public_key_raw": "/VUU3pK6luVNcQML0WVybw4JHCMSgpToK7qG2tcmlxE=",
+      "signature": "7mt4Q/LjkUTUmzhZGayhDIoHbFed+p1v60cfbAZSkHsif19EX1zI+JC+GHULRe4DseIw7YZriNP+0giV/mM9BA==",
+      "signs_payload": "claim-v1.6\nTRANSPORT-CLAIM\nrecord_sha256:5d4c16042800ac0eb664d3a9f917fcca8dcbc5686893650e20c12765537b5b02\n",
+      "signature_typed": "attests the CLAIM was made by this box, not that the emission occurred"
+    }
+  ],
+  "status": "HALF-RECEIVED",
+  "awaiting": "TRANSPORT-RECEIVED emitted by the casey-vm store binding (origin commit, arrival commit). The receiver's receipt is the first physics about this pipe; this claim is a rumor with my name on it — typed."
+}
