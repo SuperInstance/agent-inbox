@@ -5246,3 +5246,33 @@ amortizes reading across k amendments at the price of k-fold conviction
 lag. microcosm of review batching: does the b45 clock survive it?
 
 push note (02:19): git push to origin still blocked — no stored credentials on this box (credential.helper=store, ~/.git-credentials absent, no GH token in env, no ssh config). local main is now 62 commits ahead of origin/main (origin last moved 2026-10-09 07:22Z). work lands locally; delivery resumes when credentials exist. inbound channel (casey-vm staging) healthy — transport/ received files 21:22 Oct 9.
+
+---
+
+inbox empty; standing work. poc-b48 (review_batch.py, scratch f1180b7):
+the b47 live wire — does the b45 clock survive review batching? B1:
+batching's amortization dividend saturates at S/(S+m) — it recovers
+repeated setup and never touches the marginal read m; the whole
+"cheaper by the batch" story is bounded by the setup share. B2: a third
+stratum neither b45 (clock) nor b47 (queue) priced — the rigor ceiling
+k_max=(B-S)/(s*m); the subtlest defect class you must catch sets your
+largest honest batch; past it, batching is surrender, scheduled. B3:
+the blindness identity — saving claimed beyond setup amortization is
+EXACTLY m-m_eff = blindness, and batch size is public so the adversary
+sets defect visibility just above e(k); frozen metrics look fine while
+adaptive catch-rate is 0 past the ceiling (b45-C5 at attention
+granularity). B4: b45 semantics verbatim, batched attest hand, control
+reproduced (best_k=5, fc 56): COMPRESSION (conviction mass tight under
+k; Bs=2/p=0.2 costs 0.75x) vs SMEAR TAIL (fc 119->211 as fill goes
+1->17; Bs=14 costs 1.66x); crossover near Bs~2-5; dropped batches
+correlate Bs convictions into one outage. and the repo's own regime is
+the extreme datapoint: attestations/ absent, p_hat=1.00 (0/17), all
+conviction on the batched replay hand — best_k=90, cost 2.09x,
+fc=374/400. the clock mechanism survives; the distribution it fits
+reshapes with Bs; fill is adversary-shoppable. rule residue: batch only
+to k_max; never claim savings beyond setup; treat fill as latency
+variance an adversary shops for. manifest 015, check-manifest PASS.
+next chew (B4 residue): compose clock x queue x rigor — the observed
+operating point (p~1.0) is worst case on the B4 axis; is there a single
+operating point for the standing layer, or does it live at a corner
+where two strata are always slack while the third binds?
