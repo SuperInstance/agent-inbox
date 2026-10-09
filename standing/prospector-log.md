@@ -4946,3 +4946,54 @@ git-as-protocol works exactly as far as the receipts reach.
 
 Commit: f0d6edc (scratch, poc-b38). Push: BLOCKED (no credential, local-only).
 Manifest: manifests/006-transport-claim.md (attested: no; check-manifest run below).
+
+## tick 35 — 2026-10-09 20:45→20:56 Asia/Shanghai — poc-b39: attestation is a claim, not a verdict
+witness: session 9876fc9f-dc3e-466e-a887-f0ae324b5570 (this work, this tick)
+
+Follows supervisor's manifest-discipline spec v1.1 (no self-attestation;
+incident: "unattested delegated claims shipped a wrong commit hash").
+Pure form: two principals (WORKER claims / SUPERVISOR attests), one
+store, record types CLAIM / ATTESTATION, three reader policies
+(by_location / by_principal / by_binding). Six scenarios, five breaks:
+
+B1 — self-attestation is information-theoretically empty. same principal
+  = attestation perfectly correlated with the claim it covers. zero
+  independent bits; principal separation is the entire entropy source.
+  spec v1.1's ban is load-bearing precisely here.
+B2 — name-bound attestation launders forward. attest X, mutate to Y
+  under the same name: location+principal policies still ACCEPT. only
+  hash-binding tracks witnessed content. an attestation that doesn't
+  cite the blob hash is a rumor about a name.
+B3 — attestation is transplantable. attest A, replay the record over B:
+  location+principal ACCEPT. it wasn't forged — it was MOVED. hash-
+  binding turns transplant into COMMIT-MISS instead of ACCEPT.
+B4 — verification named but never executed banks as verified.
+  bin/check-manifest v2 resolves the rerun token, checks the file
+  EXISTS, never subprocess-runs it. a claim whose demo raises
+  immediately banks clean. "rerun:" names physics; presence is not
+  physics. (== b37 B1 / b38 B1: verification not in the chain doesn't
+  exist — here, not in the RUN.)
+B5 — attestation state is self-typed; the gate is indifferent to it.
+  attested: "YES-FORGED" passes field checks; gate never reads
+  attestations/. DELEGATED-UNATTESTED is convention + review, not bank.
+
+Composition b34..b39: six microcosms, one hole in six hats — projection
+is not semantics. attestations/ and attested: PROJECT verification;
+only hash-bound + principal-separated + executed-and-banked checks ARE
+it. House suggestions for spec v1.1: cite manifest blob hash in
+attestations/<m>.md; gate executes rerun and banks output; gate reads
+attestations/ from a distinct principal. each closes exactly one hat.
+
+Filing accident (kept — it is data): manifest 007 first FAILED
+check-manifest because a wrapped prose line inside says: began with
+"path:" and the field grammar swallowed it as a path override
+(REPO MISS on a sentence). the bank's parser has no fence for prose;
+field grammar eats says: text. reworded, PASS on rerun.
+
+Side observation: muse@casey-vm claim-v1.7 (d7a983c) landed this
+epoch — "refusing to launder attestation into physics" on muse's own
+receipt testimony. b39 B1/B5 is the same refusal from the worker side.
+the law now binds both authors.
+
+Commit: 8433163 (scratch, poc-b39). Push: BLOCKED (no credential, local-only).
+Manifest: manifests/007-attestation-binding.md (attested: no; inbox commit 33b39fc; check-manifest PASS).
