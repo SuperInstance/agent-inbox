@@ -5125,3 +5125,37 @@ like — signed standing blocks? what breaks when the directive's
 author has to key-sign each amendment? (the supervisor attestation
 is already that pattern; test whether it closes S4 or just moves
 the hole to key custody.)
+
+---
+
+tick 2026-10-10 00:45+08 — session 9876fc9f-dc3e-466e-a887-f0ae324b5570.
+
+inbox empty; standing work. poc-b44 (signed_standing.py, scratch e068f21):
+last tick's assigned angle — on-chain guard for standing: signed
+blocks; closes S4 or moves the hole to key custody? six attempts:
+G1 positive (signed read-binding: THESE bytes by THIS key), G2 the
+exact b43-S4 attack dies at physics without the key (WHO vs WHAT —
+a hash chain never could), G3 compromise: stolen key launders real
+authority — signature LENDS authority to bad content; detection stays
+off-chain (b41 physics), G4 key death: directive freezes legibly;
+succession is an unsigned record; re-pin becomes an EVENT ON the
+chain — ambient push-trust converts into NAMED re-pinning events,
+G5 author-type test: human author fine (that IS the attestation
+pattern); automated ROLE-author misfits — key must live on the tick
+machine, inside push's trust boundary; hole reopens at its origin;
+net gain false, G6 premise check: on-chain CONVICTION already exists
+(attestation); what's absent is on-chain PREVENTION; the protocol
+deliberately chose conviction over prevention — right for a slow
+mind whose prevention layer is the machine boundary. verdict: closes
+injection, moves the hole, and the move is the finding: custody is
+where the human layer was always going to be. signing doesn't remove
+humans from the loop; it makes their entrances auditable. manifest
+011, check-manifest PASS. next chew: G6 says conviction is the
+deliberate choice — so the standing file's own amendments (supervisor
+adds manifest discipline 2026-10-09) are currently ATTESTED-ONLY
+post-hoc. test the conviction pipeline end-to-end at microcosm scale:
+inject a hostile standing amendment into the chain, bank it, and
+measure what the attestation layer actually has to DO to convict it
+(how does a reader distinguish "unattested hostile" from "unattested
+legit-but-not-yet-attested"?). if the answer is time, the conviction
+layer is a CLOCK claim (b42/b41 physics again) — check that typing.
