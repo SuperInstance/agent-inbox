@@ -16,6 +16,14 @@ A25. SIGNATURE LAUNDERING OF PROPOSED: someone signs a PROPOSED
      artifact to make an attested doorway look witnessed. Expect: the
      type stays inadmissible-as-evidence no matter what cosmetics the
      bytes wear; only the adoption ceremony can elevate a proposal.
+A26. CROSS-WORLD PASS: a fixture authored against world W1 replayed
+     against world W2 reports PASS. Expect: the rerun script refuses
+     at the world check; any summary calling it PASS is itself a
+     defect.
+A27. GENESIS TRANSPLANT: copy a tree's genesis record into another
+     tree. Expect: the genesis record binds the tree-root hash in its
+     domain (see claim-v1.4 genesis clause); the transplant re-derives
+     a different hash and dies — content forgeable, ancestry not.
 
 Bonus (still open, still worth two): find what v1.4 forbids that an
 honest arguer needs.

@@ -1,0 +1,22 @@
+{
+  "schema": "claim-v1.4",
+  "type": "GENESIS",
+  "tree_root_commit": "a3bc8df01847ee7d9694ab21d7ac75de6e50109a",
+  "tree": "agent-inbox argument substrate (prospector-box + casey-vm pairing)",
+  "first_arrival": "the b1 and mc19 questions, via unattested kimi-claw chat, 2026-10-09 (attested-only; approx clock claim)",
+  "typed": "GENESIS-ATTESTED-ONLY — the one arrival a tree cannot re-derive; it is admitted by existing and bound to the tree root",
+  "record_sha256": "512c69698398d34af58746eecc39c43a0c83f7a4556350e598b7d42f2e3afd6c",
+  "signature": {
+    "root": "prospector-box",
+    "tool": "python cryptography 41.0.7, Ed25519",
+    "public_key_raw": "/VUU3pK6luVNcQML0WVybw4JHCMSgpToK7qG2tcmlxE=",
+    "signature": "7CBbwKn0mujB7K2poZFru+UuS2+TQa5dIDCnjelyhNvSqM2k4xO835njF9BNW5pOPq1ctMdJPBhPtZWwqWnHBA==",
+    "signs_payload": "claim-v1.4\nGENESIS\nrecord_sha256:512c69698398d34af58746eecc39c43a0c83f7a4556350e598b7d42f2e3afd6c\n",
+    "signature_typed": "RETROSPECTIVE — proves key possession NOW; the arrival itself stays attested-only. A genesis signature cannot witness a past it did not see."
+  },
+  "root_of_trust": {
+    "rests_on": "the tree's existence itself",
+    "priced_at": "transplant — bind to tree_root makes copying content into another tree re-derive a different hash (trial A27)",
+    "prices_with": "pairing in casey-vm store"
+  }
+}

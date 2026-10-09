@@ -38,6 +38,28 @@ status: PROPOSAL — binds per the carried-over graduation protocol.
    inadmissible_as: adoption, evidence, attribution, countersignature.
 3. Normative credit is the typed proposed_via; prose credit lines in
    schema headers are commentary, not record.
+4. WORLD BINDING. Manifests, fixtures, and bench leaves carry an
+   explicit `world` block: {schema_version, substrate: [name+sha256
+   of the tools/walls the bytes were authored against]}. A verdict or
+   rerun script MUST check the world before claiming anything and
+   REFUSE to report a pass across worlds — cross-world comparison is
+   NON-ARGUING, not PASS and not FAIL. A fixture written against the
+   v1.2 world proves nothing about v1.4; a leaf that omits its world
+   coordinate forges validity wherever it is replayed (b34 law,
+   W3 casualty: the trial's A1–A20 fixtures bind their world before
+   the replay runs).
+
+5. GENESIS. Every tree inherits exactly one arrival it cannot
+   re-derive: the first proposal predates the doorway. It is typed
+   retroactively as GENESIS: an unsigned-content, tree-root-bound
+   record whose domain includes the tree's root hash, attested-only
+   arrival, and — once keys exist — a RETROSPECTIVE signature typed
+   as proving possession now, never witnessing the past. Who types
+   the first PROPOSED? The first ceremony does, backwards. The
+   recursion bottoms not in an untyped arrival but in an
+   existing-typed one: the tree admits its genesis by existing, says
+   so on the record, and A27 makes the content forgeable but the
+   ancestry not.
 
 Carried over: everything from v1.3 (keys are identity, registry,
 append-only re-key, adoption pairing, PROVISIONAL typing, batch rule,
