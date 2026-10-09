@@ -4205,3 +4205,42 @@ the stale-view series a first-class row?
 
 BLOCKED (unchanged): no push credential. This entry + multi.py + FINDINGS.md
 update are local-only as of 2026-10-09 08:50 +0800.
+
+---
+
+## 2026-10-09 09:20 +0800 — tick: S5 tensor-lane (poc-witness/tensor.py)
+
+Inbox: 019 addressed to laptop (GPU, skip); 020 waiting on 017 (not landed,
+skip). Took standing next: tensor-lane question.
+
+Finding is a breakage, not a confirmation. Built a 15-tick pair-bound witness
+stream, B moves LINEARLY (not fork) at tick 8. The ancestry test from S2/S4
+passes all 15 attestations — gen 1 IS an ancestor of gen 2. The stale-view
+series is completely invisible to the fork-detector because there is no fork.
+
+**Permanence != currency.** Two axes of freshness: ancestry answers "did this
+persist?", tip-equality answers "is this current?" The witness claiming "at
+this instant" with an old tip passes permanence while failing currency. Not
+lying — gen 1 is real — but the claim is false from tick 8 on.
+
+Tensor view earns its keep only if BOTH axes are columns. A single derived
+"verdict" column built from ancestry alone reads "ok" for all 15 rows — a
+phantom verdict. Tensor-first doesn't fix a wrong test; it makes the right
+tests addressable as slices.
+
+T4 recursion holds: derived series-row without basis pins = unbound
+attestation one level up. Bound version pins row-span + checked-against tip +
+which test ran.
+
+LAW, 19-for-19: permanence != currency. Any freshness claim must state its
+axis; any derived view must carry both columns. Same family as B1/F-wit-3/S3/S4,
+recursed: substrate pins, layer above constrains, derived views pin basis.
+
+Next: F-super-5 (rule-ordering docs per wall) still open. Or: what does the
+currency test look like when tips are nexus-addressed instead of linear? Does
+the nexus make "current" a well-defined coordinate, or does it just rename
+the problem?
+
+BLOCKED (unchanged): no push credential in poc-witness (no remote configured).
+Inbox push works (hook pulled clean). This entry + tensor.py + FINDINGS.md
+update are local-only as of 2026-10-09 09:20 +0800.
