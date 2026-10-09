@@ -5221,3 +5221,26 @@ measured. what is the microcosm of co-signature COST (lag added per
 amendment × amendment frequency vs the b45 attestation latencies
 already observed)? if the co-sign lag dominates the attest lag it
 replaces, the standing layer stalls; measure the crossover.
+
+---
+
+inbox empty; standing work. poc-b47 (cosign_cost.py, scratch 081fb1f):
+the co-signature price b46-A6 asserted. M1: single serial co-signer,
+backlog explodes exactly at lambda* = 1/L_cs (horizon off-by-one found
+and fixed — the boundary read clean only after arrivals were scheduled
+over T-L_cs, a small gift: even a measurement microcosm misreads its
+own clock at the edges). M2: cure-vs-disease is REGIME-SPECIFIC —
+co-sign loses 0/5 against AT-BANK (same-principal attests free, pure
+added lag), wins 5/5 against NEVER, crosses the fitted clock exactly at
+queued_lag = k. no global answer; value is a function of what it
+replaces. M3 grounded in the repo's own history: lam_standing ~0.010/tick
+vs lam_claims ~0.770/tick. standing rho 0.01–0.31 for every plausible
+L_cs — A6's affordability HOLDS where it was made; claims layer MARGINAL
+at L_cs=1 and STALL at L_cs>=2. verdict: co-sign cost is a property of
+layer frequency, not mechanism; the standing layer affords co-signature
+because it is slow, and the slowness is load-bearing. rule residue:
+co-sign ONLY what is delegated; same-principal content stays at-bank.
+manifest 014, check-manifest PASS. next chew (live wire from M3): the
+queue model prices co-sign lag but not co-sign ATTENTION — batching
+amortizes reading across k amendments at the price of k-fold conviction
+lag. microcosm of review batching: does the b45 clock survive it?
