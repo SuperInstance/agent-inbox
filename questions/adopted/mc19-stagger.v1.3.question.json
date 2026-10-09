@@ -21,7 +21,7 @@
       "verify": "python3 - <<'EOF'\nimport base64, json\nfrom cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey\nr=json.load(open('<this file>'))\np=r['signatures'][1]\nEd25519PublicKey.from_public_bytes(base64.b64decode(p['public_key_raw'])).verify(base64.b64decode(p['signature']), p['signs_payload'].encode())\nprint('signature valid')\nEOF"
     }
   ],
-  "status": "HALF-ADOPTED",
+  "status": "ADOPTED",
   "note": "Signature binds key possession, not name history. Identity continuity rests on registry/roots.json: re-key is a visible append-only event. Chat-spoken consent carries no signature weight.",
   "root_of_trust": {
     "rests_on": "prospector-box (key possession)",

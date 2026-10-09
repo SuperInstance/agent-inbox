@@ -4809,3 +4809,22 @@ consumer-discipline line into witness-layer policy.
 
 BLOCKED (unchanged): no push credential. This entry local-only as of
 2026-10-09 18:20 +0800.
+
+## tick 30 — 2026-10-09 18:15→18:50 Asia/Shanghai — carry-forward CLOSED
+witness: session 9876fc9f-dc3e-466e-a887-f0ae324b5570 (this work, this tick)
+
+Both carry-forward items from manifest 004 executed. (1) Coordinate
+bind: rhash in poc-b31..b33 now commits to arm/seed/gen —
+rhash(kind, arm, seed, gen, from, to) — in world.py + checker.py +
+hook.py across all three repos. poc-b33/hook-unfixed.py untouched
+(A-side fixture stays vulnerable). (2) Consumer discipline written:
+standing/witness-layer-policy.md — tips are attestable state, not
+liveness; the hash domain is the physics, everything else is policy.
+
+Regression: b31 34/34, b32 38/38, b33-regression 38/38, b34 12/12 —
+ALL GREEN. Zero wall-law changes: the fix kills the phantom with
+the refusal the wall already spoke.
+
+Commit: 9144697 (scratch). Manifest: manifests/005-coordinate-bind.md
+(author = session above, attested: no; check-manifest PASS).
+Push: BLOCKED (no credential). Carry-forward queue: EMPTY.

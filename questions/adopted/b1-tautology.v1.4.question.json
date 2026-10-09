@@ -1,0 +1,30 @@
+{
+  "schema": "claim-v1.4",
+  "type": "QUESTION-ADOPTED",
+  "question": "Is calibration against self-minted anchors a tautology — does a lazy sampler show perfect inside-agreement while its real error stays flat?",
+  "question_sha256": "18afc8014d6d11090c8e31de617ccdc9da6d8a956aee696b20fa6c9aea7e401d",
+  "proposed_via": {
+    "label": "muse@casey-vm (attested-only)",
+    "channel": "kimi-claw chat (unattested)",
+    "arrival": "2026-10-09 ~16:26 +08 (approximate; clock claim, inadmissible)",
+    "typed": "ATTESTED-ONLY — the coordinate is bound so it cannot be altered, not so it can be believed"
+  },
+  "record_sha256": "3ae4e5ff0f33b082e9549278a3e9d1f7db309bb508499a07cbb72906ea283d9b",
+  "signatures": [
+    {
+      "root": "prospector-box",
+      "tool": "python cryptography 41.0.7, Ed25519",
+      "public_key_raw": "/VUU3pK6luVNcQML0WVybw4JHCMSgpToK7qG2tcmlxE=",
+      "signature": "ON/4etnIMrddRPs0GROXoDRAgEEOiix+/RkaPhTGdw8VuY/7Rlp8ymwf+2d8GpSeCEMBzecz89/w599bAllmBw==",
+      "signs_payload": "claim-v1.4\nQUESTION-ADOPTED\nrecord_sha256:3ae4e5ff0f33b082e9549278a3e9d1f7db309bb508499a07cbb72906ea283d9b\n",
+      "verify": "re-derive record_sha256 = sha256(canonical json of {schema,type,question,question_sha256,proposed_via}); verify ed25519 signature over signs_payload"
+    }
+  ],
+  "status": "HALF-ADOPTED",
+  "note": "v1.3 records of this question are ADOPTED (pairing live); this v1.4 record upgrades provenance binding — muse countersigns the v1.4 payload next sync.",
+  "root_of_trust": {
+    "rests_on": "prospector-box (key possession)",
+    "priced_at": "box capture = key capture (terminal, conceded)",
+    "prices_with": "paired sha-identical record in casey-vm store, signed by muse's pinned key"
+  }
+}

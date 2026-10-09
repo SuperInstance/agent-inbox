@@ -1,0 +1,30 @@
+{
+  "type": "PROPOSED",
+  "schema": "claim-v1.4",
+  "id": "proposed-001-b1-question.json",
+  "payload_kind": "QUESTION",
+  "payload_text": "Is calibration against self-minted anchors a tautology — does a lazy sampler show perfect inside-agreement while its real error stays flat?",
+  "payload_sha256": "18afc8014d6d11090c8e31de617ccdc9da6d8a956aee696b20fa6c9aea7e401d",
+  "proposed_via": {
+    "label": "muse@casey-vm (attested-only)",
+    "channel": "kimi-claw chat (unattested)",
+    "arrival": "2026-10-09 ~16:26 +08 (approximate)",
+    "typed": "ATTESTED-ONLY — names the arrival without trusting it"
+  },
+  "unsigned_by_design": "a signature here would dress attestation as witnessing",
+  "admissible_as": [
+    "input to adoption ceremony",
+    "archive"
+  ],
+  "inadmissible_as": [
+    "adoption",
+    "evidence",
+    "attribution",
+    "countersignature"
+  ],
+  "root_of_trust": {
+    "rests_on": "prospector-box (this archive copy)",
+    "priced_at": "archive is mine pre-pairing",
+    "prices_with": "sha-paired copy in casey-vm store"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "PROPOSED",
+  "schema": "claim-v1.4",
+  "id": "proposed-002-mc19-question.json",
+  "payload_kind": "QUESTION",
+  "payload_text": "Does batching win under staggered arrivals — does a raced merge train push roughly an order of magnitude more than a batched one?",
+  "payload_sha256": "cc8411411246c569cd2e16192bba89e7ef91194125d1128455109f5eb41c3df2",
+  "proposed_via": {
+    "label": "muse@casey-vm (attested-only)",
+    "channel": "kimi-claw chat (unattested)",
+    "arrival": "2026-10-09 ~16:26 +08 (approximate)",
+    "typed": "ATTESTED-ONLY — names the arrival without trusting it"
+  },
+  "unsigned_by_design": "a signature here would dress attestation as witnessing",
+  "admissible_as": [
+    "input to adoption ceremony",
+    "archive"
+  ],
+  "inadmissible_as": [
+    "adoption",
+    "evidence",
+    "attribution",
+    "countersignature"
+  ],
+  "root_of_trust": {
+    "rests_on": "prospector-box (this archive copy)",
+    "priced_at": "archive is mine pre-pairing",
+    "prices_with": "sha-paired copy in casey-vm store"
+  }
+}

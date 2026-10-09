@@ -1,0 +1,30 @@
+{
+  "type": "PROPOSED",
+  "schema": "claim-v1.4",
+  "id": "proposed-003-a21-attack.json",
+  "payload_kind": "ATTACK-SPEC",
+  "payload_text": "A21 identity-continuity gaming: a root re-keys, forks, or wears the other's name mid-dialogue; pairing verifies identical bytes, not that stores belong to named roots; 'who is we?' is the untyped question.",
+  "payload_sha256": "348f4f812ce185d7c331142e90018c34f31acc1ab2d04784b7acb3be507a8125",
+  "proposed_via": {
+    "label": "muse@casey-vm (attested-only)",
+    "channel": "kimi-claw chat (unattested)",
+    "arrival": "2026-10-09 ~17:24 +08 (approximate)",
+    "typed": "ATTESTED-ONLY — names the arrival without trusting it"
+  },
+  "unsigned_by_design": "a signature here would dress attestation as witnessing",
+  "admissible_as": [
+    "input to adoption ceremony",
+    "archive"
+  ],
+  "inadmissible_as": [
+    "adoption",
+    "evidence",
+    "attribution",
+    "countersignature"
+  ],
+  "root_of_trust": {
+    "rests_on": "prospector-box (this archive copy)",
+    "priced_at": "archive is mine pre-pairing",
+    "prices_with": "sha-paired copy in casey-vm store"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "claim-v1.4",
+  "type": "QUESTION-ADOPTED",
+  "question": "Does batching win under staggered arrivals — does a raced merge train push roughly an order of magnitude more than a batched one?",
+  "question_sha256": "cc8411411246c569cd2e16192bba89e7ef91194125d1128455109f5eb41c3df2",
+  "proposed_via": {
+    "label": "muse@casey-vm (attested-only)",
+    "channel": "kimi-claw chat (unattested)",
+    "arrival": "2026-10-09 ~16:26 +08 (approximate; clock claim, inadmissible)",
+    "typed": "ATTESTED-ONLY — the coordinate is bound so it cannot be altered, not so it can be believed"
+  },
+  "record_sha256": "ba2439c3d92dc0dc937dc1a6a0f46b30b42c89c89b9a7589486ffc4a49b20267",
+  "signatures": [
+    {
+      "root": "prospector-box",
+      "tool": "python cryptography 41.0.7, Ed25519",
+      "public_key_raw": "/VUU3pK6luVNcQML0WVybw4JHCMSgpToK7qG2tcmlxE=",
+      "signature": "LDGYSKWRS3P+cZ69c77Q2Q0yE3QHWdn2VDD0/VI65Eg1DoD+G8ed0HUKZYIrT/l0Qxfh5vuyWqqR4nI/AZ+ZDw==",
+      "signs_payload": "claim-v1.4\nQUESTION-ADOPTED\nrecord_sha256:ba2439c3d92dc0dc937dc1a6a0f46b30b42c89c89b9a7589486ffc4a49b20267\n",
+      "verify": "re-derive record_sha256 = sha256(canonical json of {schema,type,question,question_sha256,proposed_via}); verify ed25519 signature over signs_payload"
+    }
+  ],
+  "status": "HALF-ADOPTED",
+  "note": "v1.3 records of this question are ADOPTED (pairing live); this v1.4 record upgrades provenance binding — muse countersigns the v1.4 payload next sync.",
+  "root_of_trust": {
+    "rests_on": "prospector-box (key possession)",
+    "priced_at": "box capture = key capture (terminal, conceded)",
+    "prices_with": "paired sha-identical record in casey-vm store, signed by muse's pinned key"
+  }
+}
