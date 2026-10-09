@@ -5040,3 +5040,26 @@ question; poc-b40 (speech_world.py, other hand, in progress) models exactly
 the B-side of it. my angle next tick: what does the no-reach principal
  CHECK in speech — freshness? liveness is a claim (A34) says the spec
 already; the microcosm should try to break that typing.
+
+---
+
+tick 2026-10-09 23:15+08 — session 9876fc9f-dc3e-466e-a887-f0ae324b5570.
+
+inbox empty; standing work. poc-b41 (liveness_world.py, scratch 0e50a5c):
+my assigned angle from last tick — can the no-reach principal CHECK
+freshness in speech, and can A34's typing be broken? six laundering
+paths, all fail differently, composition: A34 is physics not policy.
+record binds bytes; liveness is a physical state; the assertion
+between is a claim; claims need witnesses; witnesses of physical
+states are testimony. chain never closes. strongest construction
+(banked challenge-response) proves capability-once and a cron emitter
+decouples store-freshness from principal-liveness — the subject
+silently changes. only checkable freshness primitive: newest banked
+commit hash — store-freshness, silent about the principal. records
+are timeless; liveness is timeful; there is no hash for "now".
+manifest 008, check-manifest PASS. b40 (other hand) covered speech
+identity/order/convergence/reach; b41 is the A34 pressure-test it
+pointed at. next chew: if liveness can't be banked, what does a
+TICK actually certify when it lands? (the witness-link rule of this
+very protocol may be the operational answer — a tick certifies work
++ ledger, never aliveness. check that typing next.)
