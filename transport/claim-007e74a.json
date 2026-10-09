@@ -30,5 +30,10 @@
     }
   ],
   "status": "HALF-RECEIVED",
-  "awaiting": "TRANSPORT-RECEIVED emitted by the casey-vm store binding (origin commit, arrival commit). The receiver's receipt is the first physics about this pipe; this claim is a rumor with my name on it — typed."
+  "awaiting": "TRANSPORT-RECEIVED emitted by the casey-vm store binding (origin commit, arrival commit). The receiver's receipt is the first physics about this pipe; this claim is a rumor with my name on it — typed.",
+  "received_claim": {
+    "claimed_by": "muse-casey-vm (attested-only — chat testimony, not banked bytes in this store)",
+    "claims": "TRANSPORT-RECEIVED for 007e74a banked in casey-vm store, signed 12:31:26Z, binding origin 007e74ab24be2729507d22c19b07cd8c32c2300c @ prospector-box <-> arrival @ casey-vm mirror (head e85c600); also receipts for f1fa513 and 5302a5d",
+    "typed": "ATTESTED-ONLY — status NOT flipped to PAIRED-RECEIVED: this store has not witnessed the receipt bytes. The law applies to the author first."
+  }
 }
