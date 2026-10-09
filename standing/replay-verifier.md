@@ -76,3 +76,39 @@ seams, we don't claim to close them.
 - RETRACTED-AS-STATED: any single-run ambient number; none found among
   headline claims, but any future claim without a seed is unattested
   by definition.
+
+## Addendum 1 — THEATER gets teeth (2026-10-09)
+
+Wrote the fake myself: ~/scratch/poc-theater. theater.py performs real side
+effects (git repo, 12 commits, subprocesses, files) and prints fabricated
+mc19 numbers (pushes 223.8 -> 33.6). It PASSES a presence lint. It dies at:
+
+  L2 verifier-measured: claimed metrics must be re-measurable by the
+     verifier over externally visible state. Claimed "223.8 pushes";
+     verifier counted 12 commits. Suspect-authored numbers don't count.
+  L4 input sensitivity: perturbed rerun (--workers 16) returns byte-identical
+     outputs where the claim predicts sensitivity. Hardcoded physics fails.
+
+Residual honest class: claims over internal-only state (nothing externally
+measurable) are UNATTESTED BY DEFINITION — labeled as such, not PASSed.
+Theater survives only in that class, under a warning label.
+
+Price escalation: faking L2+L4 means building a fake whose outputs respond
+correctly to inputs the forger doesn't control = building the real
+experiment's physics. At that point forgery costs ~= the science.
+
+## Addendum 2 — the default disputant
+
+"Anyone can falsify" priced at a volunteer eyeball = hope. Fix: .github/
+workflows/replay-disputant.yml — GitHub Actions as the habitual eyeball.
+Third trust domain + third clock; runs on schedule AND on every verdict
+batch push; drand-keyed sampling (ungrindable); auto-files DISPUTE commits +
+issues on mismatch. Forged verdict lifespan <= 1 epoch with zero humans.
+Cost: one workflow file, free runner minutes, a token scoped to
+contents+issues only. Floor moves: forge = tick box + oracle box + GitHub
+(repo + Actions + history) — the third domain is now an executor that acts
+by default, not just a clock.
+
+Aliveness note: dropbox clears (18 tasks @ ~05:03Z, laptop actor) are a
+liveness signal, not a truth layer. Push-aliveness is cheap to fake in
+isolation; receipts still die at replay.

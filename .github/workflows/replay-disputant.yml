@@ -1,0 +1,49 @@
+name: replay-disputant
+
+# The default disputant: a habitual eyeball that runs WITHOUT anyone choosing
+# to look. Lives in the third trust domain (GitHub's runners + GitHub's
+# clock) — neither the tick box nor the verifier box controls it.
+# Forged verdict lifespan <= one epoch, zero volunteers required.
+
+on:
+  schedule:
+    - cron: "23 16 * * *"   # once per epoch, off-peak minute
+  workflow_dispatch:        # manual trigger also allowed (cheap contests)
+  push:
+    paths:
+      - "verdicts/**"       # a fresh verdict batch can trigger early dispute
+
+permissions:
+  contents: write           # to file DISPUTE records
+  issues: write             # to open dispute threads
+
+jobs:
+  dispute:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: epoch salt from drand (third-party clock, ungrindable)
+        run: |
+          # mainnet quicknet beacon; any public drand endpoint works
+          curl -sf https://api.drand.sh/chains/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public/latest \
+            | tee drand.json | python3 -c "import json,sys; print('drand_round='+str(json.load(sys.stdin)['round']))" >> "$GITHUB_ENV"
+
+      - name: select sample (drand-keyed; replay 100% at current fleet scale)
+        run: |
+          python3 .github/workflows/select_sample.py  # deterministic given drand round
+
+      - name: replay sampled verdicts in pinned containers
+        run: |
+          # each verdict carries: repo, commit, image hash, rerun command,
+          # captured-output hash. Rebuild, rerun, re-measure, compare.
+          python3 .github/workflows/replay_sample.py
+
+      - name: file DISPUTE records on mismatch
+        if: ${{ always() }}
+        run: |
+          # any mismatch -> signed-by-github DISPUTE commit + issue
+          python3 .github/workflows/file_disputes.py
+
+      # the workflow run log itself is a public, ordered witness.
+      # two transcripts that disagree = human reads. contest cost: zero.
