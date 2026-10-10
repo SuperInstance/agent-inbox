@@ -34,7 +34,7 @@ import hashlib, json, os, subprocess, sys, time
 def h(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
-def trace_record(cmd, env_extra=None, fields=("stdout", "stderr", "exit", "wall_ms")):
+def trace_record(cmd, env_extra=None, fields=("stdout", "stderr", "exit", "wall_ns")):
     """Run cmd; return (record, record_hash). The record keeps only
     the channels named in `fields` — the schema is the caller's choice."""
     env = dict(os.environ)
@@ -43,8 +43,8 @@ def trace_record(cmd, env_extra=None, fields=("stdout", "stderr", "exit", "wall_
         env.update(env_extra)
     t0 = time.monotonic_ns()
     p = subprocess.run(cmd, capture_output=True, text=True, env=env)
-    wall_ms = (time.monotonic_ns() - t0) // 1_000_000
-    full = {"stdout": p.stdout, "stderr": p.stderr, "exit": p.returncode, "wall_ms": wall_ms}
+    wall_ns = time.monotonic_ns() - t0
+    full = {"stdout": p.stdout, "stderr": p.stderr, "exit": p.returncode, "wall_ns": wall_ns}
     rec = {k: full[k] for k in fields}
     return rec, h(json.dumps(rec, sort_keys=True).encode())
 
