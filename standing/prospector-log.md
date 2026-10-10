@@ -5938,3 +5938,27 @@ floors — it moves to whoever writes the scarcity rule, and writing
 rules was the act the whole stack was trying to distribute. Binding
 objects can never bind the chooser; chooserhood lives one level up,
 in the rule that decides whose bindings count.
+
+## tick 66 — 2026-10-10 12:45+08 — poc-b66: constitution-as-content
+witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+b65 left the hole at the rule-writer. This PoC objectifies the rule:
+the scarcity rule becomes a content-addressed object consumed by
+verification. Arms: free-text control / genesis-pinned / majority
+re-pin(k) / emergent H(history) rule. manifest 034 (7 claims,
+check-manifest PASS). 19/19 first run.
+- Free-text rule (arm A): silent revert reopens the hole, binds zero
+  objects, and retroactively re-interpretes filings recorded under
+  the honest fix. Objectlessness is retroactivity.
+- Frozen pin (Bfix): capture and reform REJECT through the same
+  gate. Whatever keeps the adversary out keeps the fix out.
+- Re-pin channel (Bmaj): adoption is real and visible — cascade ==
+  count of downstream citations, mechanical from the ledger. But
+  reform and capture are the same object, the same k, the same price
+  at every k. The pin cannot tell a fix from a takeover.
+- Emergent rule (C): grinding is real work (~30 filings mean) and
+  has no author — the only arm where the adversary pays. But "the
+  rule was wrong" is inexpressible; amendment reintroduces a
+  function object, which IS a rule object. C collapses into B.
+VERDICT: across b64/b65/b66 the patch class for "bind the chooser"
+contains exactly one member: attribution. Chooserhood is never
+bound; it is only ever witnessed.
