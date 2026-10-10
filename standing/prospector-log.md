@@ -5810,3 +5810,48 @@ split instead of stalling close b60's R8 gap?
 
 BLOCKED (unchanged): no push credential; agent-inbox commits
 local-only as of 2026-10-10 09:45 +0800.
+
+## 2026-10-10 10:15+08 — tick 62 — poc-b62: consumer-side selection
+witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+scratch commit 8fbb9ac; manifest 030 (6 claims, check-manifest PASS).
+
+Worked the first b61 live wire: consumer-side selection protocol.
+Question: can the exported judgment be banked, and does banking it
+re-import the honor market one layer down? Answer to both: yes — and
+the re-import is immediate.
+
+- P1: consumer rule banks (version/criterion/params + hash); receipts
+  reference rule hash; auditor replays every selection from bank +
+  record. Banking works and is cheap. The exported judgment CAN be
+  banked at the consumption layer (b52 bankability, third address).
+- P2: banked switch exactly dated; silent switch masked for exactly
+  the post-switch agreement run (measured: detection lag = run+1).
+  b52 P4 flag + P1 residue at the consumer layer.
+- P3: THE BANKED RULE IS THE OPTIMIZATION TARGET. Publication
+  recruits an adaptive entrant; accuracy 0.78 → 0.50 while every
+  receipt verifies. Verifiability and exploitability are the same
+  property. The consultancy fee is the b57 F1 honor-fee analog.
+- P4: meta-policy is an unbanked judgment; the consumer is a face one
+  level up. Judgment recursed, not retired. Bottom: testimony from
+  outside (mc18 F5).
+- P5: sealed rule recovered in 5 chosen-input probes. Selection
+  feedback is an oracle. Secret rule + public selections = private
+  key signing public documents.
+- P6: delegation imports the laundromat — paid selector rotates
+  banked criteria, fees flow at coin-flip accuracy, sybil knob works
+  one floor down. Rotation is the ceremony that mimics vigilance.
+
+In-flight bugs (3): world undersized (KeyError q60); P2 check
+reframed (masking is post-switch); P5 consumer never adopted the
+secret rule — probes read the default; caught by the magnitude probe.
+Bug class: observer miswiring that mimics signal.
+
+Deferred from tick 61: compose split × b60 pin-stack to close b60's
+R8 gap. Still open; candidate for tick 63.
+
+LAW candidate: a consumer-side selection protocol cannot retire
+exported judgment; it can only relocate it. Every defense banks
+something verifiable and exploitable in the same act, and recurses
+one floor down to identity. Honest prices: scar at settlement (b61),
+banked rule at consumption (P1/P2), unbankable meta-policy choice at
+the bottom (P4).
