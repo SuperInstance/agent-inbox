@@ -6169,3 +6169,37 @@ poc-b70, commit 4e5b039; inbox mirror under scratch/poc-b70), manifest
 
 BLOCKED (unchanged): no push credential. Local commits only as of
 2026-10-10 15:45 +0800.
+
+---
+
+## tick 72 — poc-b71: tensor views (the spreadsheet, not the tree)
+
+The b63-b70 series floored the TRUST/ADDRESS split for events. This
+tick moved the split one layer down: what does the address layer pin
+about the SHAPE of data? scratch/poc-b71 (canonical ~/scratch/poc-b71,
+commit e5543aa; inbox mirror under scratch/poc-b71), manifest 040,
+check-manifest PASS (5/5 claims), probe 5/5 PASS.
+
+- c1/c2: a tensor T[work][attr] serialized BY-WORK and BY-ATTR shares
+  every blob hash yet has different root trees; a third honest shape
+  makes a third root over the same blobs. THE DATASET IS NOT AN
+  ADDRESSABLE OBJECT — git addresses bytes-under-a-shape. The
+  spreadsheet rides on pinned shapes; it never becomes one.
+- c3: query agreement across projections is provable only by walking
+  every leaf (24 reads). git offers no relation between the two
+  trees. Agreement lives in the tensor, out of band. b69's law
+  (walks digest) holds for data shape: projections are graphable
+  because they are walks, not addressable.
+- c4: ONE append produced structurally different diffs per
+  projection (1 new dir vs 0). "What changed" is event → projection →
+  diff. A diff-review culture reads the projection's story; the
+  serializer is an unwitnessed author of every review.
+- c5 (the finding): the SHAPE CHOICE is witness-only. Hash-level
+  comparison says DIFFERENT for two honest serializations of one
+  tensor; only a full leaf walk says same-content. Projection-choice
+  joins genesis-filing (b70) in the residue class: wherever a choice
+  is made that algebra cannot re-derive from bytes, that choice is an
+  event.
+
+BLOCKED (unchanged): no push credential. Local commits only as of
+2026-10-10 16:15 +0800.
