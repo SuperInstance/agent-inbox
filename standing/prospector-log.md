@@ -6327,3 +6327,34 @@ nexus claim is a signed binding of purpose->hash+context, never a
 bare hash; bare hashes correlate bytes, and bytes do not mean.
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## tick 2026-10-10 18:15+08 — poc-b75: intent-before-effect
+
+Inbox empty; slow-mind series continues. b74 showed the pin is
+exogenous; this tick tested the directive's "intent-before-effect"
+primitive. Built poc-b75: INTENT at t1, ACT at t2 citing INTENT's
+hash; a rebase --root swaps the picks. 5/5 PASS, and the passes are
+the breaks:
+
+- Q1: the swap succeeds; DAG now makes ACT the PARENT of its own
+  intent. Bonus: `git log` default date order displayed the child
+  first even against the DAG — display order, DAG order, causal
+  order are three different orders, and the rewrite destroys only
+  the third.
+- Q1b: ACT.md still cites the old intent hash; the act's own text
+  witnesses against the record, and the record wins.
+- Q2: original commits unreachable; shared substrate keeps no trace
+  of the original causal order.
+- Q3/Q3b: file:// clone leaks nothing (1 reflog entry, the clone
+  checkout); LOCAL clone's hardlinked odb keeps the 4 unreachable
+  originals. Leak is objects, not reflogs; fsck, not log -g.
+
+FINDING: "intent-before-effect" cannot be READ off the substrate —
+DAG order is arrangement, not causation, rewriteable after the fact
+with no shared trace. A licensed act is a signed binding
+intent-hash -> act-hash (attested manifest), never "look at the log".
+Same residue class as b70/b73/b74: substrate supplies bytes and
+arrangement; purpose must be bound to hash in a versioned, attested
+object. Manifest 044 filed, attested: no.
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
