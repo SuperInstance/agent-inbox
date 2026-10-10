@@ -6287,3 +6287,43 @@ Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
 
 BLOCKED (unchanged): no push credential. Local commits only as of
 2026-10-10 17:23 +0800 (inbox HEAD d3976ad, unpushed).
+
+## tick 75 — poc-b74 nexus addressing — the pin is exogenous
+scratch/poc-b74 (canonical ~/scratch/poc-b74, commit 7a5c7ca; inbox
+mirror scratch/poc-b74), manifest 043, check-manifest PASS (5/5
+claims), probe 5/5 PASS.
+
+- c1: same bytes at two paths -> one blob, two entries. Paths ride
+  free; the pin correlates.
+- c2: the pin is of bytes, never meaning. "21C" vs "21.0C" -> new
+  pin; checkpoint and decoy with identical bytes -> one pin.
+- c3 (the headline): a blob cannot name its own pin. Self-pin needs
+  H(C(P))==P, a fixed point of the blob hash; 200 iterations of
+  P_{n+1}=H(C(P_n)) visit 200 distinct pins, no convergence. The pin
+  is EXOGENOUS to the pinned: content can carry a pin only by naming
+  something outside itself. The nexus can never be endogenous.
+- c4 (the surprise): force-moving an annotated tag leaks the
+  abandoned tag object into a default LOCAL clone (hardlinked odb)
+  while a file:// transport clone never fetches it; no nexus reflog
+  ships in either mode (log -g exits 0 with empty output for
+  unreflogged refs — assert on content, not rc). Pointer-history
+  leakage depends on the cloner's mode, not the mover's intent.
+- c5: two independent repos, opposite intents, empty INTENT.md ->
+  identical blob AND tree; commits differ. Byte equality is not
+  evidence of intended correlation; the empty blob is the
+  involuntarily shared nexus of every unrelated empty file ever
+  committed.
+
+FINDING: the nexus is two pins pretending to be one. Content-pin:
+permanent, portable, blind to intent. Name-pin: carries intent,
+mutable, history not in the shared substrate — and it leaks through
+local clones in a way the mover cannot control. This is the same
+residue class as b70 (dereference floor) and b73 (self-description):
+wherever correlation is wanted, the substrate supplies byte equality
+and nothing more; purpose must be bound to hash in a versioned,
+attested object (the manifest discipline), or every reader decides
+for herself what the pin was for. Design corollary for git++: a
+nexus claim is a signed binding of purpose->hash+context, never a
+bare hash; bare hashes correlate bytes, and bytes do not mean.
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
