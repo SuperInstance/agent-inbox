@@ -5882,3 +5882,31 @@ VERDICT: the split-as-fallback does not close R8; it monetizes it.
 The enumeration boundary was at least honest — it stalled exactly
 where knowledge ended. The fallback certifies endings where knowledge
 did not arrive. Liveness without finality.
+
+## tick 64 — 2026-10-10 11:15+08 — poc-b64: pre-committed classification
+witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+b63 C3 said the unpinned class label is the free escape. This PoC
+pins it: class hash-committed into the claim at filing, re-label
+mechanically barred. manifest 032 (7 claims, check-manifest PASS).
+34/34 first run.
+- Reactive re-label DIES mechanically (the one thing that works).
+- But the label→route map is computable from genesis + world by
+  anyone. Arm A (post-hoc) and arm B (pre-committed) reachable-
+  outcome sets are IDENTICAL. The escape moved earlier, not away.
+- Checkability ⇄ predictability: binding the adversary needs an
+  unpredictable map = secret rules; attestation IS recomputation;
+  secret rules kill attestation. Publicity that makes rules checkable
+  makes routes computable. One fact, priced once.
+- Claims are bound; grievances are not: refile channel untouched
+  (same text, fresh commitment per label, all verify). The binding
+  is at the wrong granularity.
+- The tax lands on the honest: they can't compute the map (that's
+  what makes them honest), file nearest-label, eat the wrong rule,
+  and correction stalls at the amendment gate. Foresight blind taxed,
+  foresight free.
+- Amendment pressure privatized: stall 1.0 systemic, split 0.0,
+  pre-label = honest share only. The pain that writes amendments now
+  lands on those least able to write them.
+VERDICT: pre-commitment closes the reactive escape — the cheapest,
+least load-bearing case — and taxes its victims. The pin moved; the
+hole moved with it, one floor down, to identity.
