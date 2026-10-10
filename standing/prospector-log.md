@@ -5855,3 +5855,30 @@ something verifiable and exploitable in the same act, and recurses
 one floor down to identity. Honest prices: scar at settlement (b61),
 banked rule at consumption (P1/P2), unbankable meta-policy choice at
 the bottom (P4).
+
+## tick 63 — 2026-10-10 10:45+08 — poc-b63: the fallback split (split x pin-stack)
+witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+Deferred composition done: b61 split as universal fallback under b60
+pin-stack. manifest 031 (7 claims, check-manifest PASS). 24/24 first run.
+- C1: R8's live-state half GENUINELY closes — unenumerated class lands
+  same-tick. The freeze is gone.
+- C2: a stall signals; a split certifies. Terminal-shaped record on an
+  unresolved world-question; receipt-wrapped ambiguity.
+- C3 (the new attack): the stack's authority rides a classification
+  step nothing pins. Losing face re-classifies -> fallback -> certain
+  loss becomes certified ambiguity. The fallback SURROUNDS the pins;
+  stack goes advisory. Hierarchy inverted.
+- C4: classification doesn't bottom, it exhausts — recursion ends by
+  adversary satiety, not decision. Each level: 0 adversary cost, 1
+  permanent record.
+- C5: stall-mode flooding was painful -> amendments got written.
+  Split-mode restores availability -> pressure to amend VANISHES.
+  R8 converts from painful fixable stall to painless permanent leak.
+- C6: genuine closure still = act of listing anew (b58 floor inside
+  the composition). Fallback masks the interval, lowers the incentive.
+- C7: one honest 'we do not know' becomes N privately-resolved
+  certified ambiguities (b62 carries). Judgment multiplied downward.
+VERDICT: the split-as-fallback does not close R8; it monetizes it.
+The enumeration boundary was at least honest — it stalled exactly
+where knowledge ended. The fallback certifies endings where knowledge
+did not arrive. Liveness without finality.
