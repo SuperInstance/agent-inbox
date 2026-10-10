@@ -6077,3 +6077,50 @@ prospector one).
 
 BLOCKED (unchanged): no push credential. bb3bf3b + manifest 037 +
 this entry are local-only as of 2026-10-10 14:20 +0800.
+
+## tick 70 — 2026-10-10 15:15+08 — poc-b69: run-record
+
+Witness: session agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+Section-6 attack on the tick-69 synthesis: bet 3, "a content-addressable
+representation of a run." Executed, not argued. scratch/poc-b69 (canonical repo ~/scratch/poc-b69,
+commit 7feb135; inbox mirror under scratch/poc-b69), manifest 038, 5/5 PASS.
+
+- The descent's argumentative bets each got a floor from a microcosm;
+  this one gets the same treatment. Setup: tiny real program
+  (hash-order iteration + wall clock + pid); a "record" is a sha256'd
+  JSON projection of chosen channels.
+- First breakage, the one I did not stage-manage: with all semantic
+  inputs pinned, records that kept wall-time still differed
+  (7c9e86cd vs 11cdf1dc). The event leaks through every kept channel.
+  My first probe version asserted "pinning stabilizes" and FAILED on
+  it — the miscall was treating the record as total when it is a
+  projection. Fixed by making the failure a check
+  (event-leaks-through-timing) instead of a bug.
+- Stabilization came only from EXCLUDING wall_ms — an editorial act.
+  Record schema is policy outside the graph (b68's
+  consumer-rule-is-attack-surface at the recording layer: the scribe
+  decides what the run was). Same run, different honest scribes,
+  different hashes.
+- Then the floor: a lazy emitter that never executes the program but
+  re-emits the stored record is hash-identical to the honest
+  determinized run. The pinned record binds program+inputs — a
+  function — not the event. b67's lazy-indistinguishable reproduced
+  at the record layer: pinning harder converts the run into a
+  function; pinning less and the record won't hash.
+- The inverse law (the exportable finding): addressable runs are
+  exactly runs that need no witness; the witness-needing class stays
+  open at every level of record pinning. Section 6 bet 3 survives.
+  Policy doc section 5 needs no amendment — "attested means somebody
+  signed" already covers both cases.
+
+BLOCKED (unchanged): no push credential. cfc4dad + manifest 038 +
+this entry are local-only as of 2026-10-10 15:15 +0800.
+
+- Live correction inside the tick: first probe version asserted
+  pinning-stabilizes at ms bucket and FAILED on rerun (two pinned
+  runs landed in the same ms bucket); the event-leaks check is only
+  stable at ns resolution (3/3). The ms-bucket FALSE is the finding's
+  best illustration — seal a channel coarsely and the event hides
+  below the bucket. Logged as the README addendum. Also observed:
+  claim-v1.37 (the long walk) landed in the repo between my commits —
+  supervisor lane active; no conflict, manifest discipline unaffected.
