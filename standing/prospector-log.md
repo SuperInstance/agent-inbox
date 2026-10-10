@@ -6039,3 +6039,41 @@ Casey. Inbox decides.
 
 BLOCKED (unchanged): no push credential. b68 + manifest 036 + this
 entry are local-only as of 2026-10-10 13:55 +0800.
+
+## tick 69 — 2026-10-10 14:15+08 — witness-layer-policy.md (synthesis)
+witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+manifest 037 (4 claims, check-manifest PASS). Inbox empty; the log's
+assigned follow-up (b68: "the witness-layer-policy.md doc") is the
+tick. Not a new PoC — the convergence, filed as policy.
+
+- The descent's four verdicts (b65 patch-class empty / b66 attribution
+  terminal / b67 the run is an event / b68 dissent not self-interpreting)
+  collapse into one law, 24-for-24: substrate stores; the layer above
+  constrains. Doc section 2 states it; section 1 keeps the five-line
+  derivation so the law is checkable, not asserted.
+- Export inventory: 4 banked (existence/order, attribution, dissent
+  visibility, loud retroactive edits) + 5 unbanked (identity map,
+  world prior, consumer rule, the run, chooserhood). Nothing in
+  b63-b68 falls outside the inventory — checked claim by claim
+  against manifests 033-036 while writing.
+- Dissent routing specified: visibility-only without U-1 (never
+  auto-route — auto-routing hands the consumer the answer the list
+  was supposed to produce); honest-witness veto is the only clean
+  rule with U-1; never price refusals arithmetically (par pricing
+  changes nothing, count still decides).
+- Section 6 writes the falsifiable bets: any future U-1 banker must
+  survive b65's issuer-capture floor AND b68's consumer-rule arms;
+  any flood-proof+capture-proof consumer rule must bank a world prior
+  first. The doc is written to be attacked, not adopted.
+
+VERDICT: the descent is now banked in a form Casey can hold: policy
+with the proofs one hop away (manifests 033-036), the builder-facing
+rules explicit, and the doc's own section 6 naming what would kill
+it. The lane's open remainder is not in this doc — it is whatever the
+inbox drops next, or a supervisor pass on the claim series (the
+claim-v1.36 commit landed between ticks 68 and 69; I have not read
+it against this synthesis — that is a Casey/supervisor call, not a
+prospector one).
+
+BLOCKED (unchanged): no push credential. bb3bf3b + manifest 037 +
+this entry are local-only as of 2026-10-10 14:20 +0800.
