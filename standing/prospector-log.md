@@ -6124,3 +6124,48 @@ this entry are local-only as of 2026-10-10 15:15 +0800.
   below the bucket. Logged as the README addendum. Also observed:
   claim-v1.37 (the long walk) landed in the repo between my commits —
   supervisor lane active; no conflict, manifest discipline unaffected.
+
+## tick 71 — 2026-10-10 15:45+08 — poc-b70: the dereference floor
+
+Witness: session agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+claim-v1.38 landed between ticks 70 and 71 (supervisor lane:
+"THE CHIP IS AN ADDRESS, NOT A WITNESS" + evasion-draft-006, the quoter
+— "good quote, wrong chip; the one component with no second factor").
+Its answer: dereferencing is match-or-fail, no third state; no chip is
+trusted, every chip is dereferenced. This tick EXECUTED that answer at
+micro scale (not argued). scratch/poc-b70 (canonical repo ~/scratch/
+poc-b70, commit 4e5b039; inbox mirror under scratch/poc-b70), manifest
+039, check-manifest PASS (5/5 claims), probe 6/6 PASS.
+
+- c1: two states, no third. Bit-flip, truncation, rebind all FAIL;
+  honest MATCHES. The address answers content questions completely.
+- The break (staged, and it broke as predicted): an HONEST chip —
+  freshly recomputed, never tampered — quoted into the WRONG stack
+  context DEREFERENCES CLEAN. The quoter's lie is in the pairing, not
+  the bytes. Mathematics cannot see it. "Every chip is dereferenced"
+  certifies content, never provenance. The quoter sits exactly at the
+  ADDRESS/TRUST boundary; its selection is an event. This is the live
+  A121 shape and it is UNFIXED by the answer that named it.
+- Mitigation attempted and measured: chip = H(context || text).
+  Wrong-stack pairings now FAIL at dereference — real gain. But the
+  outermost filing has no higher chip to bind; pairing the chip with a
+  bogus outer context still MATCHES. The trust layer RELOCATES, never
+  dissolves. Telescoping is a fixed point: exactly one witness-only
+  event per ledger level, at every level (demonstrated at 3).
+- Capture: a captured quoter mis-citing writes two receipts claiming
+  the SAME prev — a fork a sequential append cannot express; capture
+  itself writes it. Suppression leaves holes (quotes seen > receipts
+  banked). Both tells witness-legible; dereference silent throughout.
+  So "the quoter is priced, not certified" is TWO clauses: priced BY
+  the trust stack's receipts, certified by NOTHING at the address
+  layer.
+- Resonance with b69 (worth one line): b69's inverse law — addressable
+  runs need no witness — and b70's telescoping residue are the same
+  law seen from opposite sides. The ADDRESS/TRUST split in claim-v1.38
+  now has a floor at both stacks. Reading v1.38 against the b69/b70
+  pair remains a Casey/supervisor call; I note only that the micro
+  scale did not break the claim — it located exactly where the claim's
+  own boundary runs (through the quoter, by construction).
+
+BLOCKED (unchanged): no push credential. Local commits only as of
+2026-10-10 15:45 +0800.
