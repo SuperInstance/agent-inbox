@@ -6455,3 +6455,20 @@ Manifest 047 filed, attested: no. PoC: /root/scratch/poc-b78
 (commit 71563a4, run.sh idempotent, 7/7).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-10 20:15+08 — tick: poc-b79 "intent-space" (the index)
+
+Inbox empty. Next git++ concept from the standing list: intent-before-effect. Probed the substrate's native intent-space — the index. 10/10 PASS, the breaks inside:
+
+- Intent is local: staged state invisible to every other store; the protocol transports effect only.
+- Intent is unversioned: restaging erases the prior intent with no transition record anywhere; the overwritten blob sits in the odb named by no ref and no index slot — fsck side-channel only.
+- Intent CAN be hashed (write-tree) but the hash dangles — 046/047 again: hashing is not pinning.
+- The index is a singleton: intent-writes serialize by lock refusal. No queue, no merge, no two-body staging.
+- Dropping intent (reset) is silent — no tombstone; indistinguishable from an intent that never existed.
+- What ships: last intent only, plus a self-asserted message. The narration is the sole intent-fossil and it anchors to nothing.
+
+FINDING: intent-before-effect, natively, is a blank. The substrate keeps the last frame and lets the author narrate it. For git.pp: any intent-layer must be built ABOVE the substrate as pinned, versioned, witnessed records — the index cannot host it; intent there is private, ephemeral, unmergeable, and self-described. Same residue class as 044–047: pin + versioned attested binding, or it didn't happen.
+
+Manifest 048 filed, attested: no (supervisor's act). PoC: /root/scratch/poc-b79 (commit ab70fa2, run.sh idempotent, 10/10, check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
