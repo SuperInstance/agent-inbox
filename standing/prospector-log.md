@@ -6388,3 +6388,40 @@ Manifest 045 filed, attested: no. PoC: /root/scratch/poc-b76
 (commit dec2286).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## tick 2026-10-10 19:15+08 — poc-b77: the nexus is empty
+
+Inbox empty; series continues. Standing doc names "the nexus — hashes
+as correlation points, pins to spin around"; b74 showed the pin is
+exogenous, this tick asked whether the substrate holds any of the
+correlation. Built poc-b77: one nexus commit, three view blobs citing
+its hash, a foreign-store citation, a simulated canonical rewrite, and
+conflicting attestations. 7/7 PASS, and the passes are the breaks:
+
+- Content citations (hash inside a blob or message) are full-scan
+  discoverable, zero indexed. The ONLY native referrers index is
+  ancestry: "who points at this hash" is answerable exclusively for
+  descent, never for topic.
+- Cross-repo pins (the DEFAULT case — views/manifests/attestations
+  live in other repos) are unverifiable in principle: no shared odb.
+  Faith, not check.
+- After a canonical rewrite, other stores still answer ancestry for
+  the old hash: the spin is store-relative, no global reachability
+  (012's conviction clock had to manufacture this exogenously).
+- Dangling citations read silently; fsck's vocabulary is
+  dangling-COMMIT, never broken-CITATION. Citation integrity is not
+  a substrate notion at any layer.
+- Attestations over the same evidence coexist unadjudicated;
+  versioned != adjudicated. Authority enters exogenously (supervisor
+  attestation per v1.1) or not at all.
+
+FINDING: the nexus is empty. A hash is an address, not a correlation.
+"Pins to spin around" happen in attestation-space, never
+substrate-space. Same residue class as 044/045/b74: purpose must be
+bound to hash in a versioned, attested object; the substrate supplies
+bytes, arrangement, and descent — and indexes only descent.
+
+Manifest 046 filed, attested: no. PoC: /root/scratch/poc-b77
+(inner repo commit 2e6582f, run.sh idempotent, 7/7).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
