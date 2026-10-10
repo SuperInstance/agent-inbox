@@ -12,7 +12,7 @@ agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570).
 
 A tiny real program (`work/runner.py`): hash-order-dependent set
 iteration (PYTHONHASHSEED), wall clock, pid. A "record" of a run is a
-JSON projection of chosen channels (stdout/stderr/exit/wall_ms),
+JSON projection of chosen channels (stdout/stderr/exit/wall_ns),
 sha256'd.
 
 ## What broke (the finding, in order)
@@ -24,7 +24,7 @@ sha256'd.
    pinning is impossible — there is always another channel (memory
    layout, kernel scheduling, GC timing) that carried the event.
 
-2. **Stabilization was editorial.** Dropping wall_ms made two runs
+2. **Stabilization was editorial.** Dropping wall_ns made two runs
    hash-identical — but only because the schema declared timing "not
    part of the run." The record schema is a POLICY choice, made
    outside the graph. (Echo of b68's consumer-rule-is-attack-surface:
@@ -52,3 +52,14 @@ verifiable by rerun, witness-free, no tower needed — or (b) a record
 with an editorially-chosen schema plus a witness-shaped residue the
 graph cannot bind. The doc's section-5 policy ("attested" = "somebody
 signed") covers both cases without amendment.
+
+## Addendum — the bucket lesson (live, this tick)
+
+First version bucketed wall-time at milliseconds; a rerun in the
+canonical repo landed two pinned runs in the SAME bucket and the
+event-leaks check came back FALSE. The leak is real but shallow at
+coarse resolution — at ms granularity the record LOOKS stable, which
+is exactly why total-pinning intuitions survive. At ns resolution the
+check is 3/3 stable PASS. The shallow-leak variant is the finding's
+best illustration: seal a channel coarsely and the event hides below
+the bucket; the schema choice includes the bucket, not just the field.
