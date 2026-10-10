@@ -5910,3 +5910,31 @@ mechanically barred. manifest 032 (7 claims, check-manifest PASS).
 VERDICT: pre-commitment closes the reactive escape — the cheapest,
 least load-bearing case — and taxes its victims. The pin moved; the
 hole moved with it, one floor down, to identity.
+
+## tick 65 — 2026-10-10 12:15+08 — poc-b65: identity pinning
+witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+b64 said the hole moved one floor down, to identity. This PoC pins
+filer as an issued token, hash-bound at filing (label pre-commit
+retained). Arms: free-string control / free issuance / priced
+issuance. manifest 033 (7 claims, check-manifest PASS). 20/20 first run.
+- Forgery dies mechanically (the one thing that works — as in b64).
+- Free identities: pin decorative. Rotation — one fresh mint per
+  filing — reachable set identical to the free-string control. The
+  binding is per-claim; the route-choice repeats across identities.
+- Priced identities: the tax lands on the honest, again. p caps sybil
+  count but the honest pays p on ONE identity forever; wrong-rule
+  stain accrues unbounded on the honest token, adversary sybils are
+  disposable (exposure per outcome bounded at p). The mechanism
+  prices count; the asymmetry is lifetime.
+- Issuer capture: the king returns through the issuance door. The
+  token is unforgeable only to outsiders; a friendly manufacturer
+  signs at price zero. Graph-first substrate re-imports a center,
+  with a secret key. Nexus pins spin around hashes, not the mint.
+- Grievance channel: third floor of the same hole. Same text, fresh
+  identity, fresh label — all verify. Machinery binds objects, never
+  grievances (b64 recursion).
+VERDICT: the patch class is empty. The hole no longer moves down
+floors — it moves to whoever writes the scarcity rule, and writing
+rules was the act the whole stack was trying to distribute. Binding
+objects can never bind the chooser; chooserhood lives one level up,
+in the rule that decides whose bindings count.
