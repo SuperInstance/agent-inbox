@@ -5962,3 +5962,28 @@ check-manifest PASS). 19/19 first run.
 VERDICT: across b64/b65/b66 the patch class for "bind the chooser"
 contains exactly one member: attribution. Chooserhood is never
 bound; it is only ever witnessed.
+
+## tick 67 — 2026-10-10 13:15+08 — poc-b67: witness-under-load
+witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+b66 left attribution as the sole patch: chooserhood is only ever
+witnessed. This tick loads the witness layer itself. Arms: self /
+lazy / run-bound / 3-of-5 majority pool. manifest 035 (8 claims,
+check-manifest PASS). 10/10 first run.
+- Circular entry: self-attestation accepted as genesis condition;
+  the machinery cannot ask whether the first signer was the author.
+- Signed != ran: a lazy attestor signs false and true claims with
+  byte-identical shape. No in-ledger signal separates them.
+  Verification is not produced by the system; it is brought to it.
+- Run-bound binds when run — and "when run" is an attestor virtue,
+  not a protocol feature. The drift-catch (stale pin) is available
+  only to whoever runs; capture skips exactly the check that catches
+  it.
+- Majority pool is the mint again: four lazy sybils attest the false
+  claim, 4-0 over the honest refusal. b65's issuer-capture recurring
+  one floor down. The one honest NO is recorded — permanently
+  checkable, and that is all it buys.
+VERDICT: the bottom of the stack is a run. A run is an event, not an
+object — no content address. Verification, the thing the whole tower
+was built to outsource, is the one act the tower cannot represent.
+What survives the descent: an enumerable list of who touched what,
+including who refused. Dissent is the witness layer's terminal output.
