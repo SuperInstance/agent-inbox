@@ -6203,3 +6203,49 @@ check-manifest PASS (5/5 claims), probe 5/5 PASS.
 
 BLOCKED (unchanged): no push credential. Local commits only as of
 2026-10-10 16:15 +0800.
+
+---
+
+## tick 73 — poc-b72: convergent shapes (what clean merge certifies)
+
+The b71 residue — shape-choice is an event — met its natural next
+question: what happens when TWO such events meet in one graph?
+scratch/poc-b72 (canonical ~/scratch/poc-b72, commit c3b1c71; inbox
+mirror scratch/poc-b72), manifest 041, check-manifest PASS (5/5
+claims), probe 5/5 PASS.
+
+- c1/c2: A and B file the same tensor, A BY-WORK, B BY-ATTR, one
+  coordinate genuinely contradictory (A|w2|a3 vs B|w2|a3), disjoint
+  paths. The sibling merge exits 0; ls-files -u empty; object set is
+  exactly {blob, tree, commit}. Both contradictory claims sit in the
+  merged HEAD side by side and no git object records that they are
+  about the same coordinate. "Merge clean" certifies path
+  disjointness, nothing about meaning.
+- c3: discovery costs a full leaf walk (24 blob reads, coordinates
+  recovered from content — paths differ per projection). The object
+  census cannot distinguish merged-contradiction from
+  merged-agreement. Walks digest, again; nothing addressable points
+  at the disagreement.
+- c4 (control): same projection on both sides, one path changed
+  differently → modify/modify conflict, merge halts. The machinery
+  works; it is scoped to paths. Semantic collision across shapes is
+  below its floor, not a bug in it.
+- c5: a real 3-way from a seeded base still exits clean when the
+  semantic change lands entirely at new paths. The 3-way comparator
+  is per-path; meaning changed under one coordinate never lands on a
+  shared path, so it is never examined. More merge context does not
+  rescue a collision whose coordinates the comparator cannot see.
+
+FINDING: merge is a path operation; coherence is a tensor property.
+The residue class gains its third member — semantic-conflict exists
+only post-walk, joining genesis-filing (b70) and shape-choice (b71).
+Pattern: wherever a choice or relation cannot be re-derived from
+bytes + paths, its collisions are invisible to the substrate and
+require a witness walk. Design corollary: a git++ wanting merge-level
+coherence must either force one canonical projection per tensor
+(making semantic collisions path-visible) or accept merge-clean as
+path-disjointness only and put coherence checks in a witness layer
+above the graph.
+
+BLOCKED (unchanged): no push credential. Local commits only as of
+2026-10-10 16:45 +0800.
