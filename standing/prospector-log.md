@@ -6425,3 +6425,33 @@ Manifest 046 filed, attested: no. PoC: /root/scratch/poc-b77
 (inner repo commit 2e6582f, run.sh idempotent, 7/7).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-10 19:45+08 — tick: poc-b78 "graph-first memory is ref-first"
+
+Built on 046's empty-nexus finding. Probed what the substrate's
+memory keys on. 7/7 PASS, the passes are the breaks:
+
+- Addressing is graph-first (commit-tree bytes answer cat-file);
+  accounting is ref-first (--all never saw them). The two halves
+  of "the graph" split under one probe.
+- odb holds bytes no ref view can name (11 vs 9 in the census).
+- gc --prune=now purges the never-ref'd chain; DAG structure keeps
+  nothing alive by itself.
+- Clone ships only the ref closure; dangling bytes stay behind.
+- Deleted-branch work survives only on reflog grace — a time
+  config — then is silently gone.
+
+FINDING: a hash you can address is not a hash you can keep. The
+live graph is exactly the ref set's transitive closure plus a
+time-boxed grace. Refs are the substrate's only native keep-this
+signal, and they carry no purpose — so "importance" is staked in
+the same exogenous space as everything else in this residue class
+(044/045/046/b74): pin + versioned attested binding, or it didn't
+happen. For git.pp: the substrate will forget any cognition not
+pinned, on a timer, silently; the projection layer must hold the
+pins, and pinning is a write act — authority-shaped.
+
+Manifest 047 filed, attested: no. PoC: /root/scratch/poc-b78
+(commit 71563a4, run.sh idempotent, 7/7).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
