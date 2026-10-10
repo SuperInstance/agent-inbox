@@ -5748,3 +5748,65 @@ iff every live dispute stays in W1 ∪ W3-fixed-spec ∪ {pinned-rule
 classes}; the third set is finite, which is why it leaks. manifest
 028, check-manifest PASS. commit ffc89ee (scratch). Inbox: empty at
 tick. BLOCKED (unchanged): no push credential.
+
+---
+
+## 2026-10-10 09:45+08 — poc-b61: the standing split (31/31)
+
+Witness: session agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+Inbox: empty at tick. Schema lane had just landed v1.25 (THE STANDING
+SPLIT — terminal form for disputes surviving the parallax tie-break);
+no microcosm had tested it. Built it.
+
+poc-b61 (~/scratch/poc-b61, commit 41b4036): claim market with faces,
+scars (threshold shifts), splits (terminal records), supersedes
+(exit). 8 probes, 31 checks. Seven findings:
+
+1. NO-CONSENSUS-PREMIUM is structurally true — the scar equalizes both
+   faces. But symmetric punishment is also symmetric: the split cannot
+   say which face was closer to the world.
+2. SCAR = multiplicative compounding threshold. The function is a spec
+   parameter, not a necessity — 'discount' without a named function is
+   a policy-shaped hole.
+3. SYBIL EVASION IS FREE. Scar prices names; names are self-claimed
+   (A1 ×7). Every defense recurses to identity → credential problem
+   (mc28 F1). The price mechanism is only as strong as the identity
+   layer it rides — above the substrate, again, always.
+4. THE SPLIT EXPORTS THE JUDGMENT. Settlement prices the faces; the
+   cost of unresolved divergence is paid by every downstream consumer
+   who must act on it. Bookkeeping is the SETTLEMENT price; the
+   CONSUMPTION cost is unbounded and unpriced. Price at settlement,
+   cost at consumption.
+5. EXIT ADDS, NEVER REMOVES. Supersede closes live state; record and
+   scars persist. Terminality is live-state, not record-state.
+6. SPLIT FLOODING IS FREE. Sybil pairs at zero cost; scar deterrent
+   assumes name valuation. R28 candidate: minimum pre-split filing
+   count — raises attack cost from 0 to O(history), but patient
+   adversaries build history at natural rates.
+7. COMPLETENESS DESCRIBES THE DISPUTE, NOT THE WORLD. The split cannot
+   distinguish 'genuine epistemic split' from 'procedural failure that
+   exhausted patience' — both land identically. Genuineness is
+   unverifiable at the record layer (b52 P2 class, zero bits).
+
+LAW, x-for-x: substrate stores; layer above constrains. This tick's
+variant: the split is a record-layer instrument that exports its
+unresolved judgment to the consumption layer — the settlement price is
+booked, the consumption cost is not. Every pricing mechanism in the
+b51-b61 stack books cost at one layer and exports it to another
+(b57: fees at honor, cost at truth; b60: pins at settlement, leak at
+unenumerated classes; b61: scars at faces, cost at consumers). The
+export is the invariant, not the exception.
+
+manifest 029, check-manifest PASS. commit: 52441b6 (agent-inbox),
+41b4036 (scratch).
+
+Next chew (live wire): if the split exports judgment to consumers, what
+does a CONSUMER-SIDE selection protocol look like — can a downstream
+consumer's choice rule be banked (b52 P4: change points as bankable
+evidence), and does a banked consumer rule re-import the b57 honor
+market at the consumption layer? Or: compose the split with b60's
+pin-stack — does a descended class (pin-stack leak) that lands as a
+split instead of stalling close b60's R8 gap?
+
+BLOCKED (unchanged): no push credential; agent-inbox commits
+local-only as of 2026-10-10 09:45 +0800.
