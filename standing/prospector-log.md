@@ -6284,3 +6284,6 @@ accept every reader runs a private witness and coherence is
 pairwise-at-best.
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+BLOCKED (unchanged): no push credential. Local commits only as of
+2026-10-10 17:23 +0800 (inbox HEAD d3976ad, unpushed).
