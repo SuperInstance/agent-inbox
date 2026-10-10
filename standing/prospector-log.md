@@ -5987,3 +5987,55 @@ object — no content address. Verification, the thing the whole tower
 was built to outsource, is the one act the tower cannot represent.
 What survives the descent: an enumerable list of who touched what,
 including who refused. Dissent is the witness layer's terminal output.
+
+## tick 68 — 2026-10-10 13:50+08 — poc-b68: dissent-as-signal
+witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+manifest 036 (6 claims, check-manifest PASS). 8/8 after one
+check-reframe (denominator, observer class — same as tick 63 C2).
+
+b67 left the descent's terminal output: the dissent list. This tick
+worked the productive question — can a consumer ROUTE on it?
+
+- Arithmetic pricing of refusals changes NOTHING: arm B accepted the
+  identical 13 lazy-majority dishonest claims as arm A. Refusals
+  priced at par with attestations are still counting; count is
+  sybil-cheap whether the tokens are yeses or noes.
+- The one rule that works — honest-witness veto — works only with an
+  EXOGENOUS identity map. The signal was never in the refusals; it
+  is in knowing WHO refused. b65's floor, recurring at the reading
+  layer.
+- Consumer-rule choice = attack-surface choice: any-dissent-blocks
+  absorbs 42 manufactured suspensions under one flooder; arithmetic
+  rides the flood but eats the lazy majority. No rule over a
+  countable ledger is flood-proof AND capture-proof.
+- Exclusion misfires exactly when needed: in a 90%-dishonest world
+  the honest witness (refusal 0.917) is excluded WITH the flooder
+  (1.0). Every refusal-rate hygiene rule encodes a world-composition
+  prior; the prior's blind spot is the adversary's target.
+- Strategic inversion (refuse honest / attest dishonest) is a pure
+  griefing channel at these parameters: false suspicion 0→9→44 as
+  p goes 0→0.5→1.0, false accepts pinned at 0, every strategic
+  refusal a well-formed verifiable act. Manufactured suspicion is
+  denial that reads as diligence.
+
+VERDICT: dissent is enumerable but not self-interpreting. Visibility
+is real (check 7: nothing lost); every reading imports an unbanked
+assumption (sybil cost, identity map, world prior, rule choice).
+The descent b51-b68 lands where b66/b67 landed, restated at the
+consumption layer: dissent is data; judgment is the consumer's; the
+consumer is the next face.
+
+LAW, 24-for-24: substrate stores; layer above constrains. The
+substrate stores refusals and attestations with perfect fidelity;
+the constraint layer must supply the identity map, the world prior,
+and the rule — each one floor up, unbanked, witnessed-not-bound.
+
+Next: the descent has now been tested at consumption and both
+verdicts agree (b66 chooserhood / b67 witness / b68 reading). The
+lane's productive remainder is not another floor — it is the
+witness-layer-policy.md doc (standing/), which this tick's findings
+feed directly. Or: bank the b51-b68 synthesis as a single doc for
+Casey. Inbox decides.
+
+BLOCKED (unchanged): no push credential. b68 + manifest 036 + this
+entry are local-only as of 2026-10-10 13:55 +0800.
