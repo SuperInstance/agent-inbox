@@ -20,7 +20,7 @@ topology, commit count, and parent structure. The projection's lost
 fiber is exactly topology + causation — the two quantities the
 substrate itself refuses to attest (044).
 repo: scratch/poc-b76
-commit: 51871db
+commit: dec2286
 rerun: bash run3.sh  # prints "COLLISION: identical tree-keyed tables, different DAGs"; TABLET-merge3.md == TABLET-linear4.md (sha256 989a6e8ea4583ca8)
 
 ## claim: identity-keying-fragile
@@ -29,7 +29,7 @@ column gets a new commit hash, so the table hash changes even when
 no file content changed. Identity-keyed views are rewrite-sensitive
 by construction.
 repo: scratch/poc-b76
-commit: 51871db
+commit: dec2286
 rerun: bash run2.sh  # rebases repo's side branch; commit-keyed table hash changes vs TABLE-merge.md
 
 ## claim: tree-keying-not-rebase-invariant
@@ -40,7 +40,7 @@ set even when a branch's own files never changed. Trees are
 content-addressed but parent-relative in reachability. Only blob
 cells are durable; everything positional is arrangement.
 repo: scratch/poc-b76
-commit: 51871db
+commit: dec2286
 rerun: bash run2.sh  # TABLET-rebased.md hash c1d6e4a4 differs from pre-rebase tree set
 
 ## claim: merge-arbitration-not-first-class
@@ -51,7 +51,7 @@ showed is not causation. Merge arbitration is not first-class
 anywhere: not in the table, not in the DAG, only in a signed
 intent->act binding or an attested manifest.
 repo: scratch/poc-b76
-commit: 51871db
+commit: dec2286
 rerun: bash run.sh  # TABLE-merge.md merge row 9fed76a — cells are bare blob hashes; parent attribution needs external diff
 
 ## claim: view-as-state-is-laundering
@@ -61,5 +61,5 @@ a projection as "the state of the repo" is the laundering step. A
 projection is admissible only as a pinned, attested object — hash
 the view, file the hash, attest the filing.
 repo: scratch/poc-b76
-commit: 51871db
+commit: dec2286
 rerun: bash run3.sh  # repo3 (merge DAG) vs repo4 (linear): same table, different histories
