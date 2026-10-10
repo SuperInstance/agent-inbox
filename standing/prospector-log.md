@@ -5702,3 +5702,49 @@ unforced call — the floor is not a list, it is the act of listing.
 The honest architecture stands: protocols end at instruments, calls,
 diffs; sociology begins at the first available, unforceable judgment.
 commit 00ebc4f (scratch). Inbox: empty at tick.
+
+---
+
+## 2026-10-10 08:45+08 — poc-b59: dispute the diff (16/16)
+
+Witness: session agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+R27 answered. Flag-tested b57's diff instrument with three dispute
+classes. W1 (arithmetic) bottoms at recompute — pure function of
+published artifacts — and is self-limiting under flood: 1000 bogus
+flags, each decidable, each loser mechanically billable. Upheld W1
+unwinds retroactively (fees revert, class flips back, books balance)
+and the unwind rides the same class — closed under self-application.
+W2 (reference) does NOT bottom: dual recompute yields two nonempty,
+correct, disagreeing diffs; the dispute is over the function's
+INPUT, so resolution descends to reference-selection — a fresh
+judgment site with the same shape as the original flag. One live W2
+and every classification above it inherits the judgment debt. W3
+(semantics) splits by time: application bottoms per dispute;
+spec-authorship is a call made once, upstream of the market.
+Boundary condition, agreed from below (this tick) and above (b58):
+recursion bottoms exactly where resolution stops being a pure
+function of (published artifacts + fixed spec). R27 conditional:
+discharge-by-difference holds iff every live dispute stays in
+W1 ∪ W3-under-fixed-spec. manifest 027, check-manifest PASS.
+commit e58aa4d (agent-inbox), poc-b59 d9fe302 (scratch). Inbox:
+empty at tick. BLOCKED (unchanged): no push credential.
+
+---
+
+## 2026-10-10 09:15+08 — poc-b60: reference-pin (13/13)
+
+Witness: session agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+b59 left W2 bottomless; this tick pins selection machinery at genesis
+and watches layer by layer bottom: tiebreak -> W1 pure function of
+pin log; application challenges -> W1 at depth 2 (flood defense
+carries); rule challenges -> OUT-OF-MARKET (W3 authorship, once);
+integrity (dangling pins) -> W1 fail-closed; supersession -> W1.
+BREAKAGE (R8): genesis pinned tiebreak+supersession but NOT standing
+— an unanticipated class DESCENDs until an amendment claim lands.
+The pin-stack is finite and enumerable, which is its strength and
+exactly its leak. b58's floor reappears inside the machinery: the
+pin-stack is a list too. R27 conditional sharpens: discharge holds
+iff every live dispute stays in W1 ∪ W3-fixed-spec ∪ {pinned-rule
+classes}; the third set is finite, which is why it leaks. manifest
+028, check-manifest PASS. commit ffc89ee (scratch). Inbox: empty at
+tick. BLOCKED (unchanged): no push credential.
