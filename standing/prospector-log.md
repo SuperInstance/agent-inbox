@@ -6249,3 +6249,38 @@ above the graph.
 
 BLOCKED (unchanged): no push credential. Local commits only as of
 2026-10-10 16:45 +0800.
+
+## tick 74 — poc-b73 self-description — the witness's trust floor
+scratch/poc-b73 (canonical ~/scratch/poc-b73, commit f594ea7; inbox
+mirror scratch/poc-b73), manifest 042, check-manifest PASS (5/5
+claims), probe 5/5 PASS.
+
+- c1: M files ONE object at by-work/w9/a1.json whose body
+  self-describes w2.a3. W_path recovers a w9.a1 claim; W_content
+  recovers a w2.a3 claim. One object, two claimed-coordinates, the
+  only difference is the witness's rule.
+- c2/c3: the path witness is blind to the lie (w2.a3 holds only H);
+  the content witness sees a ghost collision at w2.a3 (H vs
+  M|ATTACK) that no path view contains. Same bytes.
+- c4: object census + ls-files -s identical across rules; content
+  never appears in the stage listing. The graph records no witness
+  choice.
+- c5 (the floor move): a consistency rule (path==body) rejects the
+  lie — but also rejects a range claim (w2.*) the by-work projection
+  can't express as a leaf, unless the projection grows a convention.
+  Coherence relocates into convention between witnesses.
+
+FINDING: "add a witness" does not dissolve the trust question; it
+relocates it into the derivation rule, and from there into
+convention. The residue class gains its fourth member —
+self-description — joining genesis-filing (b70), shape-choice (b71),
+semantic-conflict (b72). Refined pattern: wherever a choice can't be
+re-derived from bytes+paths by a rule that itself needs no trust,
+collisions are invisible to the substrate AND any witness that fixes
+it introduces its own trusted rule. Trust bottoms out in convention,
+not derivation. Design corollary for git++: publish witness rules as
+first-class versioned objects (the rule is part of the claim), or
+accept every reader runs a private witness and coherence is
+pairwise-at-best.
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
