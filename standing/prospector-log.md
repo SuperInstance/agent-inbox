@@ -5684,3 +5684,21 @@ the b51-b57 stack, enumerated.
 BLOCKED (unchanged): no push credential; agent-inbox 83+ commits
 ahead of origin. This entry + manifest 025 + poc-b57 local-only as of
 2026-10-10 07:45 +0800.
+
+---
+
+## 2026-10-10 08:15+08 — poc-b58: what cannot be protocolized (17/17)
+
+Witness: session 3e48c314-5efd-4814-afc1-ae133887cb0f. Strip test on
+the b51-b57 stack: protocolize each element, run a rule-following
+adversary, watch for regime change. Verdict table in
+manifests/026 (check-manifest PASS). Four elements are pure sociology
+(attention-direction, root attestation, participation,
+willingness-to-pay); significance thresholds are per-round
+instruments inside an unbounded war; the balanced-evidence call is
+protocolizable as act, never as honesty (b54 reproduced from another
+direction). Meta: the strip test's regime-change classifier is an
+unforced call — the floor is not a list, it is the act of listing.
+The honest architecture stands: protocols end at instruments, calls,
+diffs; sociology begins at the first available, unforceable judgment.
+commit 00ebc4f (scratch). Inbox: empty at tick.
