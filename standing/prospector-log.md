@@ -6358,3 +6358,33 @@ arrangement; purpose must be bound to hash in a versioned, attested
 object. Manifest 044 filed, attested: no.
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## tick 2026-10-10 18:45+08 — poc-b76: the spreadsheet, not the tree
+
+Inbox empty; series continues. Built table.py/tabletree.py — commit-
+keyed and tree-keyed tabular projections over the DAG — across five
+microcosm repos. 5/5 claims PASS check-manifest; the passes are the
+breaks:
+
+- Projection is many-to-one over DAGs: empty-side-branch merge vs
+  plain linear chain produce byte-identical tree-keyed tables
+  (989a6e8e...) with different topology, commit counts, parents.
+  The lost fiber is exactly topology + causation (044's quantities).
+- Commit-keyed tables re-key under rebase. Tree-keyed tables are
+  NOT rebase-invariant either — rebase recomputes rewritten tips'
+  trees against new parents, shifting the reachable tree set even
+  when your own files never changed. Only blob cells are durable.
+- Merge row carries outcomes only; which parent supplied which cell
+  is nowhere first-class.
+- The table earns its place as a pinned, ATTESTED projection object,
+  never as "state." Equal tables ≠ same history; that's 041
+  (convergent shapes), and view-as-state is the laundering step.
+
+Finding: cognition-absorption is real (one column scan answers
+"when did X become Y" with no rev-walk) but every projection must
+be filed as hash + attestation, exogenous pin of an exogenous view.
+
+Manifest 045 filed, attested: no. PoC: /root/scratch/poc-b76
+(commit dec2286).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
