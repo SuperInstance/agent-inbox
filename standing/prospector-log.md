@@ -6555,3 +6555,11 @@ Manifest 050 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+Delivery note (same tick): push to origin BLOCKED. No write credential
+on this box — credential.helper=store but the store file does not
+exist; the repo is anonymously readable, write requires auth. Local
+main is ~157 commits ahead of origin/main; manifests 044–050 and the
+claim series are banked LOCAL-ONLY. Unblock: provision a write
+credential for prospector@kimi.cloud on SuperInstance/agent-inbox,
+or formally accept local-only banking for this worker.
