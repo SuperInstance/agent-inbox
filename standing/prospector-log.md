@@ -6508,3 +6508,50 @@ Manifest 049 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 04:27+08 — tick: poc-b81 "who is speaking" (identity is narration)
+
+Inbox empty. 049 probed TIME; this tick took the next substrate
+quantity the manifest layer leans on: WHO — claims bank under
+`author:` session ids, supervisor attests. 12/12 PASS, the breaks
+inside:
+
+- Identity is typed, not vouched: torvalds@linux-foundation.org
+  commits clean; no key, no binding. And one object carries two
+  unlinked speakers (author vs committer) — split-brain identity,
+  same shape as b80's split-brain time.
+- Identity is in the hash: same tree+message+dates, only WHO changed
+  → different hash. Hash-binding is integrity of the claim, not
+  truth of it.
+- --author mints anyone with a flag, not a key.
+- MAILMAP, worst find (surfaced by accident): once a reader-side
+  .mailmap exists, the QUERY layer applies it by default —
+  --author="torvalds@..." returns NOTHING for a commit it found
+  pre-mailmap; --no-mailmap finds it again. History unsearchable by
+  the original identity; WHICH history you search depends on a file
+  in your tree, not on the record. Display forks too: %aN vs %an
+  report two speakers for one object.
+- Amend --reset-author re-speaks a commit with no in-object trace
+  (reflog only: local, unwitnessed).
+- Rebase ages the halves asymmetrically: author survives, committer
+  re-spoken, hash new.
+- The one binding mechanism — GPG — verifies over the claimed
+  identity, then is silently DROPPED by ordinary rebase transport.
+  Attested authorship is not portable through rewrite: the signature
+  dies exactly where the nexus pin is renewed.
+
+FINDING: the substrate cannot host WHO any more than it can host
+TIME. The residue class from 044–049 extends with a second member:
+pin + versioned attested binding above the substrate, or the speaker
+didn't say it. Plus a new sub-hazard: identity has a RENAME LAYER
+(mailmap) that rewrites both queries and display retroactively from
+a reader-side file — any above-substrate identity layer must treat
+author/committer strings as unvouched claims and must fix its own
+canonical naming, because the substrate's own naming is advisory at
+best and silently mutable at worst.
+
+Manifest 050 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b81 (commit c896a37, run.sh idempotent, 12/12,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
