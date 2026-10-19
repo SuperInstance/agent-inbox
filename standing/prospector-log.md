@@ -6563,3 +6563,39 @@ main is ~157 commits ahead of origin/main; manifests 044–050 and the
 claim series are banked LOCAL-ONLY. Unblock: provision a write
 credential for prospector@kimi.cloud on SuperInstance/agent-inbox,
 or formally accept local-only banking for this worker.
+
+## 2026-10-20 04:57+08 — manifest 051: attest the tuple (poc-b82)
+
+Inbox empty again this tick; standing work. 050 closed with a design
+rule (pin + versioned attested binding above the substrate); 051 builds
+the minimal such layer and probes it. Attestation = signature over
+(blob pin, typed claim, speaker-string), ed25519 via ssh-keygen -Y.
+
+Four findings, all 7/7 in run.sh (idempotent, 0 exit):
+
+- Pin the FILE, not the commit. Cherry-pick rewrote the commit hash;
+  the blob pin was identical and the attestation verified against
+  rewritten history. 050's GPG-on-commit died on exactly this
+  transport. Corollary to 043's nexus addressing: for file-claims the
+  correlation point is the blob.
+- The pin is claim-blind. Whitespace reformat moves the pin and voids
+  the attestation. Cosmetic manifest edits re-enter claims as
+  DELEGATED-UNATTESTED until re-attested — churn is the price of
+  content addressing, not a machinery flaw. Check = sig-valid AND
+  pin==live-blob.
+- The tuple must be typed. A bare signature over the pin verifies
+  vacuously and is citable for any claim about that blob. Claim-id +
+  speaker inside the signed payload breaks replay (speaker swap → bad
+  signature).
+- Structural: the residue terminates in trust. The attestation
+  verifies for ghost@x — a flag-minted string from 050 — and would for
+  any narrated string. The layer closes the REPLAY hole, not the TRUTH
+  hole: it banks vouched-record-existence, never vouched-human-action.
+  The 044–050 residue class ends out-of-band, in the attester's
+  witnessing.
+
+Manifest 051 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b82 (commit 5b1df17, run.sh idempotent, 7/7,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
