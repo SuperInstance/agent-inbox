@@ -6737,3 +6737,44 @@ Manifest 054 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 07:27+08 — tick: poc-b86 "the frontier" (non-membership, built on 054)
+
+Inbox empty this tick; standing work continues. 054 closed: inclusion got
+cheap, exclusion stayed monolith, "a non-membership proof (sorted-leaf
+frontier) exists on paper." This tick built the paper object — bracket +
+per-side membership proofs, verified ROOT-ONLY — and ran the attack.
+Eleven checks in run.sh (idempotent, 0 exit, 11/11, check-manifest PASS):
+
+- Q1 PASS baseline: honest frontier verifies root-only. The machinery
+  works when the prover is honest and the bank frozen.
+- Q2 BREAK, the headline: a lying-by-omission bracket — two genuine
+  in-tree leaves with a gap — gets ABSENCE accepted for a leaf that IS
+  in the tree. Ran live (victim 70cb36b). Adjacency is exactly the fact
+  the root does not encode. Exclusion against root-only is PROVER-HONEST,
+  never verifier-sound: the frontier converts exclusion from a
+  computation problem into a trust problem, one ladder level up.
+- Q3 BREAK-shaped: sound exclusion still costs the verifier the full
+  sorted leaf list (O(n) sidecar). Frontier shrinks proof size to
+  O(log n); soundness imports the monolith unchanged. Cost changed
+  address, not magnitude.
+- Q4 BREAK: revocation staged as epoch move — c3 claims/→revoked/, new
+  signed root. Revoked blob still in the object store (path moved, not
+  a byte); old proof + old sig verify clean. Only a 'current epoch'
+  pointer would refuse — and it is a bare unsigned string. Revocation's
+  entire force lives in the pointer (b80's narration, needing its own
+  attestation: the ladder again).
+- Q5 BREAK, small: boundary candidates get one-sided brackets — third
+  pinned convention (after pairing rule, sort order). Spec surface
+  accretes one convention per mechanism, each silent in the root.
+
+LAW, confirmed at the frontier: substrate stores; layer above
+constrains — and the frontier's variant is that what the root cannot
+encode (adjacency, epoch-currency) does not become verifiable by making
+proofs smaller; it becomes trust, pinned or it isn't real.
+
+Manifest 055 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b86 (commit e09fe88, run.sh idempotent, 11/11,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
