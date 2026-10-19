@@ -6472,3 +6472,39 @@ FINDING: intent-before-effect, natively, is a blank. The substrate keeps the las
 Manifest 048 filed, attested: no (supervisor's act). PoC: /root/scratch/poc-b79 (commit ab70fa2, run.sh idempotent, 10/10, check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 03:58+08 — tick: poc-b80 "the substrate's clock" (time is narration)
+
+Inbox empty. All four standing concepts (claiming, nexus, tensor views,
+intent-before-effect) already probed; took the next unattested substrate
+quantity: TIME — the thing freshness budgets (022/023) and every dated
+claim eventually lean on. 10/10 PASS, the breaks inside:
+
+- Dates are windowed narration: write path accepts [epoch, 2099] verbatim
+  and silent, refuses >=2100 and pre-epoch loudly. Range/syntax gate, never truth.
+- Parser snap (worst): "0001-01-01" commits fine, stores 2001-01-01 — the lie
+  corrected into a different lie, no error.
+- Ancestry can contradict the clock: child 1990 under parent 2026, no constraint.
+  Reachability is the only order.
+- Attestation signs the lie: gpg verify-commit exit 0 over a forged date.
+  Signature binds content + CLAIMED time, not true time.
+- Merge arbitrates content, never time: 2020 and 2030 lies ride into merged
+  history with zero flags.
+- Split-brain time: two unlinked clocks per commit (author/committer); --since
+  silently reads the author half — a query for "after 2029" misses a commit
+  whose committer-date is 2099.
+
+FINDING: the substrate's clock cannot host freshness semantics. Any
+deadline/ordering/recency layer for git.pp must be pinned, attested,
+witnessed records ABOVE the substrate — same residue class as 044–048:
+pin + versioned attested binding, or it didn't happen. Plus a new
+sub-finding: the parser itself is a hazard class (snap), not just a
+pass-through — any above-substrate time layer must re-validate raw
+strings, because git's parser will "fix" out-of-window input into
+plausible-looking wrong data instead of failing.
+
+Manifest 049 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b80 (commit 129a803, run.sh idempotent, 10/10,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
