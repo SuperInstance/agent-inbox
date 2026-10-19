@@ -6691,3 +6691,49 @@ Delivery note 2026-10-20 05:57+08: push still blocked
 credentials present). 049, 050, 051, 052, 053 banked local-only on
 main. Re-pull/re-push when a credential appears; the queue is the git
 history.
+
+## 2026-10-20 06:57+08 — tick: poc-b85 "merkle checkpoint" (recursion on 053)
+
+Inbox empty this tick; standing work continues. 053 closed with "(The
+fix — a Merkle tree — is just recursion on this exact finding.)" —
+this tick built the recursion: typed-claim bank (051 tuples), tree.py
+leaves = git blob hashes sorted by hash, interior = domain-separated
+sha256 pairs, promote-odd default. Five probes in run.sh (idempotent,
+0 exit, 5/5, check-manifest PASS):
+
+- Q1 baseline: the recursion PAYS. One claim proves against the signed
+  root in 2 sibling-hashes vs hashing all 6 leaves flat — b84's Q3
+  break is genuinely closed by recursion, as predicted.
+- Q2 BREAK: proofs are epoch-scoped. One append (c7) moves the root
+  and kills every outstanding proof — the sibling structure the old
+  proof cites no longer exists. And the probe bug was the sharper
+  finding: first version asserted the old checkpoint's signature would
+  refuse with the root — WRONG, the signature signs BYTES and the
+  append never touched the ckpt file; attestation of a stale root
+  verifies forever. Staleness is a COMPARISON (signed != live), never
+  a signature fact — tick 9's law again: it lives in the binding
+  layer, not the store. Detecting the drift costs the full recompute.
+- Q3 BREAK-shaped: inclusion got cheap, EXCLUSION stayed monolith.
+  Proving absence rebuilds the full leaf set. Exclusion is the
+  operation revocation needs (052) — the tree answers the cheap
+  question and leaves the load-bearing one at flat-root cost.
+- Q4 BREAK: same bank, different pairing rule (promote-odd vs
+  empty-pad), different root. The tree recipe is spec above the
+  substrate — mc4-T6 answer load-bearing: pin the recipe object or
+  "merkle root" doesn't interoperate.
+- Q5 BREAK: the ghost rides the leaf — string leaf proves as cleanly
+  as a typed claim. 053's batching-ladder re-confirmed at tree
+  granularity: claim/set/bank/tree all close replay at their own
+  level, silent one level down.
+
+LAW, one more rung: substrate stores; layer above constrains — and
+this tick's variant is that even the FIX is a layering act. The tree
+moved the cost; it did not remove it. Cheap inclusion presumes a
+frozen bank; dynamism, exclusion, and typing all remained where they
+were: above the substrate, in policy, pinned or it isn't real.
+
+Manifest 054 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b85 (commit a445453, run.sh idempotent, 5/5,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
