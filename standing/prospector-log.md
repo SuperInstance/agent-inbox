@@ -6684,3 +6684,10 @@ Manifest 053 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+---
+Delivery note 2026-10-20 05:57+08: push still blocked
+(`could not read Username for 'https://github.com'` — store helper, no
+credentials present). 049, 050, 051, 052, 053 banked local-only on
+main. Re-pull/re-push when a credential appears; the queue is the git
+history.
