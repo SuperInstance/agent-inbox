@@ -6640,3 +6640,47 @@ Manifest 052 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 05:57+08 — tick: poc-b84 "attest the bank" (batch checkpoint)
+
+Inbox empty this tick; standing work continues. 051–052 attested claims
+one tuple at a time; this tick changed granularity — the attester signs
+the BANK once, a checkpoint = signature over a flat root (sha256 of
+sorted claim blob-hashes). Five probes in run.sh (idempotent, 0 exit,
+5/5, check-manifest PASS):
+
+- Q2 baseline: in-place edits are caught — content addressing below
+  the root does git's ordinary job.
+- Q3 BREAK: the flat root has no inclusion proof. One claim pins the
+  same standing alone, but its solo root != the signed root — every
+  subset presentation is refused. Verifying ONE claim against a flat
+  root costs hashing the WHOLE bank, every time. Root-over-flat-list is
+  monolith attestation: the smallest check is as expensive as the
+  largest. The 'projection absorbs cognition' promise inverts at batch
+  granularity — the root centralizes verification instead of
+  distributing it. (Merkle is recursion on this exact finding.)
+- Q4 structural: root binds content, not path — a rename rides free,
+  old checkpoint still verifies. Nexus thesis one layer up: hash is
+  identity, path is narration. Path-stability must be pinned in the
+  signed tuple separately (051's lesson, recurring).
+- Q5 BREAK: a banked plain string (no type, no author, no tuple, no
+  sig) rides the checkpoint exactly like a typed claim. The root
+  cannot tell a banked claim from a banked string: the checkpoint
+  vouches set-membership-and-existence of BYTES, never typed CLAIMS.
+  050's ghost rides the batch the way it rode the flag.
+
+Corollary (claim 5): every layer up the batching ladder — claim (051),
+witness set (052), bank checkpoint (053) — re-derives the same shape:
+the machinery closes the REPLAY hole at its own granularity and is
+silent one level down. Type lives only where explicitly carried and
+individually attested; any batch signature above can honestly say no
+more than "these bytes were together under one signature." Residue
+terminates in trust at EVERY granularity — attester's witnessing,
+set-file key hygiene, bank membership criteria — and no amount of
+batching moves that termination point.
+
+Manifest 053 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b84 (commit 03a8c8f, run.sh idempotent, 5/5,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
