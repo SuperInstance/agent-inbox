@@ -6599,3 +6599,44 @@ Manifest 051 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 05:27+08 — tick: poc-b83 "witness sets" (quorum + set-pin)
+
+Inbox empty this tick; standing work continues. 051 banked claims under
+ONE attester: signature over (blob pin, typed claim, speaker). This tick
+extends the tuple with a fourth field — set=<hash of attester-set file>,
+set file = principal->pubkey rows — and asks what a quorum really buys.
+
+Six probes in run.sh (idempotent, 0 exit, 6/6), three are BREAKs and
+they are the finding:
+
+- Baseline made explicit: quorum counts DISTINCT principals, not
+  signature files (Q1: 1 sig count=1; Q1b: 2 sigs count=2).
+- Q2 BREAK: the signers FILE is swappable at check time. With the live
+  file rotated (dave in, carol out), dave+alice meet quorum 2 on a
+  claim banked before dave was a member — nothing in the signature
+  bytes knows the set. Only the payload's pinned set-hash refuses.
+  Membership is bound at CLAIM time by the pin, never at CHECK time by
+  whatever file is present.
+- Q3 BREAK: distinctness is over set-file ROWS, not keypairs. One
+  physical key listed under two principal names meets quorum 2 with a
+  SINGLE signature (count=2). A set that reuses a key is a silent
+  1-for-2; key hygiene is unauditable in-band. Residue-terminates-in-
+  trust recurring one layer down.
+- Q4+Q5 structural: inside the pinned-set scheme there is NO
+  revocation — carol, rotated out, mints a quorum-valid claim by
+  pinning the OLD set hash (the set that matters is the one the claim
+  carries). The only in-band fix (refuse set-pins != live) re-enters
+  the WHOLE bank as DELEGATED-UNATTESTED on every rotation — 051's
+  churn price at bank scale. The bank forks into set-epochs; there is
+  no single "valid", only per-epoch valid, and the projection must
+  carry set history forever. Key rotation, which keypairs were
+  DESIGNED to make cheap, is exactly what content-pinned validity
+  cannot do cheaply. The protocol banks epochs of trust; continuity
+  between epochs is a social act of re-attestation, never mechanical.
+
+Manifest 052 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b83 (commit 7db48a3, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
