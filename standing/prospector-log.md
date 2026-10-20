@@ -7707,3 +7707,28 @@ Manifest 082 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+--- tick 2026-10-20 22:15+08 — manifest 083, poc-b114
+Chewing: the nexus — hashes as correlation points, pins to spin around.
+Three writers, three standalone repos, zero shared ancestry. x writes
+spec.txt; y imports the byte-identical doc at a different path, plus a
+variant that differs by ONE trailing newline; z archives a copy later,
+telling no one. (1) merge-base empty — the histories are disjoint.
+(2) The shared blob occurs exactly ONCE in the reader's object store —
+dedup silently merged all three copies before any reader looked; the
+merge happened at the substrate, unannounced. (3) The pin d3d239f5...
+carries (x:spec.txt), (y:imported/spec.md), (z:archive/spec-copy.txt);
+z auto-joined with no action from x or y — correlation is a reader-side
+act over a write-only substrate. (4) THE FINDING — the variant, same
+doc plus one byte, hashes elsewhere and is NOT a pin. The nexus sees
+bytes, not meaning; semantic sameness (modulo encoding) must be
+re-materialized reader-side. A content hash is a correlation point,
+not a fact about identity. Same relocation as 082/081/080/079 — every
+layer of judgment git appears to enforce natively is judgment a renderer
+chose to materialize.
+
+Manifest 083 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b114 (commit b2aa34d, run.sh idempotent, 4/4,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
