@@ -7136,3 +7136,41 @@ Manifest 065 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 13:15+08 — tick: revocation as a row (poc-b97 / manifest 066)
+
+Chewed 065's delegation chain from the other end: what does "taking it
+back" look like when promise, fulfillment, and withdrawal are all
+carried rows. Six probes, 6/6 green, run.sh idempotent.
+
+- Q1 baseline: revoke verifies in the same breath as the rows it
+  contradicts; the substrate does not know they are opposed. Opposition
+  is entirely in the reader.
+- Q2 BREAK, loud: sig binds (key,value,by) — never "may this signer
+  un-say." Ghost revocation verifies; a stranger's revocation of
+  alice's intent verifies identically. Naive in-force projection
+  silently poisoned. Authority to un-say is reader policy one level
+  above 065's UNROOTED-EFFECT.
+- Q3 fix, ceiling: pinned revocation (quote the revoked row's content
+  hash) rejects ghosts/hostiles syntactically. Ceiling: double
+  revocation and counter-revocation all verify. Equivocation relocates
+  from granter (065) to revoker — the move never stops moving.
+- Q4 measure: late revocation cannot unhappen a landed effect; the
+  effect verifies forever and keeps counting. The +1 revocation root
+  is the same key in a second hat unless roles are counted distinctly.
+  Undo buys policy going forward, never fact about the past.
+- Q5 law: "is D1 in force" (REVOKED) and "was D1 in force when the
+  effect landed" (IN-FORCE) return opposite answers over identical
+  bytes. Temporal queries rest on the orderer's unsigned append
+  sequence — every "at that time" silently costs one more root than
+  the present-tense version, and never advertises it.
+- Q6 boundary: no row reaches backward. revoke(D1) leaves intent:D2,
+  effect:D2 verifying in place; transitivity is a reader's graph walk,
+  never substrate law. Time's arrow is the sheet's one law; undo is
+  just another forward edge.
+
+Manifest 066 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b97 (commit 09b00bd, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
