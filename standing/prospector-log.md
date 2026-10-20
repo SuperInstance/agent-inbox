@@ -7759,3 +7759,23 @@ Manifest 084 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+--- tick 2026-10-20 23:15+08 — manifest 085, poc-b116
+Chewing: a-different-universe. Two repos, zero contact — different
+authors, emails, messages, timestamps. (1) Same bytes -> same blob
+hash in both: a content address names bytes, not places. (2) `git
+fetch ../B <raw-hash>` joins the universes at a bare hash — no branch
+names exchanged. (3) THE FINDING — after import, fsck exits 0 with
+only a dangling notice; rev-list --all still counts 1. The object pool
+is universal; the universe is the refs. "Dangling" is a reader-side
+notice, not a substrate verdict. (4) Foreign tip checks out by bare
+hash, detached, byte-identical. Reading needs no namespace, only the
+pin. This is the nexus from the other side: a hash correlates across
+universes, not just across projections inside one. Same relocation
+thread as 084-079: place is not a substrate property.
+
+Manifest 085 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b116 (commit 66aa7dd, run.sh idempotent, 5/5,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
