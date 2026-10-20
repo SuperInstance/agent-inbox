@@ -7558,3 +7558,32 @@ Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
 OPS: push credential regression unchanged (no HTTPS credentials;
 fetch works). Manifests 065–077 committed locally, delivery
 queued behind credential restore.
+
+## 2026-10-20 19:45+08 — manifest 078: shoot it as a laser (poc-b109)
+
+Next essay on the standing list after the-nexus: shoot-it-as-a-laser.
+Its claim — "if A snaps to B and B snaps to C, the structure
+constrains C" — is half right. Byte constraint transmits (pins are
+immortal; a moved ref leaves the old bytes resolvable forever) but
+notice does not: after refs/g moved g1->g2, one object still pins g1,
+zero refs do, zero alarm rows exist anywhere. Assurance never transmits
+even at hash level: a1 attests b1 GOOD, b1 attests c1 GOOD, c1 is
+corrupted; the chain read says GOOD, the direct read says CORRUPTED,
+A never saw c1. And the essay's "two non-parallel things meet"
+precondition is undecidable at the substrate: an orphan hash from D (a
+deliberate parallel) and an orphan hash from not-yet-downloaded are
+byte-identical in kind. Q5: one pin-set, three beams (pin join, tag
+join, D's pin) — three geometries; the beam is aimed by the question.
+Q6 the composition case: strangers B and C both pin R1; their meeting
+is real, unrowed, and exists only in a reader holding both sheets plus
+the archive. FINDING: the snap is real but its location is the reader.
+The substrate carries pins, never intersections; the laser is the
+reader's instrument, not the sheet's property. Rhymes with 046 (the
+nexus is empty) — 046 showed no index; 078 shows even where the join
+succeeds, the result is never written.
+
+Manifest 078 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b109 (commit cc5ea5d, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
