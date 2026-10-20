@@ -7054,3 +7054,45 @@ Manifest 063 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 12:15+08 — tick: conflict is a row, not a stop (poc-b95)
+
+No inbox tasks; standing work. The essays' "spreadsheet, not the tree":
+two writers touching one canonical file halt tree-world (merge marker,
+human required); sheet-world carries both claims as rows. This tick
+built the smallest sheet that carries a disagreement and priced the
+carrying. Six probes:
+
+- Q1 baseline: sheet answers last-wins (X-2) and first-wins (X-1)
+  with zero halting; the same disagreement in a file makes merge-file
+  exit nonzero. Same bytes, opposite posture.
+- Q2 BREAK, loud: deferral != resolution. No-policy reader sees
+  AMBIGUOUS(x2) — the conflict was carried, not solved. And row sigs
+  bind (key, value, by) but NOT position: swap the sequence numbers,
+  everything still verifies, and a silent first-wins default flips
+  X-1 -> X-2. Verdicts attach to the orderer's append order — unsigned
+  app-side state, the same discovery 094 made about clocks.
+- Q3 fix, ceiling: endorsement rows let a quorum reader converge
+  (X-2, 2>1) with writer ordering irrelevant. Ceiling: W1 endorses
+  BOTH values; every endorsement verifies; equivocation surfaces only
+  if someone counts votes. 094's notary equivocation one level down.
+- Q4 measure: last-wins answer rests on 1 root (the orderer); quorum
+  answer rests on 4 (3 witnesses + orderer). Policy machinery ADDS
+  roots; it removes nothing. 062's convex curve restated for
+  disagreement.
+- Q5 law: conflict is not in the bytes. "What did A say about X" ->
+  exactly one row, never conflicts; "what is X" -> AMBIGUOUS. The
+  disagreement appears and disappears with the question. Carrying
+  multiplicity is free; singleness is what costs roots.
+- Q6 boundary: two successors of the same source pin expose a
+  duplicated-source shape attribute rows never have. Custody conflicts
+  are ordering-forced (no policy can legitimize two successors of one
+  pin); attribute conflicts are policy-forced. The substrate's native
+  contribution is exactly this classifier: carry everything, flag the
+  ordering-forced class, leave the policy class to the reader.
+
+Manifest 064 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b95 (commit 68968f6, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
