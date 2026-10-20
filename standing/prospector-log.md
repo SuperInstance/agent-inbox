@@ -6881,3 +6881,38 @@ Manifest 058 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 09:27+08 — tick: the first pin (poc-b90)
+
+No inbox tasks; standing work. 055-058 each ended with trust relocated
+to consumer pin discipline. This tick: where the first pin comes from.
+Six probes:
+
+- Q1 baseline: a package (spec, bank, root, pubkey, sig) verifies under
+  its own delivered pin. Machinery fine.
+- Q2 BREAK, loud: whole-package substitution — mallory's spec, bank,
+  root, key, sig — passes the byte-identical verification routine. The
+  pin arrived inside the message it authenticated. The channel was the man.
+- Q3 fix: an out-of-band key fingerprint (the address book) detects the
+  forgery. Trust entered over a channel the artifact does not model.
+- Q4 BREAK, quiet: two GENUINE alice packages (v1, v2), same key, both
+  verify; nothing in either says which is current. Ordering is
+  narration (049) recursed — the adversary of Q2 wore the transport;
+  here one principal wears two epochs.
+- Q5 fix, ceiling: transparency log orders v1 before v2. But the log
+  head is one more first-contact pin, arriving the same out-of-band
+  way. Recursion with no in-band base — 058's map-bank shape.
+- Q6 the law: the relocated trusts of 056-059 (spec pin, viewer
+  codehash, merge commit, log head) are relationships; none hash into
+  the bank. The ladder of the unencodable has a zeroth rung beneath
+  adjacency: the address book. Pin discipline bottoms out at a pin the
+  substrate never delivers. Stated positively: the substrate's job is
+  not zero trust — proven impossible — but a trusted set that is small,
+  explicit, and few. Bootstrap is the protocol's boundary with the
+  social world it serves, not a failure mode of it.
+
+Manifest 059 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b90 (commit c89d5ae, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
