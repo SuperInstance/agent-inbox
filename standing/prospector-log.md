@@ -7486,3 +7486,40 @@ Manifest 075 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 18:45+08 — manifest 076: witness marks. The chart remembers the rocks and forgets the calm water
+- poc-b107 (/root/scratch/poc-b107 @ 271a98a, run.sh sha256
+  caf24479544be1c1c5fddd5e8a2eed9da45e021251b91d9a55f727b9f2005e25,
+  6/6 green, idempotent double-run, check-manifest PASS).
+- Line off the essay (witness-marks): the success tree remembers what
+  worked; the marks remember where builders stopped — intent, constraint,
+  fog — dated, chained to a witness who was there. The tree says what to
+  do; the marks say what not to try.
+- Q1: machinery — a stop chains intent|constraint|fog|next to a live
+  witness on the mark's date; a record that a builder met the constraint,
+  not a theory about one.
+- Q2: the mark pays — the next builder reads before turning the crank:
+  0 expensive probes at q1; the uncharted builder re-runs the failure.
+  The rock is priced a single time.
+- Q3: unwitnessed = theory — a counterfeit mark verifies
+  cryptographically, chains to nothing, reader types
+  DELEGATED-UNATTESTED and prices it as no mark. fails closed.
+- Q4: THE BREAKAGE — q3 probed clear, q5 never visited, both zero marks,
+  byte-identical silence. 'no mark -> safe' is right for q3, wrong for
+  q5, and the bytes can't tell. clear water and uncharted water are the
+  same absence — nobody stops where the water was fine.
+- Q5: the fix is priced — the only repair is a surveyed-clear row, a
+  negative nobody owes: the mark rule fires only where a constraint bit.
+  each seam closes one row at a time, uncarried until someone carries it.
+- Q6: THE FINDING — conservation law, sixth instance. the chart prices
+  exactly the rows somebody was COMPELLED to write: successes in the
+  tree (hindsight), pain in the marks (expensive in advance), calm
+  passages nowhere unless surveyed. the failures are remembered, the
+  passes are free to forget, forgotten-pass byte-identical to
+  never-visited. the chart's more valuable half is biased toward pain.
+
+Manifest 076 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b107 (commit 271a98a, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
