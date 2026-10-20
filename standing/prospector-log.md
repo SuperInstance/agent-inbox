@@ -7455,3 +7455,34 @@ Manifest 074 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 18:15+08 — manifest 075: the council. Consensus is exhaustion, and the tolerance call is the weather
+- poc-b106 (/root/scratch/poc-b106 @ 4e17dbf, run.sh sha256
+  ae1898e821173f5889a6c7355a77836add45633fc2bfe0d3c64ac77cb4fe17a0,
+  6/6 green, idempotent double-run, check-manifest PASS).
+- Line off the-council: lenses (builder/adversarialist/skeptic/distiller)
+  row questions over an artifact; the game is questions the other lenses
+  wouldn't ask; consensus = "done asking," judged from above, tolerance
+  per-application.
+- Q1: machinery — 3 rounds, 4 distinct questions, 13 rows, sigs verify.
+- Q2: perspectives > votes — zero vote fields in the schema; who asked
+  is a row, not a memory.
+- Q3: done fires on all-pass round; the done-row is authored by a
+  player — the council certifies its own exhaustion.
+- Q4: THE BREAKAGE — tired council stops at round 1 with 4 questions
+  unasked; done-row byte-identical in shape to the exhausted one, zero
+  marker rows. early silence and exhausted silence are the same row.
+- Q5: tolerance out-of-band — identical rows, bilge(6)=WITHIN,
+  valve(2)=REJECT; 0 rows mention tolerance/pressure; the verdict's
+  input is uncarried; the watcher is the weather.
+- Q6: THE FINDING — conservation law, fifth instance. asked=4,
+  delivered=13, unasked=N not a row; "no new question" is a negative
+  the substrate cannot carry; the watcher's challenge is a row only
+  because somebody rowed it. the council certifies inquiry, not
+  sufficiency.
+
+Manifest 075 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b106 (commit 4e17dbf, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
