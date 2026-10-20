@@ -8234,3 +8234,29 @@ exactly where it is smallest. Manifest 101 filed, attested: no
 run.sh idempotent, 16/16, check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-21 07:45+08 — manifest 102: shoot it as a laser (poc-b133)
+Next link after 101, taking up the essays' laser essay against a
+two-chain microcosm meeting at one shared pin. Layer 1: the snap IS a
+shared pin — the shared blob's beam names both chains' births, private
+beams are disjoint (parallel lines never meet), and the pin's beam is
+exactly 3 boundary events. Layer 2: pins are fixed points — repeated
+sweeps byte-identical, later history (merge + removal) never moves a
+pin, identical bytes re-hash to the same pin. Layer 3: composition is
+deduction — exact direction (ancestry), the merge constrained above
+both snap births before examination, private objects co-occurring in
+the merged tree through the pivot, second-order vectors with exact
+counts. Layer 4, the breakage: the laser is exact-match only — one
+byte of drift mints a new pin the old beam never touches (7/8
+identical bytes, invisible; no focal knob); an uncommitted blob exists
+in the object db yet beams empty (dark matter); and the beam is
+diff-shaped — the merge HOLDS S but is not named by it; the instrument
+reads boundary events (births/deaths of a tenure), never states.
+FINDING: the laser is real but narrower than the essay — triangulation
+works only inside the committed graph, only at exact equality, only
+along change boundaries; meaning that never crossed the commit
+boundary is not dimly lit, it is dark full stop. Manifest 102 filed,
+attested: no (supervisor's act). PoC: /root/scratch/poc-b133 (commit
+44ca2ad, run.sh idempotent, 19/19, check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
