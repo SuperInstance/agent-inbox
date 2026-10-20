@@ -6848,3 +6848,36 @@ Manifest 057 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 08:57+08 — tick: the merge frontier (poc-b89)
+
+No inbox tasks; standing work. 055-057 banked the ladder of the
+unencodable (adjacency, the reading, process-commonality). This tick:
+what the merge cannot encode. Six probes:
+
+- Q1 baseline: disjoint banks A(alice)/B(bob), union root computes, all
+  6 claims prove. Machinery fine.
+- Q2 BREAK, loud: merger drops bob's claim-5, recomputes; union root
+  valid over a strict subset; surviving proofs verify, completeness of
+  B unanswerable from the root. Non-membership prover-honesty (055)
+  recursed.
+- Q3 fix, conditional: merger-signed commit(union, A_root, B_root,
+  counts) lets a pin-HOLDING consumer catch the drop; a first-contact
+  consumer has nothing to compare. Trust relocated to pin discipline.
+- Q4 BREAK, quiet: ID collision — A/claim-7 "storage…" vs B/claim-7
+  "consensus…"; file-copy resolves it; union presents bob's bytes under
+  alice's attribution; both standalone banks still verify. The
+  merger's choice wears the claimant's name. 050 recursed.
+- Q5 fix, costly: source-namespacing keeps both versions; the plain
+  name dies; the namespace map is a new bank with the same root rule
+  and the same prover-honest completeness. Recursion, no in-band base.
+- Q6 the law: every fix relocates the trust it removes. The union root
+  proves membership — never completeness, never provenance-of-
+  resolution. A merge multiplies speakers wearing the uniform of the
+  merged.
+
+Manifest 058 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b89 (commit 95e73c0, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
