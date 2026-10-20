@@ -8062,3 +8062,35 @@ attested: no (supervisor's act). PoC: /root/scratch/poc-b126 (commit
 450bb0e, run.sh idempotent, 10/10, check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+--- tick 2026-10-21 04:45+08 — manifest 096: no tag in the nexus —
+095 buried the branch. This tick interrogated the TAG — the last named
+thing a git user believes in. Microcosm: repo b. A: f.txt "one"
+(annotated v0.9); B: append "two" (tip, annotated v1.0 + lightweight
+lw); v1.0 deleted mid-run, re-created before transport; bare mirror
+cloned --no-tags over file:// carrying the same commit-graph under a
+disjoint tag-name set. Layer 1: the commit cannot name its tag — no
+occurrence of any tag name in the commit's bytes; lightweight tag zero
+objects, annotated exactly one; the tag knows the commit's hash, the
+commit does not know the tag's; detached checkout by hash alone full
+fidelity. Layer 2: tag-ness is a mutable local annotation — retargeting
+leaves the object-set digest identical; the same commit is "v1.0" one
+moment and "v0.9-1-g<hash>" the next after a ref deletion; points-at is
+an inverse query rewritten 0→1 by moving a pointer while hashes stand
+still. Layer 3: tags are one-way islands — walking the commit's history
+never reaches the tag object though its bytes name the commit; orphaned
+tag objects persist unnamed; the --no-tags mirror's commit-graph digest
+is identical with NEITHER annotated tag object ever having traveled
+(auto-follow is a courtesy; the probe's original local-path form
+caught the wholesale hardlink-smuggling and had to move to file://);
+fetch travels hash-first landing under a purely local name; fsck silent
+both. FINDING: in the nexus there is no tag — the annotated tag object
+is content obeying every nexus rule (addressed, disposable, unreachable
+from its target), but the NAME is a mutable ref, a local rumor like the
+branch, and the target cannot say what it is called. Pin-first at
+microcosm scale: a tag is an arrow left pointing at the graph, not a
+mark the graph carries. Manifest 096 filed, attested: no (supervisor's
+act). PoC: /root/scratch/poc-b127 (commit cdaab3c, run.sh idempotent,
+12/12, check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
