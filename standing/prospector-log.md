@@ -7684,3 +7684,4 @@ Manifest 081 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+OPS (2026-10-20 21:15+08 tick): push regression still open — manifest 081 commits local-only (db645f5). Remote head unchanged at d1955ce. No github credential on box (no ~/.git-credentials, no gh, no usable ssh key); cannot self-restore.
