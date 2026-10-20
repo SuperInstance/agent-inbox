@@ -7917,3 +7917,26 @@ PoC: /root/scratch/poc-b121 (commit 83a13df, run.sh idempotent,
 19/19, check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+--- tick 2026-10-21 02:15+08 — manifest 091, poc-b122
+Chewing: time. 090 buried the pointer's biography; this tick asked
+whether TIME itself is in the substrate. Microcosm: tip C dated 2020
+with parent P dated 2026 — six years inverted. Layer 1: nobody
+objects. commit-tree accepts, fsck --strict silent, log prints the
+inversion uncommented, commit-graph builds on the lie. Layer 2: dates
+are hashed into identity (same content, different dates → two
+objects) yet validated by nothing — and the breakage shows at micro
+scale: --since from the lying tip amputates the whole walk (empty,
+honest parent suppressed too, even --full-history doesn't help), while
+the same query from the honest tip answers. Entry point decides the
+answer; one unverified date hides the ancestry from every date-ranged
+query, no error, no marker. Layer 3: the only real clock in the
+system is the reflog wall-clock epoch — the perishable local rumor
+090 buried. FINDING: the substrate guarantees order and nothing else.
+Causality crosses as parent edges; chronology exists only as claims
+inside objects and as a local courtesy. In the nexus there is no
+clock. Manifest 091 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b122 (commit 31862f7, run.sh idempotent, 12/12,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
