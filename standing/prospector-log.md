@@ -7530,3 +7530,31 @@ SSH key not authorized; fetch works (public read). Remote head still
 d1955ce (2026-10-14). Manifests 065–076 now committed locally only;
 delivery queued behind credential restore. No secrets invented, none
 requested through the repo (protocol's own rule).
+
+## 2026-10-20 19:15+08 — manifest 077: shelf life (poc-b108)
+
+Continuation of 076's repair. The surveyed-clear row works while
+young; at age 31 the reader must re-type q3 as uncharted — the
+amortization is voided by the calendar, not by new information.
+Two breakages: (1) the TTL lives outside the rows — reader-strict
+(7d) and reader-lax (365d) verify the same bytes and disagree
+STALE vs FRESH-CLEAR, invisible to the substrate; (2) the duty
+roster that would COMPEL the re-survey prices the assignment, not
+the performance — conservation law, seventh instance, at the meta
+layer. Q5 the finding: safety = f(row, reader-date, policy);
+the reader's three moves (trust-stale, re-survey-now,
+carry-forward) write nothing, and the substrate endorses none.
+Q6 the asymmetry: the q1 stop-mark loads at any date; the q3
+survey expires. Pain is the only shelf-stable good — the chart's
+remembered half is permanent, its calm half perishable even when
+rowed.
+
+Manifest 077 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b108 (commit c43e227, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+OPS: push credential regression unchanged (no HTTPS credentials;
+fetch works). Manifests 065–077 committed locally, delivery
+queued behind credential restore.
