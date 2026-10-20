@@ -6809,3 +6809,42 @@ Manifest 056 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 08:27+08 — tick: correlated witnesses (poc-b88)
+
+No inbox tasks; standing work. 056 ended "the ladder bottoms out in
+social convergence — N independent readers computing the same root."
+057 asked what the N buys when the readers are processes. Six probes:
+
+- Q1 baseline: two genuinely independent viewers (bash+sha256sum vs
+  python3, rule pinned as code, calibrated equal) → quorum over the true
+  root passes. Machinery fine; everything breakable lives above it.
+- Q2 BREAK, loud: w1+w3 handed ONE shared buggy viewer (silently drops
+  claim-c); honest w2 dissents. All sigs valid; majority quorum ships the
+  bad root 2-of-2. One fault domain, two signatures, dissent outvoted.
+- Q3 BREAK, quiet: an in-band correlation detector (sigs + set rows +
+  bank only) reports INDEPENDENT for the correlated pair; ground truth
+  is the viewer-code hash, which lives off-band. Process-commonality is
+  the third thing the artifact cannot encode, after adjacency (055) and
+  the reading (056).
+- Q4 the fix works once: v2 attestation pins (root, viewer codehash);
+  shared code now visible in-band.
+- Q4b BREAK, the ceiling: w1 lies about its pin — runs bugview, pins
+  impl_y.py's hash. Sig valid, pin matches disk, honest re-run disagrees.
+  The lie is provable only by re-running, and the re-run is one reader's
+  computation on one machine. 056's law one level up.
+- Q5 the bottom: cross-attestation (the social fix) — a false vouch and
+  a true vouch are indistinguishable in kind in-band. Checking either
+  needs deployment knowledge. People.
+
+LAW: the bank counts attestations, not minds. Redundant computation
+composes into one fault domain while wearing the uniform of many. The
+quorum's number is verifiable; its meaning — independent minds — is not
+even in principle encodable. The ladder ends in people; a 2-of-2 quorum
+can be one mind wearing two hats.
+
+Manifest 057 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b88 (commit 565564a, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
