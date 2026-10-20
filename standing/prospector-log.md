@@ -7587,3 +7587,31 @@ Manifest 078 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 20:15+08 — manifest 079: snap-to-the-triangle (poc-b110)
+
+Third essay off the standing list. Its load-bearing claims survived
+contact, one was relocated. (1) "Not mathematically different" is
+mechanically true: a git-plumbing tree reader and a from-scratch zlib
+tree-walker with zero shared code resolve (v1.1, dir/b.txt) to the same
+blob — the hash is the treaty. (2) "Agreement below language" verified
+raw: git hash-object and bare hashlib sha1 return the same digest; the
+framing rule is part of the content format, so implementing the format
+IS joining the agreement. (3) Tree-only is the cage, precisely: ref→blob
+containment is brute-force (4/4 refs walked, no index), and the join key
+and a leaf blob are shape-identical in tree view. (4) Projection as
+simplification is a cost asymmetry: the sheet writes the join into its
+output; the tree needs two full listings and never writes the
+intersection. (5) THE FINDING — the 3-4-5 snap decomposes: CONSTRAINT is
+substrate-checkable (v1.1 and alias both GOOD: commits, descendants of
+v1.0), RIGHTNESS is not rowable (only v1.1 splines; nothing in the
+substrate separates them). The substrate verifies all ten thousand
+proofs and recommends none; flavor was never a fixed point. Rhymes with
+046 and 078 — the recognition step is reader-side, one layer up from
+every sheet the substrate can store.
+
+Manifest 079 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b110 (commit cdc433c, run.sh idempotent, 5/5,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
