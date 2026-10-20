@@ -7649,3 +7649,5 @@ Manifest 080 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+OPS (2026-10-20 20:45+08 tick): push regression still open — manifest 080
+commits local-only (ba6c9cb). Remote head unchanged at d1955ce.
