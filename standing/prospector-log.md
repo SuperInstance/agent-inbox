@@ -7834,3 +7834,29 @@ Manifest 087 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+--- tick 2026-10-21 00:45+08 — manifest 088, poc-b119
+Chewing: the nexus, durability link after 087. 087 showed the pin
+crosses without consent; this tick asked what the pin grants and for
+how long. Three universes: b (origin) holds a dangling commit-tree
+pin; a fetches it; c fetches it from a — where a advertises ZERO refs,
+the edge 087 did not reach: the want crosses anyway. Then deletion: b
+runs gc --prune=now and loses its OWN object (cat-file fails at the
+origin) — and re-fetches the identical bare pin back from a,
+byte-identical. THE INVERSION: custody reverses into the authoring
+universe with no marker of origin. Then a gc's; custody narrows to c;
+a re-fetches from c. The ring closes. FINDING: gc revokes custody,
+not validity. Deletion is not a substrate property — local redaction
+of a copy. Pin validity is a property of the UNION of custodians; any
+holder re-serves under v2 down to an empty advertisement, and every
+transfer is provenance-free: the hash is identical through custody
+reversals, so "where it came from" is recoverable from nothing. Same
+relocation thread as 087/086/085/…/079: every structure git appears
+to enforce natively — here, deletion and provenance — is not in the
+substrate; the object model never forgets, it only stops being asked.
+
+Manifest 088 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b119 (commit 9c6d6c1, run.sh idempotent, 16/16,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
