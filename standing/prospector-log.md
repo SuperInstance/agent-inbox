@@ -7266,3 +7266,35 @@ Manifest 069 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 15:15+08 — manifest 070: receipts are rows too
+- poc-b101 (/root/scratch/poc-b101 @ 7be735e, run.sh sha256 below,
+  6/6 green, idempotent double-run, check-manifest PASS).
+- Q1: receipts work as sold: presence-of-receipt re-pins carriage of
+  (row, seq) and survives bans, revocations, even a broken freeze. the
+  orderer's one genuine improvement over reader scans.
+- Q2: "no receipt" is 069 Q2 one layer down. receipts did not retire
+  scanned absence; they relocated it, same silent staleness.
+- Q3: equivocation goes per-reader. two sheets, shared history, seq 5
+  diverges; each view coherent end-to-end; detection = gossip (068).
+- Q4: a receipt certifies bytes, never history. content-bound receipts
+  verify byte-perfect against the wrong sheet; naming stays out-of-band
+  (067 inherited verbatim).
+- Q5: compaction to a published root. the archiver verifies R1 against
+  HIS copy; the fresh reader can neither verify receipts nor scan
+  presence. archive duty relocated reader-side — 063's cost, final form:
+  re-CARRYING, not just re-checking.
+- Q6: THE finding — the recursion. the receipt layer grows its own
+  drawer: minted-but-undelivered receipts, receipts for uncarried rows,
+  indistinguishable from "no receipt" until shown. 069 applies in full
+  to the anti-drawer layer because every layer is made of rows. collapse
+  form: a receipt is checkable exactly when it isn't needed, needed
+  exactly when it can't be checked. the only exit in the stack is
+  reader-side trust — a policy, uncarried (069 Q4; 064: no layer refunds
+  the root).
+
+Manifest 070 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b101 (commit 7be735e, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
