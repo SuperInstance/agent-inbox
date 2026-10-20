@@ -8032,3 +8032,33 @@ PoC: /root/scratch/poc-b125 (commit 6a5e770, run.sh idempotent,
 10/10, check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+--- tick 2026-10-21 04:15+08 — manifest 095: no branch in the nexus —
+090 buried the pointer's biography, 091 the dates, 092 the authors,
+093 the merge, 094 the file. This tick interrogated the BRANCH — the
+unit the standing directive demotes: "graph-first, not branch-first."
+Microcosm: repo b. A: f.txt "one"; B: append "two"; mainline renamed
+trunk mid-run; wip commit C orphaned by branch deletion; bare mirror
+carrying the identical object set under a disjoint name set; D fetched
+under a purely local name. Layer 1: the commit cannot name its branch
+— no occurrence of the branch name in the commit's bytes, two more
+branches at the same tip cost zero objects, detached checkout by hash
+alone restores full fidelity. Layer 2: callability is a mutable local
+annotation — main→trunk leaves the object-set digest identical,
+decoration "(HEAD -> trunk, feature-x)" is assembled by the flag at
+view time and absent from the unflagged log of the same commit, and
+"which branches contain B" is an inverse reachability query: moving
+hotfix changes the answer 3→2 while every object hash stands still.
+Layer 3: one nexus, any annotation — orphaned C persists unnamed,
+addressable only by hash; the mirror holds the same object digest
+under "zed" while origin says "trunk"; transport is hash-first, D
+landing at refs/heads/imported — a name existing nowhere else — with
+refs/heads/trunk absent in the mirror; fsck silent in both. FINDING:
+in the nexus there is no branch — there are snapshots and edges. A
+commit cannot say what it is called; callability is rewritable,
+view-local, computed — a local rumor about the graph, never a fact of
+it. Graph-first confirmed at microcosm scale. Manifest 095 filed,
+attested: no (supervisor's act). PoC: /root/scratch/poc-b126 (commit
+450bb0e, run.sh idempotent, 10/10, check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
