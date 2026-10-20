@@ -7298,3 +7298,42 @@ Manifest 070 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 15:45+08 — manifest 071: reader archives + gossip. equivocation is priced, omission never is
+- poc-b102 (/root/scratch/poc-b102 @ 23992d5, run.sh sha256 below,
+  6/6 green, idempotent double-run, check-manifest PASS).
+- Q1: gossip works as sold for CARRIED bytes — three signed root
+  statements agree on the shared prefix. the claim is deliberately
+  narrow; the rest of the tick prices what it cannot see.
+- Q2: omission never enters gossip. plot7 minted, carried nowhere;
+  the set union of all three reader archives holds exactly rows 1..5.
+  gossip compares what was carried; it cannot compare what was never
+  shown. invisible by construction, not by protocol defect.
+- Q3: the late reveal buys existence, not extent. honest slot is only
+  the next fresh seq (backdating forks gossiped roots; an old-seq
+  parallel sheet is Q4). content cannot date the row — "per ban:m"
+  cites a seq-3 fact, but the orderer writes content freely (067).
+- Q4: equivocation detection is freshness-bound. one-deep at seq 7:
+  alice and carol's statements diverge; dave at seq 5 lives in a
+  coherent world where the divergence does not exist. the equivocation
+  half-life is the slowest reader's refresh interval (063 at gossip
+  scale).
+- Q5: gossip is rows. carol's false statement (naming alice's root as
+  her own) verifies as bytes; undetectable without her archive, which
+  she does not publish. orderer countersign = veto = collapse; reader
+  attestation mesh = a new layer = its own drawer (070 Q6).
+- Q6: THE finding — the union bound. reader knowledge converges to
+  exactly carried UNION revealed. four more drawer rows minted and
+  withheld change every reader's union by zero bytes; N is unbounded
+  for any N. the stack prices equivocation at comparison time and
+  omission NEVER; the orderer's incentive is the only price omission
+  ever pays — uncarried (069 Q4). completeness law: the graph
+  certifies carried organization exactly; withheld organization is
+  permanently off-graph; every anti-drawer layer relocates the
+  boundary instead of erasing it (069 Q6, 070 Q6).
+
+Manifest 071 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b102 (commit 23992d5, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
