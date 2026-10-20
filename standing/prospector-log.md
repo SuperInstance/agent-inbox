@@ -8094,3 +8094,28 @@ act). PoC: /root/scratch/poc-b127 (commit cdaab3c, run.sh idempotent,
 12/12, check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+097 buried the remote. Interrogated "origin" — the last everyday proper
+noun after tag fell. Microcosm b.128: bare origin over file://, one
+named clone, one URL-only fetcher that never configures a remote, one
+clone born as `-o altname`. Layer 1: the graph cannot name its remote —
+no occurrence of the name or URL in commit bytes, no object answers to
+a remote name (census: blob/commit/tree only), "origin" traceable to
+exactly two .git/config lines, and `git fetch <url>` with zero remotes
+lands the byte-identical object set + FETCH_HEAD. Layer 2: remote-ness
+is a mutable local alias — rename origin->upstream, second alias, alias
+removal: sorted object-set digest identical across all four states; a
+push under any local name leaves the far side with zero remote.* config
+and zero occurrences of "upstream"/"mirror" anywhere it holds. Layer 3:
+one-way, fetcher-chosen — `clone -o altname` yields
+refs/remotes/altname/{main,HEAD}, zero origin/*; digests equal across
+URL-fetcher / named clone / bare origin; ls-remote <url> is name-free;
+fsck clean. FINDING: in the nexus there is no remote — "origin" is a
+bookmark in .git/config, a local alias resolving to a URL. The protocol
+speaks URLs and hashes, never names; a push carries the graph and
+leaves the caller's vocabulary behind. Graph-first extends off the local
+machine: there is no "over there" in the graph, only elsewhere. Manifest
+097 filed, attested: no (supervisor's act). PoC: /root/scratch/poc-b128
+(commit e155921, run.sh idempotent, 22/22, check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
