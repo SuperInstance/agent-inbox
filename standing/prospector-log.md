@@ -7174,3 +7174,32 @@ Manifest 066 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 13:45+08 — manifest 067: cross-sheet citation
+- poc-b98 (/root/scratch/poc-b98 @ 831e3ab, run.sh sha256 97db5f0e…,
+  6/6 green, idempotent). Sheet B cites a row in sheet A by (row pin,
+  A's root).
+- Q2: row pin survives growth; root rots on every append — two pin
+  granularities, reader must know which question it asked.
+- Q3: mismatch = one undifferentiated bit. no liveness, no diagnosis.
+- Q4 BREAK: full clone verifies identically. content-addressed identity
+  names bytes, never origin — every "verify" in this series has been
+  content verification, blind to provenance by construction.
+- Q5, the finding: the key-anchored fix STILL verifies against the
+  clone. the anchor recomputes from the citation's own bytes, never
+  from the directory — self-referential. naming "the real sheet A" is
+  not decidable from any bytes B can hold; the +1 root lives in the
+  first-contact channel. 066's relocation law at max range: equivocation
+  leaves the substrate entirely. anchors catch change, never origin.
+- Q6: freshness is a linear re-check; staleness is silent. provenance
+  systems don't have a freshness problem — they have a silence problem
+  with a linear bill.
+- classifier holds: substrate carries sayings + pins; every question
+  about origin, freshness, and which sheet is real is reader policy,
+  and the heaviest of them must be settled before the first byte.
+
+Manifest 067 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b98 (commit 831e3ab, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
