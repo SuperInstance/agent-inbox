@@ -7337,3 +7337,47 @@ Manifest 071 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+---
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 16:45+08 — manifest 072: the attestation mesh. the drawer is conserved — relocation, never erasure
+- poc-b103 (/root/scratch/poc-b103 @ 4783517, run.sh sha256 below,
+  6/6 green, idempotent double-run, check-manifest PASS).
+- Q1: the mesh works as sold for the GATHERED set — six pairwise
+  attestations verify, every comparison checks out. deliberately narrow.
+- Q2: the mesh retires 071 Q5's exact lie — alice re-gathers carol,
+  the lie mismatches, mismatch attestation verifies. CAUGHT. but the
+  detection is inseparable from the gather: no gather, no comparison,
+  no attestation. gathering is the new carrying.
+- Q3: the attestation gap is the new drawer. dave never re-gathered;
+  no attest:d:c:6 exists anywhere in the mesh union; "no attestation"
+  is a scanned absence — dave must notice the gap and policy it (069's
+  shape one layer up: absence of attestation is a policy, presence is
+  a pin). 071 Q5 is not retired for dave; it is RELOCATED.
+- Q4: attestation is freshness-bound one layer up. seq 7 shown to carol
+  only; alice's attest:a:c:6 still verifies and is silent about it. the
+  attestation half-life is the slowest re-gather cycle (063 at mesh
+  scale). no layer refunds freshness; every layer inherits the clock.
+- Q5: the mesh is rows — it inherits everything. carol's false
+  attestation (match, over a comparison no one can see) verifies as
+  bytes. catching it = the meta-gather = a new layer = its own drawer
+  (070 Q6). orderer countersign = collapse, and the countersign's own
+  delivery re-opens the drawer directly beneath it.
+- Q6: THE finding — the conservation law, measured at both layers.
+  orderer mints 4 drawer rows below; carol mints 3 undelivered
+  attestations above; reader-union plot count 0 before and after, mesh
+  union byte-identical (8 lines). minting is unbounded at EVERY layer.
+  layer L prices omission at L-1 and re-opens it at L; the drawer is
+  conserved — relocatable, never erasable; the boundary sits at the
+  edge of the gathered, and gathering is always somebody's choice
+  (069 Q4: incentive is uncarried). the mesh was never going to bound
+  the orderer's drawer; it bounded carol's lie, for gathered pairs, at
+  comparison time — that is all any anti-drawer layer ever gets.
+
+Manifest 072 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b103 (commit 4783517, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
