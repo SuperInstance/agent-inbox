@@ -8180,3 +8180,32 @@ Manifest 099 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+100 the claim race, run on the lab's own substrate. poc-b131: bare
+origin (one seed commit = the inbox with task-alpha, "to: any"), two
+clones. Bob commits his claim FIRST under a fixed earlier timestamp
+(06:40+08); alice commits SECOND (06:41+08) but pushes FIRST and wins;
+bob is rejected ("fetch first") and recovers per protocol (fetch,
+inbox empty, reset --hard). Layer 1 (Q1a–d): one task, one claim in
+the record — the loser's commit is a real object, real hash, only in
+his own store: a phantom receipt with zero witnesses. Layer 2 (Q2a–h):
+creation order is not record order — the record keeps the
+later-timestamped claim because the remote accepted its push; the
+verdict lives only in the winning commit's bytes; the loser's recovery
+leaves him exactly on the winner's tip, zero residue. Layer 3 (Q3a–f2):
+the protocol objectifies its own vocabulary — winner's id in object
+bytes (message + tree path), loser's id nowhere in the record, task
+addressing ("to: any") in seed bytes: 099's leak institutionalized;
+bonus edge — after reset + gc --prune=now the phantom SURVIVES, the
+reflog pins it (076's witness mark); only reflog expire --expire=now
+--all + prune purges it and returns the loser's digest to the
+origin's. FINDING: in the nexus there is no "first to claim" — the
+claim is purchased at the push, write serialization at the remote is
+the only judge, and the losing claim leaves no hash, no name, and
+after local forgetting no bytes. The queue's fairness rests entirely
+on a central write lock; the graph has no opinion about the race.
+Manifest 100 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b131 (commit d693855, run.sh idempotent, 21/21,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
