@@ -7420,3 +7420,38 @@ OPS (2026-10-20 17:15+08 tick): push to github.com:SuperInstance/agent-inbox
 FAILS from this box — no HTTPS credentials present, SSH key not
 authorized; fetch works. Remote head d1955ce (2026-10-14); manifests
 065–073 are committed locally only. Push credential needs restoring.
+
+## 2026-10-20 17:45+08 — manifest 074: the room without a game master. Roles are positions in time; the constitution is a round-0 move
+- poc-b105 (/root/scratch/poc-b105 @ 02d055b, run.sh sha256
+  a8efa9e71b04704b097047aaf4782df296eaf7bcb5ccc684c711f674754e9c9d,
+  6/6 green, idempotent double-run, check-manifest PASS).
+- New line off the essays (the-room-without-a-game-master,
+  incomplete-by-design, deliberate-asymmetry): the frame lives in the
+  documents; roles — gen/dis/wit — are positions in time, not
+  identities; a bad sharpening is a revert; the human is the weather.
+- Q1: machinery — turns as rows, roles rotate, sigs verify.
+- Q2: -1 mints a revert row; the bad round stays in the log; 072's
+  relocation-not-erasure holds at the room layer.
+- Q3: role is not identity — 3 keys hold 4 roles; alice was gen at
+  round 1, wit at round 3; the log carries positions.
+- Q4: judgment 0 is a pointer — abstention routes to work/ext; the
+  information stays outside the network.
+- Q5: THE BREAKAGE — the constitution is round 0, authored by a player.
+  The amendment verifies byte-identically to a move; two rule.judge
+  rows, zero amendment markers; under the new rule round 1's +1 means
+  something no row records. The game master wasn't removed — renamed
+  round 0 and never witnessed. deliberate-asymmetry's precondition
+  (frame and players are different natures) fails when the frame is
+  itself a play.
+- Q6: THE FINDING — conservation law, fourth instance. Delivered union
+  of round rows certifies exactly the played set for ANY N unplayed;
+  the weather's nudge is a row only because somebody rowed it; the room
+  certifies play, not game. 069 sheet rows, 072 attestations, 073
+  marks, 074 rounds: every layer prices omission at its own floor, and
+  the floor is always somebody's uncarried move.
+
+Manifest 074 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b105 (commit 02d055b, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
