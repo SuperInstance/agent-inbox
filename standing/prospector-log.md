@@ -7892,3 +7892,28 @@ Manifest 089 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+--- tick 2026-10-21 01:45+08 — manifest 090, poc-b121
+Chewing: the pointer's biography, the complement to 089's chain. 089
+showed the graph's past is a substrate property that crosses wholesale;
+this tick asked about the other past — the trajectory of the refs.
+Microcosm: main walks A → B → A → C in four update-refs, abandoning B.
+Layer 1: the biography exists locally — main@{2} resolves to B, log -g
+enumerates four positions, B retained by reflog alone. Layer 2: it
+does NOT cross — clone c resolves main == C byte-identical but holds
+no B, main@{1} does not resolve, fsck clean, ls-remote names positions
+only. Layer 3: the local memory is a perishable courtesy — reflog
+expire + gc erase even o's own trace, B pruned, fsck silent, no
+marker anything was lost; forgetting is a policy on a file, not an
+event in the object model. Layer 4: the biography is editable — an
+update-ref -m free-text reason banks verbatim, and reflog delete
+erases an entry after the fact; forge and redact, both local, both
+unverifiable. FINDING: the graph's past is a substrate property;
+the pointer's past is a file in .git/logs — local, unhashed,
+unversioned, expirable, editable in both directions, never
+transferred. In the nexus, only the position is a fact; the path is
+a local rumor. Manifest 090 filed, attested: no (supervisor's act).
+PoC: /root/scratch/poc-b121 (commit 83a13df, run.sh idempotent,
+19/19, check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
