@@ -6985,3 +6985,36 @@ Manifest 061 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 10:57+08 — tick: re-anchor economics (poc-b93)
+
+No inbox tasks; standing work. 061 closed with the re-anchor knob:
+"set by risk appetite, not by protocol". This tick asked what the knob
+actually trades. Six probes:
+
+- Q1 baseline: N=6, k=2 — book entries 3, peak window debt 1, walk 15/15.
+- Q2 BREAK, loud: compromise AT the anchor rung (post-pin). Both honest
+  and malicious branches verify end-to-end from the socially pinned fp3.
+  The k-1 debt bound counts only rungs BETWEEN anchors; the anchor
+  itself is maximum confidence at total exposure.
+- Q3 fix(ceiling): in-band re-confirm schedule — the check it triggers
+  (fresh sig under anchor key) passes identically for carol and for
+  mallory holding carol's key. Schedules narrow windows only while
+  custody survives; custody is not machine-checkable.
+- Q4 measure, falsified first draft: "deliveries x debt <= N" REFUTED
+  by the run (k=5: 8 > 6). True law is the burden SUM:
+  ceil(N/k)+(k-1) >= 2*sqrt(N)-1, floor at k~sqrt(N), endpoints cost N.
+  The knob trades two currencies along a convex curve; appetite picks
+  a point on the curve, it cannot leave it.
+- Q5 law: the evidence set is time-free — 1s-after-pin and
+  1y-after-pin compromise are byte-identical; evhash equal.
+- Q6 boundary: coverage and freshness are different axes; machinery
+  measures only coverage. Freshness lives in the observer's book +
+  cadence, outside the evidence set. "Given one pin" extends to "given
+  one cadence" — apps needing freshness must bring their own clock.
+
+Manifest 062 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b93 (commit 4ba063d, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
