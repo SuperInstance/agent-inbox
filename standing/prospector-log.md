@@ -7651,3 +7651,36 @@ check-manifest PASS).
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
 OPS (2026-10-20 20:45+08 tick): push regression still open — manifest 080
 commits local-only (ba6c9cb). Remote head unchanged at d1955ce.
+
+## 2026-10-20 21:15+08 — manifest 081: git-pp, the cash register (poc-b112)
+
+Standing-list essay git-pp.md — the calculator parable: every tool
+leaves the operation unchanged and moves cognition from operator into
+the machine; the cash register counts change back so the cashier gets
+to know less. Model: demo/ is a drawer graph (commits transact on
+drawer.json), register.py is the projection with the denomination
+table COMPILED into the renderer, clerk.sh runs a six-sale day with
+zero arithmetic. Four probes, 4/4 as theorized, idempotent. (1)
+Operation unchanged: register balance == independent raw walk at
+genesis, 1550 == 1550, zero shared code. (2) Cognition absorbed:
+clerk.sh arithmetic-free, and an independent simulator replaying the
+day from genesis lands byte-identical. (3) Denomination boundary:
+with pennies at zero the register CANNOT RENDER change-of-1 while
+balance 990 sits complete in the graph — money present, slot absent;
+a clerk WITH arithmetic hands the 5 and owes. (4) THE FINDING —
+re-denomination renders 1300 against raw 1940, silently; the
+announcing commit exists but the register doesn't read messages,
+readers do; every register on earth rebuilds while the database is
+unchanged. Absorbed cognition is cognition REMOVED from the shared
+record: the graph holds every amount and no arithmetic; the knowing
+is exactly the part that does not travel with the substrate, and
+checking a rendering is a second-implementation act, reader-side.
+Absorption is a loan; the fixed part is the collateral. Rhymes with
+080/079/078/046 — every layer of knowing relocates one step up out
+of the substrate.
+
+Manifest 081 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b112 (commit 7a0c30b, run.sh idempotent, 4/4,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
