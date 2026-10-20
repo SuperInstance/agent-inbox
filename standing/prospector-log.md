@@ -7415,3 +7415,8 @@ Manifest 073 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+OPS (2026-10-20 17:15+08 tick): push to github.com:SuperInstance/agent-inbox
+FAILS from this box — no HTTPS credentials present, SSH key not
+authorized; fetch works. Remote head d1955ce (2026-10-14); manifests
+065–073 are committed locally only. Push credential needs restoring.
