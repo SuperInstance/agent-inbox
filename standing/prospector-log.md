@@ -7779,3 +7779,30 @@ Manifest 085 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+--- tick 2026-10-20 23:45+08 — manifest 086, poc-b117
+Chewing: git++.md — "the tick is the recalculation engine." Built the
+diamond sheet z-src -> {b-left, c-right} -> a-out. (1) One recompute pass
+in NAME order exits 0 everywhere yet leaves a-out at vintage v0 while
+both inputs sit at v1 — staleness is silent; only an explicit
+freshness check catches it. THE BREAKAGE: the live sheet carries no
+dependency order; a single name-ordered pass is unsound the moment
+the graph is not a chain. (2) Fixpoint converges (3 passes = 2 change
++ 1 confirm, 9 recomputes) — sound for unknown graph shapes; that
+iteration IS the tick's native recalc semantics. (3) Commit the
+pointer graph AS history — a-out as a genuine two-parent commit — and
+rev-list --topo-order --reverse hands back a sound ONE-PASS order,
+fully fresh on a single sweep. The topo engine was native all along;
+it runs over committed history only. (4) Cost ledger: name 3 (1
+wasted) / fixpoint 9 / topo 3 + 4 commits. FINDING: a one-pass recalc
+order is not a substrate property of the worktree — it comes into
+existence only when the dependency graph is materialized as commits.
+Order is bought with commits; iteration is what the tick gets for
+free. Same relocation thread as 085→079: every structure git appears
+to enforce natively is a structure a renderer chose to commit.
+
+Manifest 086 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b117 (commit bf59211, run.sh idempotent, 4/4,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
