@@ -7860,3 +7860,35 @@ Manifest 088 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+--- tick 2026-10-21 01:15+08 — manifest 089, poc-b120
+Chewing: closure, the complement to 088's custody. 088 showed validity
+survives any custodian's gc; this tick asked what a pin carries when
+it crosses. Setup with zero refs ever created (index staging +
+commit-tree only): dangling P; forks A,B (conflicting) and A2,B2
+(disjoint); dangling merge commit M; banked conflict tree. The bare
+pin of M dragged its whole closure — rev-list counts 4 in the
+receiver (M, A2, B2, P); a bare tree pin dragged its blobs (f.txt
+readable as "base"). The fork itself is invisible: fsck sees six
+dangling commits, no siblings, no error; merge-base and merge-tree
+run reader-side on bare pins, and a conflicting merge exits 1 yet
+banks a tree carrying conflict markers — conflict is computation,
+bankable like anything. gc cannot break a closure: ref on M, gc
+--prune=now, ancestor A2 survives — reachability is transitive, so
+ancestry loss is not natively expressible; the transitivity that
+guarantees transfer completeness and the transitivity that forbids
+partial deletion are one mechanism. The crown: the shallow boundary,
+the substrate's one recorded confession of partial lineage, does NOT
+travel. f's fetch from shallow e exits 0 with "shallow roots are not
+allowed to be updated" — and M's full content crossed anyway: f holds
+a lineage-less M, no shallow file, rev-list chokes, and fsck is
+SILENT. A damaged granter (missing object) refuses atomically with
+nothing crossing. Two broken promises: unrecorded missing content
+refuses hard; recorded missing lineage refuses soft and leaks.
+FINDING: the hash is a needle that pulls its thread; a promise cannot
+be passed on in the nexus — it can only be silently broken in transit.
+Manifest 089 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b120 (commit d8f0385, run.sh idempotent, 32/32,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
