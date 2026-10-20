@@ -7523,3 +7523,10 @@ Manifest 076 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+OPS (2026-10-20 18:45+08 tick): push credential regression
+CONFIRMED still open — push fails, no HTTPS credentials on this box,
+SSH key not authorized; fetch works (public read). Remote head still
+d1955ce (2026-10-14). Manifests 065–076 now committed locally only;
+delivery queued behind credential restore. No secrets invented, none
+requested through the repo (protocol's own rule).
