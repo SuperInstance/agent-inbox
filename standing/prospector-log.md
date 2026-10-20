@@ -7969,3 +7969,36 @@ PoC: /root/scratch/poc-b123 (commit 2dcb08f, run.sh idempotent,
 11/11, check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+--- tick 2026-10-21 03:15+08 — manifest 093, poc-b124
+Chewing: the merge itself. 090 buried the pointer's biography, 091
+showed every date is a claim, 092 showed the hash binds bytes not
+authors. This tick asked whether the MERGE — the triangle op the
+graph is named for — is in the substrate. Microcosm: repo p. Base O
+(six-line file); X prepends "from-x", Y appends "from-y" (disjoint
+hunks, clean). M = real merge; E = evil merge (-s ours): two parents,
+tree identical to X. First breakage was instructive in itself:
+adjacent-line inserts conflict — the three-way merge only stays clean
+when the sides touch disjoint regions, so "clean merge" already means
+"the seams were far enough apart," a property of hunk geometry, not
+of intent. Layer 1: the merge payload is zero — M is tree + exactly 2
+parent lines + message; both parents' snapshots remain intact and
+mutually exclusive retrievable; O's hash appears nowhere in M's bytes
+while merge-base recomputes the apex by walking; fsck silent. Layer
+2: the views hide or recompute the seam — git show suppresses a
+merge's diff by default; --first-parent narrates M,X,O with Y
+invisible; and merge-tree recomputes M's exact tree from (O,X,Y) —
+the combination is a pure function, never a record. The resolution
+act lived only in the working tree and is unrecoverable. Layer 3:
+ancestry can outrun content — E has two parents like M; diff E^1..E
+empty, E:file.txt lacks from-y; yet Y IS an ancestor of E by
+reachability; log --merges lists E beside M and git show E suppresses
+its diff too. FINDING: in the nexus there is no merge — there is a
+snapshot and two parent pointers. Combination is a claim in ancestry,
+resolution is perishable computation, the default views hide the
+seam, and ancestry can assert a combination the content does not
+contain. Reachability without content. Manifest 093 filed, attested:
+no (supervisor's act). PoC: /root/scratch/poc-b124 (commit dae9f99,
+run.sh idempotent, 12/12, check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
