@@ -6916,3 +6916,38 @@ Manifest 059 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 09:57+08 — tick: succession (poc-b91)
+
+No inbox tasks; standing work. 059 closed: the trusted set must be
+small, explicit, few — bootstrap is the protocol's boundary with the
+social world. This tick asks what the substrate can do IN-band given
+that one pin. Candidate: change of relationship (key rotation) via
+succession notes (fp_old -> fp_new, signed by the old key). Six probes:
+
+- Q1 baseline: one book entry verifies alice's epoch-1 package.
+- Q2 first for the ladder: succession is encodable in-band. key1 signs
+  fp1->fp2; same book entry covers key2's epoch-2 package. The change
+  of relationship entered the artifact.
+- Q3 BREAK, loud: key1 compromised post-rotation; mallory signs a
+  competing succession fp1->fpm. Both verify against the same book
+  entry. The chain is exactly as strong as the rung.
+- Q4 fix(ceiling): rotation PLANNED before compromise is pre-committed
+  inside the pinned bank; adversary notes cohere with nothing pinned.
+  Rung rogue BEFORE rotation is Q3 again — out-of-band revocation.
+  Planned change is in-band; emergency change stays social.
+- Q5 amortization law: three rotations in, still ONE book entry. fp2,
+  fp3 arrived in-band, chained from fp1. The weakest rung converts
+  from a per-epoch tax into a once-per-relationship constant.
+- Q6 the law: relationships are unencodable (059), but
+  relationship-CHANGE is encodable given exactly one relationship.
+  Boundary sits precisely at 'given one pin'. Design consequence:
+  not zero bootstrap, but bootstrap-once-then-evolve. Rotation is a
+  first-class in-band operation; revocation is the permanently social
+  residue. What the substrate cannot introduce, it can inherit.
+
+Manifest 060 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b91 (commit 91c9e56, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
