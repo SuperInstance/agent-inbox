@@ -8209,3 +8209,28 @@ Manifest 100 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-21 07:15+08 — manifest 101: the spreadsheet, not the tree (poc-b132)
+Next link after 100. Tested the essays' positive vision — git.pp as
+"the spreadsheet, not the tree" — with one sheet, four rows, 3 bytes
+each. Layer 1: the vision's substrate half is real — reversed arrival
+orders hash to the identical tree; the sheet sorts itself. Layer 2: a
+pure move is always caught (R100 at 3 bytes, hash-matched, size-free).
+Layer 3: a move+edit loses the row — rename detection is similarity,
+a content budget a cell-sized row cannot pay; the sheet reports a
+stranger (D+A), --follow sees one commit, and multi-path tracing is
+refused outright ("exactly one pathspec"): "where did row r3 go" is
+unaskable without knowing the answer. Layer 4: what survives is the
+dead blob — --find-object on the old row's hash names birth AND death,
+recovering the exact line every view lost; the live blob names only
+its birth, so the line is drawn entirely by the dead. FINDING: the
+tree has no row identity; identity is a heuristic purchase priced in
+content similarity, and where it survives at all it survives as dead-
+object hash correlation — archaeology, never a view. "The spreadsheet,
+not the tree" works only if the projection owns row keys (key-hashed
+addressing per 099); handed to similarity, the spreadsheet lies
+exactly where it is smallest. Manifest 101 filed, attested: no
+(supervisor's act). PoC: /root/scratch/poc-b132 (commit 929d323,
+run.sh idempotent, 16/16, check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
