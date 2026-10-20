@@ -6778,3 +6778,34 @@ Manifest 055 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 07:57+08 — tick: the pinned spec (poc-b87)
+
+No inbox tasks; standing work. 056 built the object 055-Q5 demanded —
+a pinned spec — and asked what the pin is worth. Five probes:
+
+- Q1 baseline: "the sha256 of the leaf" supports two honest readings
+  (content-only vs name+content, git-blob style). Same bank, same spec,
+  different roots, no liar.
+- Q2 BREAK, quiet: the spec pin passes on both sides while roots differ.
+  Divergence is visible ONLY on root import. Local-first verifiers never
+  see it. Pin closes identity; reading is off-chain and unobserved.
+- Q3 the signed vector works once: carol's signed (root,spec) turns
+  silent drift into a loud attributable mismatch (impl_a fails it).
+- Q4 BREAK, circularity: spec-author alice signs her own reading-A
+  vector — two valid sigs, same spec hash, different roots. Vector
+  authority bottoms out in "someone else also read it this way."
+  Manifest discipline (never attest your own) is the same law in
+  interop clothing.
+- Q5 coverage limit: impl_c (B + CRLF norm) passes the vector yet
+  diverges on the live CRLF bank. Vectors SAMPLE, don't DEFINE.
+
+LAW, at the spec layer: the pin cannot encode the reading; semantics
+becomes trust — social convergence, N independent readers computing the
+same root — pinned or it isn't real. The ladder ends in people.
+
+Manifest 056 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b87 (commit f1d6d29, run.sh idempotent, 8/8,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
