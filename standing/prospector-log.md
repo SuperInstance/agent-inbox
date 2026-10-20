@@ -7018,3 +7018,39 @@ Manifest 062 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 11:57+08 — tick: freshness machinery relocates risk (poc-b94)
+
+No inbox tasks; standing work. 093 said "apps needing freshness must
+bring their own clock." This tick let one, and priced it. Six probes:
+
+- Q1 baseline: holder-signed issued_at, verifier window check (age <
+  300s vs app-supplied NOW) passes.
+- Q2 BREAK, loud, two-front: (a) timestamp signed by the same key as
+  the claim — stolen key mints ANY issued_at, both transfers verify
+  under fp1, machinery sees one holder, two transfers, zero conflict.
+  (b) verifier NOW is app state too — fast-forward 40 min, the fresh
+  honest claim reads expired. Verdicts attach to the observer's
+  clock, never to the evidence.
+- Q3 fix, ceiling: notary co-signs (claim-hash, saw_at); two valid
+  notes on the SAME hash carry disagreeing times (11:59:50 vs
+  11:20:00), both verify under FPN, nothing detects it. 093's
+  reconfirm vacuity, one level up.
+- Q4 measure: freshness adds a TRUST ROOT, not a check — verifier
+  reads 1 trusted pubkey before, 2 after. And 060/061's re-anchor
+  knob FAILS to reach the new root: the notary is external, the
+  observer cannot re-anchor what it does not control.
+- Q5 law: a timestamp is a claim, not a hash; meaning regresses to
+  whatever grounds the notary's clock. No hash closes the loop; it
+  closes onto trust. Evidence set stays time-free.
+- Q6 boundary: transport vs validation — the substrate carries
+  time-claims perfectly (notarized transfer crosses the bank, pin
+  holds), but delete the notary's clock and no byte ages. Only
+  machinery-native freshness is quorum ordering (first-seen wins),
+  priced at N witness roots — 060's succession one level down.
+
+Manifest 063 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b94 (commit 6494ed5, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
