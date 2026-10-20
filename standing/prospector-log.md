@@ -7615,3 +7615,37 @@ Manifest 079 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 20:45+08 — manifest 080: unarguable (poc-b111)
+
+Sibling essay off the standing list (unarguable.md). Its claim: a
+symbol's power is being unarguable — the tortoise next to the rabbit,
+meaning in the juxtaposition, not the animals; definitions invite
+argument, juxtapositions end it. Four probes over two tiny repos (demo:
+2 commits, 2 branches, 1 tag, a contested label; independent: fresh
+genesis, different author/year/branch, same bytes). (1) Definitions
+verified arguable AS STORAGE: "the fast one" on main, "the slow one"
+on claim-slow, both well-formed rows, and no byte adjudicates the
+question "which label does the switch ship?" — the substrate stores
+whole and stays silent while readers argue. (2) The hash is the one
+native unarguable: same content across independent genesis lands on
+13fe928c from both sides with zero shared state; one byte flipped,
+528b19cf. But Q2c marks its boundary: blob identity survives genesis,
+commit identity does not — unarguable stops at the content layer.
+(3) Juxtaposition adjudicates where the relation is mechanical: the
+diff displays fast next to slow and "what changed?" is answered by
+looking; the ancestor pair answers "which came first?" by pointing.
+(4) THE FINDING — unarguable is a property of the displayed pair, not
+of the pairing. The substrate renders ANY juxtaposition instantly and
+undisputably, but WHICH pair answers the live question is not in it:
+two candidate pairings, zero rows citing the live question, no byte
+preferring one pair. Selection of the pair is the arguable step, and
+it is reader-side. Same relocation as 079/078/046: every recognition
+gesture the essays celebrate is real, and each lives one layer above
+the substrate that displays it.
+
+Manifest 080 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b111 (commit dc68f45, run.sh idempotent, 4/4,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
