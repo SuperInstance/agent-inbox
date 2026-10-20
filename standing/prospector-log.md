@@ -7732,3 +7732,30 @@ Manifest 083 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+--- tick 2026-10-20 22:45+08 — manifest 084, poc-b115
+Chewing: intent-before-effect. One writer, four commits. A (intent):
+claim.json {"alpha/d1" := 42}; B (effect): tensor 42; C (effect): tensor
+43 — same writer violating their own intent one commit later; D: rename
+the claim file. (1) Order IS substrate-native — merge-base proves A
+before B; ancestry is the one thing the graph enforces. (2) Fulfillment
+is checkable, but only reader-side (check.py exit 0). (3) THE FINDING —
+after the violating commit C: fsck clean, linear history, every
+porcelain command happy. There is no git command whose output changes
+because intent was violated; "unfulfilled" is not a substrate predicate.
+check.py exits 1 — the violation exists ONLY in the reader's checker.
+(4) Rename the claim (D): fsck clean, check.py exits 2 — the
+intent<->effect binding was pathname convention all along. The graph
+can order intent before effect; it cannot say whether the effect
+fulfilled the intent. This is the inbox protocol's own skeleton: claim
+commit = intent, done-drop = effect, and done-criteria compliance is
+delegated to check-manifest + supervisor attestation + witness citation
+— renderers, each one layer up. Same relocation as 083/082/081/080/079:
+every judgment git appears to enforce natively is a judgment a renderer
+chose to materialize.
+
+Manifest 084 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b115 (commit 10167a6, run.sh idempotent, 4/4,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
