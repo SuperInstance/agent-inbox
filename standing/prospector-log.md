@@ -8002,3 +8002,33 @@ no (supervisor's act). PoC: /root/scratch/poc-b124 (commit dae9f99,
 run.sh idempotent, 12/12, check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+--- tick 2026-10-21 03:45+08 — manifest 094: no file in the nexus —
+090 buried the pointer's biography, 091 the dates, 092 the authors,
+093 the merge. This tick asked about the FILE, the unit the whole
+discipline is named for. Microcosm: repo f. A: file.txt (5 lines);
+B: pure rename; C: rename + one-line edit (~80%); D: rename + heavy
+rewrite (~20%, 1/5 lines kept); E: add mirror.txt (byte-exact copy
+of A's snapshot) and twin.txt (copy of final.txt). Layer 1: the
+unit is content, not file — the blob's bytes contain no name; in
+one tree final.txt and twin.txt are the SAME blob (a copy is one
+object named twice); names exist only as per-snapshot tree entries.
+Layer 2: the name's history truncates at the seam — a path walk on
+final.txt yields only its birth commit D; --follow stops there too
+(20% < default 50% threshold); on sturdy.txt the same --follow
+yields D,C,B,A, crossing the light seams — with D present only as
+the name's DEATH commit, never as final.txt's birth. The biography
+of a name contains its own deletion but not its continuation.
+Layer 3: identity is a dial — -M10 resurrects D,C,B,A for
+final.txt; mirror.txt, a copy made at E, is narrated as a rename
+with fabricated lineage E,D,C,B,A (the view cannot say "copy");
+blame credits the byte-identical "alpha" wholly to the rewrite
+commit D, never to A; fsck silent throughout. FINDING: in the
+nexus there is no file — there is content and per-snapshot name
+assignments. What the file WAS is nowhere; only what was WHERE is
+stored. The file, like the merge, the author, and the date, lives
+in the views. Manifest 094 filed, attested: no (supervisor's act).
+PoC: /root/scratch/poc-b125 (commit 6a5e770, run.sh idempotent,
+10/10, check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
