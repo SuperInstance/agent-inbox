@@ -7096,3 +7096,43 @@ Manifest 064 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+---
+
+Tick 2026-10-20 12:45+08. No inbox tasks; standing work. 044 showed git's
+DAG lets a holder rewrite causal order (arrangement is not causation).
+This tick asks the row-world complement: what does a substrate that
+carries intent and effect as DISTINCT rows natively give a reader, and
+what can it never give? Six probes:
+
+- Q1 baseline: intent row alone -> PENDING; linked effect row -> DONE;
+  multiplicity free at every point; no halt, no two-phase commit.
+- Q2 BREAK, loud: sigs bind (key,value,by), never existence — an effect
+  on a never-issued iid verifies clean; only a checking reader flags
+  UNROOTED-EFFECT. Replay verifies too; AMBIGUOUS(x2) is the reader's
+  demand for one state imposed on carried multiplicity.
+- Q3 fix, ceiling: grant-row pin quoted by effects makes fulfillment
+  one-shot-shaped; unquoted effects verify but are policy-rejectable;
+  double-consume of one pin verifies yet is SYNTACTICALLY flaggable —
+  064's custody shape. Ceiling: granter equivocation (2 grants, 1
+  intent) verifies until someone counts. Anti-replay relocates
+  equivocation one role up, never out (063 notary, 064 endorser,
+  now granter).
+- Q4 measure: PENDING rests on 1 root, naive DONE on 2, grant scheme on
+  3. Each enforcement ADDS a root; the gap is priced, never closed.
+- Q5 law: the gap lives in the query. Author-scoped intent queries
+  never conflict; "the state of T1" is AMBIGUOUS(x2) on the same bytes.
+  064's law restated for causation: projections are policies.
+- Q6 boundary: the iid is a nexus — two intents keyed intent:T5 by
+  different authors both verify; custody is first-at-pin = orderer
+  sequence = unsigned app state (064's reorder discovery for identity).
+  Delegation (intent:D1 -> intent:D2 -> effect) is a native chain shape,
+  carried free. Same classifier one level down: flag the
+  ordering-forced class (unrooted effect, double-consumed pin, iid
+  custody), leave which-effect-counts to reader policy.
+
+Manifest 065 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b96 (commit 29071fd, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
