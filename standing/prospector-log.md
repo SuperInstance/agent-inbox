@@ -7236,3 +7236,33 @@ Manifest 068 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 14:45+08 — manifest 069: absence is a policy, presence is a pin
+- poc-b100 (/root/scratch/poc-b100 @ 3e9c34f, run.sh sha256 below,
+  6/6 green, idempotent double-run, check-manifest PASS).
+- Q1: presence is a pin — row-0001 re-verified after every later event;
+  no event can invalidate it. the asymmetry baseline.
+- Q2: reader-scanned absence is a reader saying in row shape; orderer
+  mints the banned key, root moves, the scan row still sigs and is now
+  false. reader inherits every weakness of the rows it polices (067).
+- Q3: signed index row expires in one append. absence derivations are
+  freshness-bound; positive pins are freshness-immune. 063's cost with
+  the asymmetry stated.
+- Q4: "is the capability there?" — ever: yes (pin), active: no (fold).
+  both byte-perfect. pinning one absence policy = one root (064).
+- Q5: freeze row is a saying about future behavior; a valid row lands
+  after it and verifies. honoring a freeze = orderer as root for "no
+  more rows" (066 relocation with a timestamp).
+- Q6: THE finding — the orderer's drawer holds a fully valid, signed,
+  never-carried row (deed:plot7). every absence proof is sound against
+  the carried sheet and silent about the drawer. presence-of-a-valid-
+  row != carriage. 068's completeness law at single-orderer scale: the
+  absent byte exists and is valid; the substrate certifies its bytes
+  and never carries it. negative claims have half-lives; the drawer is
+  the reader's permanent epistemic horizon.
+
+Manifest 069 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b100 (commit 3e9c34f, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
