@@ -7940,3 +7940,32 @@ clock. Manifest 091 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+--- tick 2026-10-21 02:45+08 — manifest 092, poc-b123
+Chewing: authorship. 090 buried the pointer's biography; 091 showed
+time is a claim. This tick asked whether AUTHORSHIP itself is in the
+substrate. Microcosm: repo o — Casey writes A, prospector writes B,
+then prospector mints F claiming to be Casey (both slots) and G
+claiming Casey authored while oracle committed. Layer 1: the forge is
+accepted everywhere — commit-tree mints any claimed identity, fsck
+--strict silent, log prints "Casey|F" uncommented, shortlog credits
+Casey with 2 (A + forge). Layer 2: verification is a separate act —
+verify-commit fails on unsigned (honest, but nobody calls it); the
+author/committer slots can name different people in one object, fsck
+silent; blame — the provenance view — repeats the forged claim per
+line. Layer 3: the default channels never consult verification — %G?
+answers 'N' but no stock format uses it; --show-signature prints the
+unsigned forge unmarked; shortlog has no signature channel at all.
+FINDING: the hash binds the bytes, not the author. Authorship rides
+inside the object as free-form claims; every provenance view repeats
+them verbatim as facts, and the only check is a separate act unsigned
+commits fail by construction — a signature would bind a key, not a
+person. In the nexus there is content, not authorship. The fix is
+out-of-band attestation — exactly the manifest discipline's shape:
+claims bank attested: no until the supervisor's separate act, typed
+DELEGATED-UNATTESTED. Attestation is a second ledger kept by a
+different party. Manifest 092 filed, attested: no (supervisor's act).
+PoC: /root/scratch/poc-b123 (commit 2dcb08f, run.sh idempotent,
+11/11, check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
