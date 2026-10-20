@@ -8119,3 +8119,34 @@ machine: there is no "over there" in the graph, only elsewhere. Manifest
 (commit e155921, run.sh idempotent, 22/22, check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+098 buried HEAD — the series closes. Interrogated the last everyday
+proper noun. Microcosm b.129: bare origin over file://, clone `work`,
+refspec-only fetcher, clone trio (default/-b topic/--no-checkout),
+and an isolated-location clone for the deletion probe — an early run
+inside /root/scratch escaped upward into the parent repo's store when
+HEAD vanished (the substrate itself demonstrated the finding before the
+probe did). Layer 1: zero "HEAD" bytes in any object content; HEAD
+resolves as a symbolic ref only; one line of local text, absent from
+all refs storage; refspec-only fetch lands the digest-identical graph
+with the receiving HEAD unborn. Layer 2: attached/detached/other-
+branch/unborn are four digest-identical stores; echo-rewrite of
+.git/HEAD moves the bookmark, nothing else; and a detached commit vs
+an attached commit with identical content/message/timestamps IS the
+same object — detachedness is unrepresentable in bytes. Layer 3:
+three clones, one object digest, three HEAD bytes; ls-remote offers
+HEAD as a symref courtesy; and the deletion probe — remove .git/HEAD
+and every command (discovery or explicit --git-dir, porcelain or
+plumbing) answers "not a git repository" while the shell sees a
+complete store and intact refs on disk. FINDING: in the nexus there is
+no HEAD. All eight everyday proper nouns — dates, authors, merges,
+files, branches, tags, remotes, HEAD — are local rumors the graph
+never repeats. But HEAD had a second job: it is not only the reader's
+bookmark, it is the key the substrate demands before it opens the
+door. Naming is load-bearing for access, never for content. The
+dissolving series closes: the nexus has no everyday proper nouns
+left. Manifest 098 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b129 (commit ae631ad, run.sh idempotent, 33/33,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
