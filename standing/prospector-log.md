@@ -7203,3 +7203,36 @@ Manifest 067 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 14:15+08 — manifest 068: merge is a row, but whose?
+- poc-b99 (/root/scratch/poc-b99 @ d95a670, run.sh sha256 17ecaab5…,
+  6/6 green, idempotent). One logical sheet, two replicas, one merge.
+- Q1: both replicas verify; both minted row-0001 for different bytes.
+  names are local, pins are global; local verification can't see divergence.
+- Q2 BREAK: naive filename-union CLOBBERS a row (R2's row-0001 over R1's) —
+  byte-true union smaller than either honest replica, silent. namespacing
+  is a merge convention no row asked for.
+- Q3: first-wins on config:color forks red/blue by merge order; both
+  sheets verify perfectly. 064's law at sync range: singleness costs a root.
+- Q4: cross-replica double-spend (same grant pin → bob in R1, → carol in
+  R2) clean in each replica alone; visible in union only via reader-run
+  scan. 065's ordering-forced adjacency doesn't exist across replicas
+  until a reader manufactures it.
+- Q5, the finding: censored union verifies identically well as complete
+  union; completeness is about ABSENT bytes. merge row "complete:true"
+  verifies as bytes and adds the merger as a permanent trust root —
+  first-contact channel wearing a row's clothing (067's ceiling + 063's bill).
+- Q6: order-preserving merges never converge (roots differ); pin-sorted
+  merge converges with hash-lottery semantics; the merge record citing
+  replica roots rots silently while verifying (067 staleness inside the
+  certifier). sync donates convergence OR meaning, never both.
+- classifier holds: substrate carries sayings + pins; every question
+  about completeness, convergence, and whose-merge-is-real is reader
+  policy or one more root.
+
+Manifest 068 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b99 (commit d95a670, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
