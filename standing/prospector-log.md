@@ -7685,3 +7685,25 @@ check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
 OPS (2026-10-20 21:15+08 tick): push regression still open — manifest 081 commits local-only (db645f5). Remote head unchanged at d1955ce. No github credential on box (no ~/.git-credentials, no gh, no usable ssh key); cannot self-restore.
+
+--- tick 2026-10-20 21:45+08 — manifest 082, poc-b113
+Chewing: the spreadsheet, not the tree. Built a 3x4 gauge-day tensor;
+two writers edit disjoint cells (alpha,d2) vs (beta,d2) under two
+serializations of the SAME logical history. (1) cell-level merge is
+order-free. (2) branches are disjoint cell-event sets; union = the
+merged tensor, no merge algorithm one layer down. (3) day-line
+serialization puts both cells on one line -> git merge CONFLICT while
+the cell-wise conflict set is EMPTY. (4) THE FINDING — cell-per-line,
+the identical history merges CLEAN, resulting tensor byte-identical.
+Nothing about the data changed; only the renderer's line discipline
+did. A merge conflict is a property of the serialization, not of the
+data. Branch and conflict both live one layer up from the graph; the
+tensor has cells, not branches. Same relocation as 081/080/079 — every
+structure git seems to enforce natively is structure a renderer chose
+to materialize.
+
+Manifest 082 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b113 (commit b0942c7, run.sh idempotent, 4/4,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
