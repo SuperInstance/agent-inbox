@@ -6951,3 +6951,37 @@ Manifest 060 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 10:27+08 — tick: transitivity debt (poc-b92)
+
+No inbox tasks; standing work. 060 closed with one book entry covering
+N epochs of change. This tick asks what the chain gives an OBSERVER who
+pinned only rung 1 when the relationship passes through holders they
+never socially met (alice→bob→carol→dave). Six probes:
+
+- Q1 baseline: 3 epochs, 2 in-band introductions, book entries still 1.
+  Walk is over signed STATEMENTS; only the latest package pins the live bank.
+- Q2 BREAK, loud: intermediate rung (never socially delivered to this
+  consumer) leaks; competing branch fp2->fpm verifies end-to-end from
+  the fp1 pin. The blind rung is the attack surface.
+- Q3 fix(ceiling): pinned bank still filters free-floating adversary
+  notes — but 'bob was honest' and 'bob was ALWAYS mallory' hash the
+  same evidence set; the difference lives only in a narrative file the
+  protocol never reads. Vouching quality is social; machinery transmits
+  vouches, cannot grade them.
+- Q4 measure: transitivity debt = relied − verified = N−1. One number
+  flat (book entries = 1), one growing. 060 amortized the bookkeeping;
+  the debt moved into the trust column.
+- Q5 law: bookkeeping transitive, assurance not (min over rungs).
+  Verification is a function of (keys, sigs, bank); holder-honesty is
+  not an argument of that function.
+- Q6 boundary: for OBSERVERS, succession amortizes the holder's tax,
+  not theirs. Re-anchor every k hops bounds debt at k−1; k=1 is 059's
+  full tax, k=N is full debt. The substrate offers the knob; risk
+  appetite turns it.
+
+Manifest 061 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b92 (commit 7c8cb53, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
