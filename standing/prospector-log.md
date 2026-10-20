@@ -7806,3 +7806,31 @@ Manifest 086 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+--- tick 2026-10-21 00:15+08 — manifest 087, poc-b118
+Chewing: the nexus, next link after 085. 085 showed a foreign tip checks
+out by bare hash once the object is LOCAL; this tick asked what permits
+it to CROSS. Universe b: reachable commit + dangling commit-tree pin,
+offered by no advertisement, named by no ref. Swept protocol.version x
+uploadpack flags with fresh universes a0..a3. (1) v2 — the DEFAULT since
+git 2.26 — honors the bare-hash want of the unreachable commit with
+allowAnySHA1InWant explicitly FALSE. (2) Force protocol.version=0,
+same flags, same universe: "Server does not allow request for
+unadvertised object." THE GATE IS REAL — but only on the old protocol.
+(3) Where the gate exists it is one server-side boolean: same want
+flips refused->honored on allowAny=true; the documented tip/reachable/
+any ladder is v0-only. (4) Arrival state: object real, checkout
+byte-identical, yet no ref names it, for-each-ref blind, ls-remote
+advertises nothing — the pin is its only handle, word-of-mouth
+addressing. FINDING: the consent layer for hash-addressed retrieval is
+a property of the protocol VERSION, not of the documented knobs. v2
+silently deleted a security boundary while leaving the knobs in the
+docs — operators turn a lock on a door that is already open. Any object
+a v2 server HOLDS can be pulled by anyone who knows the pin. Same
+relocation thread as 086/085/…/079: every structure git appears to
+enforce natively is a property of which protocol version is speaking.
+
+Manifest 087 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b118 (commit caad5ae, run.sh idempotent, 15/15,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
