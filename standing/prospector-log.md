@@ -7381,3 +7381,37 @@ Manifest 072 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-20 17:15+08 — manifest 073: the question tree. navigation not search — the routing drawer, third instance of the conservation law
+- poc-b104 (/root/scratch/poc-b104 @ 41ebefd, run.sh sha256
+  e7fdcbe7ef3c562f181bc2e2aa90616ab17e7be3d83deea19deda6534c5de04b,
+  6/6 green, idempotent double-run, check-manifest PASS).
+- New line off the essays (the-question-tree, muscle-memory,
+  sparse-minds, three-verbs): the tree as rows — questions minted
+  unbounded, leaves as cranks refining where walked, witness marks as
+  the bathymetric record.
+- Q1: machinery — two walks, two marks, crank v1→v3, sigs verify.
+- Q2: sparse firing — 1 of 4 branches fired, 3 dark, ZERO rows about
+  the dark; the routing decision is the whole mind and left no pin.
+- Q3: no-match — the tree grows, authored key-w1, immediately routable;
+  write is the load-bearing verb; the map mints unbounded.
+- Q4: THE BREAKAGE — the bathymetric rule cannot tell travel from truth:
+  a pay-question mis-routed to the hot branch twice wears it to v5 while
+  the honest branch sits at v1. muscle memory is value-neutral; a loop
+  that tightens on travel alone turns habit into infrastructure.
+- Q5: the tree is rows — a false match verifies as bytes (the pinned
+  prompt is checkable, the match is a saying); a grown-but-undelivered
+  branch is a drawer row; reader union hash unmoved.
+- Q6: THE FINDING — the conservation law's third instance. reader union
+  certifies exactly {q1,q3,q5}, for ANY N unwalked; local minting moves
+  readers zero bytes. 069 priced omission in sheet rows, 072 in
+  attestations, 073 in marks — and the tree's own floor is the match:
+  what fires is decided by a routing choice that is uncarried.
+  navigation beats search only where paths exist; path existence is
+  somebody's walking; the boundary sits at the edge of the walked.
+
+Manifest 073 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b104 (commit 41ebefd, run.sh idempotent, 6/6,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
