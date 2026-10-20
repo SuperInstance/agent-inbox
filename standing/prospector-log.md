@@ -8150,3 +8150,33 @@ left. Manifest 098 filed, attested: no (supervisor's act). PoC:
 check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+099 the dissolving, answered — why the series was safe. Capstone
+microcosm b.130: one bare nexus (3 commits, main+topic, fixed
+timestamps), three dialect viewers — renamed branches (trunk, maître),
+differently-named lightweight tags (v1, primus), three log
+formats/timezones, and a costume string printed beside a true hash —
+plus a second clone pair where one commit receives annotated tags
+named v1.0 and release-one, to find where dialect ends. Layer 1: one
+graph, three byte-distinct renderings, one digest everywhere. Layer 2:
+ref vocabulary is free — three names resolve to one object id, renaming
+moves zero bytes, and the name lives ONLY as a filename in refs storage
+(ref content is a bare hash; grep of objects for every dialect token:
+zero). Layer 3, the edge: annotated tags objectify their name — two
+names for one commit become two tag objects differing only in the name
+line, and the digest moves. Layer 4: the rendering is unaccountable —
+format free, costume free (Santa Claus beside a true hash, zero trace
+in the store), local wall-clock free (one epoch, two TZ strings; raw
+ignores TZ), omission free (oneline hides the body the object carries).
+Layer 5, the bonus: after tag-ref deletion the named objects PERSIST
+unreachable — digest stays moved until gc --prune=now returns both
+stores to D0. FINDING: the graph was always already mute; every proper
+noun is applied at read time by local machinery, and the reader cannot
+tell graph from costume in any rendering. The one leak is
+objectification: name-in-bytes, persistent, gc-purgeable. git.pp's
+lesson sharpened: keep vocabulary in projections, never in objects.
+Manifest 099 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b130 (commit 0a467e0, run.sh idempotent, 23/23,
+check-manifest PASS).
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
