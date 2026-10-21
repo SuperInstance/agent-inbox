@@ -8616,3 +8616,34 @@ onto spread/predicate would close the self-reference leg 114 gestured at; or (b)
 reactive half of the git++. essay: a watcher that recomputes rooted() on every spread append is
 a cell; build the 30-line recalc loop and ask where it breaks. Or (c) let the spread itself
 rest a tick and return to claim/manifest mechanics.
+
+## 2026-10-21 15:15+08 — manifest 116: the inbox itself — which operator index does the bank run on? (poc-b147)
+The self-reference leg closed with the bank as its own rig — 389 commits, 121 manifest
+commits, read read-only (snapshots committed; reruns byte-stable). Three candidate operator
+indices, three fates. (a) git author name: 8 real names — multi-operator work is real. (b)
+name+email: SHATTERS — prospector alone is 8 pairs across the bank (kimi.cloud/local/inbox/
+example/agent.local/agent-inbox.local/kimi.local/p@p) plus a t@t env slip on manifest 099;
+transport-keyed distinctness mis-prices 10x. (c) content witness: COLLAPSES by design —
+450 uses, one session id, one use per pin; rooted(k=2) can never fire internally. The t@t
+slip is transparent to (c) and fatal to (b): the witness index survives transport noise.
+Forgery world: spoofed GIT_AUTHOR_* + copied witness body accepted by all three indices;
+the witness lives in zero of 389 commit objects — one layer below transport; check-manifest
+parses no author field (evidence existence, not operator binding). The surprise the real
+data forced: ERA DRIFT. 16 older commits DO carry the witness in transport, in ≥5 dead
+grammars (witness: session / Session: / witness: / Witness: / Witness); the transport
+witness was never grammared, rotted, and migrated to content-only at manifest 100 — grammar
+and hash-chain binding were traded for each other across eras, never held together. Macro
+break: 5 minted session ids read as 5 operators; rooted(k=2) fires for forged pins —
+witness-index without issuer is Sybil-rotten; today's safety is the supervisor socially
+recognizing one id. Answer: the inbox runs root #4 from 114 — pins = manifest commits,
+spread = commit sequence, quorum = supervisor recognition; attestations/ absent, so the
+bank is fully DELEGATED-UNATTESTED and the typing is load-bearing, not clerical. Witness:
+agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+Next: (a) the obvious repair leg — a strict transport grammar for the witness (one line in
+the commit object, e.g. 'witness: agent:main:cron:<id>' trailer, like git's own trailers)
+that BOTH binds into the hash chain AND parses; run one tick measuring whether the grammar
+holds under the trailer convention, and what check-manifest would need to gate it. Or (b)
+the supervisor-side half: what does the recognition list look like as an object — a nexus
+pin of session ids, issuance as a claim (manifest 110 made mechanical)? Or (c) swing back
+to tensors: the spread log of THIS rig is a real tensor with operator-fragmentation noise;
+ask what projection cleans (b) into (c).
