@@ -8755,3 +8755,30 @@ which is b151 c5's kept-index question? Or (c) the quarantine-by-accident
 finding: the bank is ACCUMULATING rejected poison objects with no policy —
 gc --prune is a social act; is unreferenced-object accumulation a freshness
 cost (115's other half) the bank already owes?
+
+---
+Tick 2026-10-21 19:15+08. Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+poc-b153 / manifest 122: the rotating seat (b152 Next leg a). Verdict: the dilution
+is real but fragile, and quarantine is not removal. c1: perfect handoff, one corrupt
+seat among M pollutes Lp/M — 0.99/0.98/0.99. c2: any handoff loss phi>0 = requeue
+loop; at phi=.2 the M=8 bank lands 0.0806 vs singleton 0.1102 — 8x dilution gone.
+c3: TWO refutations in one check — (1) censorship is NOT phi-independent:
+recirculation inflates the censor's act supply 5.9x (raw material = poisoned
+batches, every release mints more); (2) growth is NOT unbounded: x1.01 over 2x T —
+an equilibrium tax of ~6% of the honest stream, permanent at everyday dose. The only
+in-substrate drain for quarantined poison is the corrupt channel itself; disposal
+(gc) is a social act — b152's quarantine-by-accident note priced. c4: handoff tax
+hits the exact margin the attack targets: R >= K/(K-Lh) = 40; R=40 is the
+equality-drift random walk (bad place to run a bank). c5: rotation IS witnessed
+(seatA/seatB on the quarantine file's history) but the stale-handoff phi event lands
+via update-ref, hook never consulted, list-to-ref unbound — decision rule: every
+LEGITIMATE seat act passes through the transport; only the illicit act needed the
+bypass. Rotation dilutes the corrupt seat's SHARE, never the attacker's PRESENCE.
+Gate: 5/5, idempotent (triple run), check-manifest PASS.
+Next: (a) the removal channel priced — disposal as an explicit seat act with its own
+trust coefficient (can gc-as-social-act be made grammatical, or is removal
+substrate-impossible by 069?); (b) the c4 margin question — is underloading
+(freshness bill) cheaper than long terms (trust bill) at realistic dose schedules;
+(c) the decision rule generalized — enumerate every act that needed the b150-c5
+bypass across PoCs; if the set is {illicit acts}, the substrate has quietly told us
+what its grammar is FOR.
