@@ -5,12 +5,14 @@
 - attested: n
 - status: open
 - repo: /root/scratch/poc-b164 (own git repo)
+- commit: 4aef4a1
 - rerun: /root/scratch/poc-b164/triple-run.sh
 - expects: exit 0, "TRIPLE: identical (wall-clock masked)", "GATE: 1/1 empiric, 3/3 checks"
 claims: e0-strace-calibration, c1-two-invocation-resolution, c1-fill-rule, c2-aversion-ceiling, c2-quiet-band-shape, c2-expire-before-repack, c3-endgame-stable
 
 ## claim: e0-strace-calibration
 repo: /root/scratch/poc-b164
+commit: 4aef4a1
 rerun: /root/scratch/poc-b164/triple-run.sh
 
 strace(1) sees inside `git maintenance run --task=incremental-repack`:
@@ -28,6 +30,7 @@ by absolute path), which is why this probe exists.
 
 ## claim: c1-two-invocation-resolution
 repo: /root/scratch/poc-b164
+commit: 4aef4a1
 rerun: /root/scratch/poc-b164/triple-run.sh
 
 b163's c3c headline — "one invocation emitted two overlapping
@@ -54,6 +57,7 @@ ACROSS an invocation boundary, not inside one fill.
 
 ## claim: c1-fill-rule
 repo: /root/scratch/poc-b164
+commit: 4aef4a1
 rerun: /root/scratch/poc-b164/triple-run.sh
 
 With THREE eligible packs under one batch (main 204, fat0 454805, fat1
@@ -68,6 +72,7 @@ exempt in the size dimension and the second-largest anchors the fill.
 
 ## claim: c2-aversion-ceiling
 repo: /root/scratch/poc-b164
+commit: 4aef4a1
 rerun: /root/scratch/poc-b164/triple-run.sh
 
 b163's c2 "fold-aversion" — the weekly-act fold product sitting beside
@@ -85,6 +90,7 @@ dupes still increment +403 exactly.
 
 ## claim: c2-quiet-band-shape
 repo: /root/scratch/poc-b164
+commit: 4aef4a1
 rerun: /root/scratch/poc-b164/triple-run.sh
 
 The quiet band's per-round choreography, read off the traces:
@@ -97,6 +103,7 @@ counts now measured, not inferred.
 
 ## claim: c2-expire-before-repack
 repo: /root/scratch/poc-b164
+commit: 4aef4a1
 rerun: /root/scratch/poc-b164/triple-run.sh
 
 The incremental-repack task runs `midx expire` BEFORE `midx repack`
@@ -114,6 +121,7 @@ by argv output base: .git/objects/pack/pack = the fill,
 
 ## claim: c3-endgame-stable
 repo: /root/scratch/poc-b164
+commit: 4aef4a1
 rerun: /root/scratch/poc-b164/triple-run.sh
 
 32-round endgame on the weekly-act house reproduces b163 leg (c):
