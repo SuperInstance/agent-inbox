@@ -8560,3 +8560,34 @@ legitimate piece of out-of-band state — the essay's "hashes as correlation
 points" — and ask what minimal pinning protocol (key transparency-style)
 would make even that auditable, or whether the regress just climbs one more
 level. Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+
+## 2026-10-21 14:20+08 — manifest 114: the nexus pin — where can a root live? (poc-b145)
+Leg 7 answered 113's tail question. The rig: content repo with signed checkpoint tags
+(pinned-key verifier), a raw sha256 transparency log with no signatures of its own,
+three witness keys, directories as gossip channels. 25/25. Layer 1: the pin is a
+correlation point — detection is a string inequality on one fixed-width hash over an
+UNSIGNED channel (Q1c), but agreement is not truth: two fresh verifiers inside the same
+mitm'd world correlate against nothing (Q1d); two channels turn disagreement into a
+halt rule (Q1e). Layer 2: the log amortizes five entries into one head hash and
+concentrates a fork into one differing hash — but both continuations validly extend the
+shared prefix; the chain cannot arbitrate itself (Q2b). Witnesses don't prevent
+double-signing, they price it: two valid sigs, two heads, one epoch = portable
+evidence (Q2e) — IF someone gathers both views (Q2f). Layer 3: plurality flags a
+mitm'd minority but unanimously agrees when one operator runs all vantages —
+independence is not machine-checkable (Q3c); 2-of-3 quorum accepts honest heads and
+equally accepts w1+w2 collusion on a forged one — the root lands on non-collusion, a
+property of organizations, not bits (Q3f); witness rotation is b144's delegation
+object verbatim, recurring one layer up but socially scoped (Q3e). Layer 4, the
+answer: the regress CONVERGES. Log amortizes, witnesses evidence, quorum prices,
+practice renews; detection compounds and bottoms out at a cheap O(1) diff (a 100-commit
+world still pins to one 40-char hash). Four candidate roots survive: a human
+encounter; minimally-correlated plurality; TOFU+staleness+practice (a renewable root —
+a policy, not an object); and the nexus property itself — one hash, one channel-use,
+one moment of noticing. b144's four external values are all pins. The root is priced
+in channels, not bits. Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+Next: the convergence has a shape worth naming precisely — the "spread" of a pin
+across channels and time (how many independent channel-uses, how fresh, before a pin
+counts as rooted — a key-transparency freshness parameter as a first-class object in
+git.pp), or swing back to the essays' tensor-first claim and ask whether a pin bag is
+just the projection of a tensor with one covariant index. Also worth one tick: does the
+inbox itself (reader-side scan + supervisor attestation) instantiate exactly root #4?
