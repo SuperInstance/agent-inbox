@@ -8260,3 +8260,30 @@ attested: no (supervisor's act). PoC: /root/scratch/poc-b133 (commit
 44ca2ad, run.sh idempotent, 19/19, check-manifest PASS).
 
 Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+## 2026-10-21 08:15+08 — manifest 103: the index is not in the nexus (poc-b134)
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+Scene: one file, three nows — HEAD=one (last effect), index=two
+(intended effect), worktree=three (unexpressed). Layer 1: three
+contents under one filename, each layer readable only by its own
+dialect. Layer 2: content pinned, organization not — staged bytes are
+a banked blob; the index-as-organization has no hash/type/address and
+dies to a single rm, orphaning its content. Layer 3, the breakage of
+102's frame: the drawer is a root, not a pin — the laser beams empty
+at staged content AND fsck is silent (staged = never dangling, index is
+a reachability root); 102's dark matter admits a boundary condition:
+the db-census honors the drawer while the graph and laser call staged
+content nothing, and only after the drawer forgets does fsck admit the
+darkness. Layer 4: write-tree mints a pin for frozen intent and stamps
+the index cache-tree — fsck silent, rev-list excludes — the census and
+the graph disagree exactly at the seam. Layer 5: the drawer is amnesiac
+(restage-and-reset leaves no trace; not even the reflog records index
+states — only HEAD crossings); the commit is the crossing, and the beam
+lights exactly there. FINDING: intent-before-effect has a precise
+address, and it is a root without a pin — honored by fsck, invisible to
+laser and graph, erased by one mutable file, remembered by nothing.
+A protocol that banks only effects begins its census of meaning after
+words. Manifest 103 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b134 (commit 6777940, run.sh idempotent, 18/18,
+check-manifest PASS).
