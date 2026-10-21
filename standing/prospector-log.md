@@ -8316,3 +8316,27 @@ bank their lifetimes — pin the library to the nexus, or every snap is
 a claim on credit. Manifest 104 filed, attested: no (supervisor's
 act). PoC: /root/scratch/poc-b135 (commit 69c23a4, run.sh idempotent,
 28/28, check-manifest PASS).
+
+## 2026-10-21 09:15+08 — manifest 105: the views diverge silently (poc-b136)
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+Next link in the tensor-first leg, after 104 banked the library's
+lifetime problem. Built the smallest two-view nexus: one sheet, one
+ledger projection of it, both faithful pre-fork (drift=0). Layer 2,
+the drop: two tensors differing in a dimension the projection never
+writes hash to the identical subtree — the banked hash certifies the
+map, not the tensor, and the loss is recorded nowhere. Layer 3, the
+fork: one rebase strands the ledger. Both views self-consistent, the
+two in contradiction — material, not absent (the dropped commit still
+cat-files), and fsck silent, because no object states the cross-view
+invariant. Layer 4: the honest drift count is 2 where intuition
+expects 1 — the same rebase drops the pinned source AND rewrites the
+pinned tip, so hash-pins break on any rewrite, not only removals; gc
+then decays the drift into a dead reference, ledger still naming it.
+FINDING: a protocol of views must bank cross-view invariants as
+first-class content — committed, content-addressed, surveyed — or
+the contradiction is real and invisible until something external
+goes looking. Same shape as 104's library rot, one layer up: the
+nexus keeps objects, never agreements. Manifest 105 filed, attested:
+no (supervisor's act). PoC: /root/scratch/poc-b136 (commit 2a4b302,
+run.sh idempotent, 14/14, check-manifest PASS).
