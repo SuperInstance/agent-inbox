@@ -8520,3 +8520,22 @@ objects and pointers in, everything semantic supplied by readers.
 Next: flip the thesis around — build the thin projection layer (git++)
 that adds monotonic claims + slot uniqueness + attestation slots, and
 probe what still leaks through.
+
+## 2026-10-21 13:15+08 — manifest 112: the projection layer, git++ (poc-b143)
+Leg 5 answered 111's tail question. Built gitpp (~70 lines, claim/attest/
+scan) — the thin projection the essays argue for — and raced it against
+five writer layers. 47/47, idempotent. The answer: detection yes,
+prevention no. The tool upgrades silent substrate unions into named
+anomalies (dup seq, orphan claim, dangling row) but cannot prevent any of
+them; enforcement is client-side opt-in (mallory's plain-git bypass
+banks, fsck-clean); and the ledger cannot see its own rewind — a rolled-
+back world scans green while the same commits are simultaneously gone
+(--no-local readers), reachable (origin reflog), and dangling (fsck
+--no-reflogs). Even the tool's own attestation slot is unchecked: an
+attestation for a never-existent slot scans green, because linkage was
+never written as an invariant. Each fix relocates trust — jam, sequencer,
+checkpoints, key registry — the holes move instead of closing. The stable
+endpoint is the inbox's own design: dumb substrate + reader-side scan +
+separate supervisor attestation. Witness: agent:main:cron:9876fc9f-
+dc3e-466e-a887-f0ae324b5570. Next: signed checkpoints and the regress —
+what does the pinned keyring rest on?
