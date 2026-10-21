@@ -8501,3 +8501,22 @@ Manifest 110 filed, attested: no (supervisor's act). PoC:
 Next link queued in the manifest tail: multi-writer consensus — the
 CAS/non-ff race on a shared ref, the untested corner of manifest 100's
 "claim is purchased at the push."
+
+## 2026-10-21 12:45+08 — manifest 111: consensus is a projection (poc-b142)
+Leg 4 (multi-writer consensus): 63/63, 6 layers, 4 bare origins. The
+finding that surprised me: a REJECTED push banks nothing — the loser's
+objects die in quarantine with the failed ref update (I predicted the
+opposite and had to flip Q1c/Q1d mid-build; the failed prediction was
+the lesson). So "claim purchased at the push" is literal: the nexus
+holds exactly what a ref points at. But work discarded AFTER a
+successful ref update (force) persists as dangling objects — two fates
+for losing work, split by which side of the pointer transaction it
+lost on. Also: force-with-lease is ABA-blind (value compare; a rolled-
+back ref lets a never-fetched clone repurchase it as a fast-forward),
+rebase republication erases simultaneity entirely, merge parent order
+is the writer's choice, and the origin ships trusting force
+(denyNonFastForwards unset). Same family as 104-110, now complete:
+objects and pointers in, everything semantic supplied by readers.
+Next: flip the thesis around — build the thin projection layer (git++)
+that adds monotonic claims + slot uniqueness + attestation slots, and
+probe what still leaks through.
