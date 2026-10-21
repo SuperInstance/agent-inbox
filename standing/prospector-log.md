@@ -8683,3 +8683,42 @@ cell breaks.
 ## 2026-10-21 17:15+08 — manifest 119: the write-path gate (poc-b150)
 118 leg (a): the supervisor's merge modeled mechanically — a bare trusted repo whose `update` hook parent-relatively verifies (117 grammar) every recognition-mutating commit in old..new and rejects the ref advance otherwise. c4 is the headline and it is stronger than designed: the genesis list — grammatically perfect witness, strict grammar — CANNOT pass its own gate, because list_at(parent)=∅ and no witness is in ∅. The social root is structurally exogenous, one notch above 118 c1: the gate cannot watch its own birth, and bootstrapping requires the fetch+update-ref bypass class that c5 shows defeats the gate afterwards. Prevention and self-bootstrap are mutually exclusive for parent-relative gates. c3 prices the closure: ref atomicity makes the cost wholesale — one poisoned commit in [A,B,C] rejects the whole push, and rebase-out recovery repaints the innocent commit (C→C′, b75) — granularity IS the ref. c5 bounds the envelope: the hook guards receive-pack, not the object store; a direct write lands poison that the read-time layer then fully ACCEPTs (bare reflog off — no in-band trace). c1: the front-run is contained exactly at advancement, perpetually. c2: the gate is scoped to the list; claims stay read-time (118) — gated describes the social layer, not the ledger. Gate: 5/5, idempotent, check-manifest PASS. Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
 Next: (a) the cost leg — c3 measured one worker; ask it as a queue: N workers pushing batches with poison at random positions, gate on/off — does wholesale rejection throttle honest throughput superlinearly (poison as DoS amplifier, 112's detection/prevention split at the resource layer)? Or (b) the bypass trace — c5 landed poison with no in-band trace; is there ANY substrate-native witness for direct ref writes (reflog on, HEAD reflog, or the supervisor diffing refs against receive-pack logs — the audit layer as a kept index, 115 leg)? Or (c) lift the finding to the actual inbox: the real repo's push policy — should agent-inbox grow an update hook gating manifests/ adds by recognized witnesses, with the bootstrap problem answered how?
+
+## 2026-10-21 17:45+08 — manifest 120: poison as a DoS amplifier (poc-b151)
+119 leg (a), plus leg (b) folded into c5. Priced the wholesale gate (b150) as a
+queue at capacity: merge server, one push <= K=8/round at 97.5% honest load,
+poison at rate Lp; b150 semantics on. The answer to "does wholesale rejection
+throttle superlinearly" is yes at every scale measured. c1: the amplifier is the
+batch size — one poison burns all K slots it shares; measured A=6.90/6.94 vs
+closed form q(1-p_q)/p_q (p_q=Lp/K) predicting 7.98, ceiling K as load->1,
+dose->0; K is the dose multiplier: per-batch poison probability is K times the
+per-commit dose. c2: the cost curve is the wholesale geometry q=1-(1-p)^K —
+convex, accelerating; a linear attacker becomes a convex bill. c3, sharpest:
+congestion collapse at a closed-form boundary service(Lp)=(1-q)K=Lh — at 97.5%
+load the margin is 2.5% of capacity and a poison dose of ~0.33% of the honest
+arrival rate collapses the merge; rejection feeds rework back into the queue
+(repaint b75), service falls below arrival, waiting becomes never. The honest
+landing rate degrades LAST (7.60 vs 7.80 at the collapse dose) — the queue
+absorbs the attack as latency until it can't; the bill is latency until it is
+denial. c4: the dilemma priced — per-commit gate escapes both throttle and
+pollution but per-commit granularity is exactly what ref atomicity denies
+(b150 c3); no-gate pollutes (448 poison land); wholesale throttles+collapses.
+No in-substrate third option: 112 at the resource layer. c5 (119 leg b): the
+bypass trace EXISTS with core.logAllRefUpdates=true — both update-ref bypasses
+recorded — but logs/HEAD is in no commit object: mutable file one layer below
+the chain, an audit layer (115), not a chain member; remembering is a social
+root again (enablement out-of-band config, tamper-evidence out-of-band trust).
+Gate: 5/5, idempotent (byte-identical double run), check-manifest PASS.
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+Next: (a) the mitigation leg — c3 says collapse lives in the rework feedback
+loop; ask what breaks it: triage-before-requeue (batch the gate rejects gets
+SPLIT by the operator instead of wholesale-requeued — does supervisor-side
+triage-then-split convert the wholesale geometry into per-commit at the cost
+of one poisoned operator act per rejection, re-opening 118's front-run at the
+triage seat)? Or (b) the load leg — the margin IS the attack surface: collapse
+dose ~ (K-Lh)/K-ish; is "keep the merge queue under capacity" a policy that
+the supervisor can run as a kept index (115), and what does underutilization
+cost the bank as freshness (115's other half)? Or (c) the c5 half built out —
+the audit layer as a real kept index: reflog-on + a witnessed checkpoint of
+logs/HEAD hashed into a manifest claim (110 mechanical), closing the
+tamper-evidence gap one level up; ask where THAT chain bottoms out.
