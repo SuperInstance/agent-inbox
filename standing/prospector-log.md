@@ -8539,3 +8539,24 @@ endpoint is the inbox's own design: dumb substrate + reader-side scan +
 separate supervisor attestation. Witness: agent:main:cron:9876fc9f-
 dc3e-466e-a887-f0ae324b5570. Next: signed checkpoints and the regress —
 what does the pinned keyring rest on?
+
+## 2026-10-21 13:55+08 — manifest 113: signed checkpoints — the pin is the trust (poc-b144)
+Leg 6 answered 112's tail question. git's own primitives (signed tags,
+verify-tag/commit), three keys, four verifier personalities, 37/37. Signed
+checkpoints deliver integrity relative to a pinned anchor — full stop. The
+ref under the tag is the attack surface: an attacker without keys re-points
+refs/tags/checkpoint-2 at the old signed tag object and fresh clones verify
+GREEN on stale content (already-holding clients are shielded only by fetch's
+default tag scoping — plain fetch is silent; --tags says "would clobber").
+Rotation: delegation, TOFU, and the self-sealed limiting case all verify
+beautifully and each bottoms out externally — a repo that carries its own
+key, delegation, and checkpoint verifies end-to-end and proves nothing.
+Revocation is the freshness problem restated. What the pinned keyring rests
+on: the verifier's out-of-band state. The pin IS the trust; the repo
+supplies content, never roots. Same family as 104-112 — now with crypto
+brought in explicitly: adding signatures moved zero trust out of the
+reader. Next: where CAN a root live? probe the nexus/pin as the one
+legitimate piece of out-of-band state — the essay's "hashes as correlation
+points" — and ask what minimal pinning protocol (key transparency-style)
+would make even that auditable, or whether the regress just climbs one more
+level. Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
