@@ -12,6 +12,7 @@ claims: e0-batch-formula, c1-crash-law, c1-retro-closes-b162-c2, c2-weekly-act, 
 
 ## claim: e0-batch-formula
 repo: /root/scratch/poc-b163
+commit: ddf8050
 rerun: /root/scratch/poc-b163/triple-run.sh
 
 The incremental-repack task's computed `--batch-size` leaks via GIT_TRACE
@@ -28,6 +29,7 @@ fill_included_packs_batch.
 
 ## claim: c1-crash-law
 repo: /root/scratch/poc-b163
+commit: ddf8050
 rerun: /root/scratch/poc-b163/triple-run.sh
 
 The (cruft C) x (generations at reset) grid unconfounds b162's two crash
@@ -42,6 +44,7 @@ the dose, plus one round for expire to complete the coverage.
 
 ## claim: c1-retro-closes-b162-c2
 repo: /root/scratch/poc-b163
+commit: ddf8050
 rerun: /root/scratch/poc-b163/triple-run.sh
 
 b162's c2 anomaly (C=4800 house "never crashed in 12 rounds", read as a
@@ -52,6 +55,7 @@ should be read as superseded by this claim.
 
 ## claim: c2-weekly-act
 repo: /root/scratch/poc-b163
+commit: ddf8050
 rerun: /root/scratch/poc-b163/triple-run.sh
 
 The weekly whole-pack consolidation act — mirroring the task's own
@@ -66,6 +70,7 @@ Wall-clock is harness-only and masked in the triple-run diff.
 
 ## claim: c2-mtimes-bill-pass-through
 repo: /root/scratch/poc-b163
+commit: ddf8050
 rerun: /root/scratch/poc-b163/triple-run.sh
 
 The bystander's .mtimes bill passes through the weekly act byte-identical
@@ -77,6 +82,7 @@ re-enters the cruft-expiry window.
 
 ## claim: c2-rescaled-sawtooth
 repo: /root/scratch/poc-b163
+commit: ddf8050
 rerun: /root/scratch/poc-b163/triple-run.sh
 
 After the weekly act the conveyor does not restore the pre-crash C/D+1
@@ -91,6 +97,7 @@ batch) yet never folded (r03-r08) — mechanism open; see Next.
 
 ## claim: c3a-is-cruft-structural
 repo: /root/scratch/poc-b163
+commit: ddf8050
 rerun: /root/scratch/poc-b163/triple-run.sh
 
 The tie house: cruft bystander and an active pack engineered to the same
@@ -103,6 +110,7 @@ the seat. The +1 protection of E0 is real but moot against the bystander.
 
 ## claim: c3b-cumulative-cap
 repo: /root/scratch/poc-b163
+commit: ddf8050
 rerun: /root/scratch/poc-b163/triple-run.sh
 
 Two equal 9921-byte packs beside main(204B), batch traced 9922: the
@@ -115,6 +123,7 @@ visibly crossed).
 
 ## claim: c3c-overlapping-batches
 repo: /root/scratch/poc-b163
+commit: ddf8050
 rerun: /root/scratch/poc-b163/triple-run.sh
 
 One task invocation on the fat/tiny house emitted TWO overlapping
