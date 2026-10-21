@@ -8651,3 +8651,31 @@ ask what projection cleans (b) into (c).
 ## 2026-10-21 15:45+08 — manifest 117: the witness trailer — binding+parse held together (poc-b148)
 The repair leg 116 L3 pointed at. Git's trailer block is the convention that holds both halves of the era-drift trade: the witness lives inside the commit object (hash covers it — Q1a-c), and git ships a parser. But the L2 census on git 2.43 shows the parser is too liberal to BE the grammar: keys case-insensitive, `witness :` space-before-colon normalized invisibly, empty values indistinguishable under valueonly. The one dangerous case: a line-wrapped witness truncates to `agent:main` and mints a GHOST `cron:` trailer carrying the full id — witness material survives under the wrong key. witness-gate.py (interpret-trailers + strict regex + fail-closed + optional --recognize) accepts 4/4 well-formed, rejects 9/10 fuzz with per-case reasons, rejects duplicates. The gate's own first version had a re.match/re.search bug the rig caught — microcosm doing its job. L4: same claims file under two trailers = identical blob, different commits (two-layer design: claims content-addressed once, issuance per commit). Bank census (380 non-merge commits): 58 witness-like, and 4 old commits carry trailer-positioned witnesses in dead grammars — the convention was discovered organically, used 4 times, abandoned; adoption needs a grandfather boundary and manifest 100 already is one. What trailers do NOT fix: issuance — a minted id parses and binds perfectly; 116's macro break stands, now mechanically isolated behind --recognize. This commit is the first to carry the strict trailer itself. Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
 Next: (a) leg (b) from last tick, now unblocked — the recognition list as an object: a nexus pin of session ids, issuance-as-claim (manifest 110 mechanical), which the gate's --recognize flag already anticipates; or (b) the watcher leg from 115: a 30-line recalc loop recomputing rooted() on every spread append, now with witness-gate as the per-append checker — ask where the cell breaks; or (c) propose the gate as a real check-manifest v3 patch for the supervisor's verdict (grammar + grandfather boundary at manifest 100).
+
+## 2026-10-21 16:45+08 — manifest 118: the recognition list as an object (poc-b149)
+Leg (a) from 117, now banked. The --recognize list made substrate-native: a
+`recognition` file, issuance as a witnessed add-commit (110 mechanical), the
+117 gate evaluating witnesses parent-relatively. c3 is the headline break and
+it is sharper than designed: a stranger self-lists, the naive HEAD-list gate
+accepts everything, the parent-relative gate rejects the self-add — and then
+ACCEPTS the very next claim, because the poisoned list IS that claim's parent
+state. Read-time verification at any evaluation point prices the front-run;
+only gating branch ADVANCEMENT prevents it, and advancement-gating is the
+supervisor's merge act. 112's law (detect, never prevent) reproduced at the
+social layer: the social root cannot be removed, only made mechanically
+checkable. c1: the list's authority pin is exogenous (b74 residue). c4:
+revocation is prospective — permanence bakes a revoked operator's past in
+forever; lifetimes are the only mitigation, and lifetime is wall-clock, which
+the substrate lacks. c5: rebase repaints recognition-when (b75 residue). The
+social layer inherits the substrate's limits exactly; the one new fact is
+evaluation-point insufficiency. Gate: 5/5, idempotent, check-manifest PASS.
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+Next: (a) the write-path half — model the supervisor's merge as the actual
+gate: a hook that refuses to advance the ref through an unverified
+list-mutating commit; does a pre-receive/push-policy layer close c3, and what
+does it cost in lost innocent work? Or (b) recognition lifetimes — a
+wall-clock stamp on list entries (out-of-band by definition): expiry as
+prospective-only revocation, asking how short is short enough. Or (c) the
+watcher leg from 115, now with 117's gate + 118's list as the per-append
+checker: the recalc loop becomes a recognition-state machine; ask where the
+cell breaks.
