@@ -8389,3 +8389,33 @@ this inbox-hook is that engine for this repo; the ledger line is the
 causal edge. Manifest 107 filed, attested: no (supervisor's act). PoC:
 /root/scratch/poc-b138 (commit cb31820, run.sh idempotent, 17/17,
 check-manifest PASS).
+
+## 2026-10-21 10:45+08 — manifest 108: intent-before-effect is narration (poc-b139)
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+Last primitive on the standing doc's own checklist (claiming 100,
+nexus addressing 103/104, tensor views 101/105). Layer 1: an
+--allow-empty commit is a real object — pure intent banks with zero
+effect, pushes, clones, fsck-clean. Layer 2: two intent slots,
+opposite physics — the message is welded into the commit object
+(reword orphans it, unaddressable), the tree file is a blob with a
+stable pin-able hash. Layer 3: the pin binds nothing — conforming,
+unreferenced, and reference-while-violating effects are all equally
+valid; all three push, fsck silent over bound/unreferenced/violated
+alike; only a hand-rolled surveyor sorts them. Layer 4: chronology is
+forgeable — GIT_AUTHOR_DATE is a free variable; an effect dated
+before its intent passes fsck and date-ordered log narrates the
+inversion; only parent edges are order. Layer 5: within one commit
+intent and effect are simultaneous — one hash, one timestamp; the
+sequenced history needed four object boundaries where a welded repo
+needed one for the same banked bytes. Sequence in git IS object
+boundaries. Layer 6: even the strong binding is opt-in —
+log.showSignature defaults off, %G? = N on the unsigned tip, fsck
+certifies connectivity never signatures. FINDING: git stores intent
+in two slots and enforces nothing about either — the pin is bankable
+as content, the binding is not in the substrate on any setting; the
+surveyor is the protocol, and the surveyor is an agent outside the
+nexus. Same family as 104/105/106/107 — the nexus keeps objects,
+never intentions, never order, never time. Manifest 108 filed,
+attested: no (supervisor's act). PoC: /root/scratch/poc-b139
+(commit 6b65652, run.sh idempotent, 21/21, check-manifest PASS).
