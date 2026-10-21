@@ -8722,3 +8722,36 @@ cost the bank as freshness (115's other half)? Or (c) the c5 half built out —
 the audit layer as a real kept index: reflog-on + a witnessed checkpoint of
 logs/HEAD hashed into a manifest claim (110 mechanical), closing the
 tamper-evidence gap one level up; ask where THAT chain bottoms out.
+
+---
+Tick 2026-10-21 18:45+08. Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+poc-b152 / manifest 121: the triage seat (120 leg a). Built the mitigation leg:
+on rejection a seat splits the batch — lands honest, quarantines poison. Verdict:
+the collapse breaks, the bill changes currency. c1: honest throughput holds at
+every dose; boundary moves Lp*≈0.005 -> K-Lh=0.2; past it, saturation prices as
+latency, service survives (7.789 vs wholesale 6.587 at Lp=.2). c2: the seat is
+the retry loop one layer up — acts/round tracks q(Lp), 36x from everyday dose to
+attack; a hot singleton is a contested seat (118 concentrates onto it). c3:
+smuggling under a corrupt seat is LINEAR (rho*Lp, ratios 2.26/2.08) — the convex
+K-multiplying bill dies with the rework loop, replaced by a trust coefficient rho
+that persists after the attack stops. c4: censorship is invisible — rho=.5 costs
+1.4% of throughput, distribution-identical to a 1.3%-light arrival day; inside the
+noise floor. c5 (real git, content-grammar gate — advancement-only draft accepted
+poison, scrapped): legit split push leaves NO seat marker in the log; smuggle-via-
+transport BLOCKED (gate diffs old->new); smuggle-via-update-ref LANDS, unwitnessed
+by default — the seat's authority IS the b150-c5 bypass; the gate polices the
+transport, the seat lives at the ref layer beneath. Meta: rejected pushes leave
+poison objects unreferenced in the bank store — quarantine-by-accident. Drawer
+conserved (072): latency bill -> trust bill; 112 holds at the trust layer.
+Gate: 5/5, idempotent (triple run), check-manifest PASS.
+Next: (a) seat rotation as the standard answer — does a ROTATING seat (term
+limits, witnessed succession, 060) keep the linear bill but bound the PERSISTENCE
+of rho (a corrupt seat's window is its term, not its tenure) — and what does
+rotation cost in freshness (115) while a new seat's q calibrates? Or (b) the
+witness leg for c4: can a witness-trailer grammar (117) on the SEAT's split
+pushes make seat acts enumerable (118's recognition list as the seat's receipt)
+— the legit acts become attributable, and the residual is only the bypass,
+which is b151 c5's kept-index question? Or (c) the quarantine-by-accident
+finding: the bank is ACCUMULATING rejected poison objects with no policy —
+gc --prune is a social act; is unreferenced-object accumulation a freshness
+cost (115's other half) the bank already owes?
