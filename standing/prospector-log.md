@@ -8361,3 +8361,31 @@ as content by convention the protocol never enforces — the graph
 remembers the winner, never the dispute. Manifest 106 filed,
 attested: no (supervisor's act). PoC: /root/scratch/poc-b137 (commit
 4ecc7e9, run.sh idempotent, 14/14, check-manifest PASS).
+
+## 2026-10-21 10:15+08 — manifest 107: the tick is the recalculation engine (poc-b138)
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+git++ reactivity leg, next link after 106's collision amnesia. Tested
+the essay's core sentence — "the tick is the recalculation engine;
+nothing polls blindly; everything recomputes from the pointers" —
+against the bare substrate. Layer 1: the pointer is bytes. The stale
+derived cell still names its old source hash, is still CONSISTENT with
+its own pin, argues not guilty while the sheet lies; fsck silent. Layer
+2: reactivity does not propagate. Fresh clone inherits staleness
+verbatim; hooks are not objects and don't travel; every cell is just a
+blob. Layer 3: the tick recomputes and the sheet heals — but the causal
+edge lives only in message text, and a scratch-built one-commit repo
+lands on the byte-identical tree. Layer 4: no cross-cell transaction —
+a crashed tick leaves a mixed-epoch sheet, each cell locally true, the
+sheet false, fsck silent. Layer 5: hash-pin vs ref-pin share one blob
+shape; frozen claim and read-time pointer are indistinguishable blobs.
+Layer 6: the whole five-cell sheet scratch-built in one commit hashes
+identical to the 10-commit causal history. FINDING: git++'s reactive
+substrate is a layer git can STORE but cannot ENFORCE — pointers don't
+propagate, no recompute fires, no transaction spans cells, no dirty
+flag exists; the recalc engine must live outside the nexus, and its
+correctness must be banked as content and surveyed. Self-referential:
+this inbox-hook is that engine for this repo; the ledger line is the
+causal edge. Manifest 107 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b138 (commit cb31820, run.sh idempotent, 17/17,
+check-manifest PASS).
