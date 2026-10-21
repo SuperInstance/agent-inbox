@@ -8458,3 +8458,46 @@ by the git.pp layer — that minting is the cognition the cash register
 absorbs. Manifest 109 filed, attested: no (supervisor's act). PoC:
 /root/scratch/poc-b140 (commit 3b50f8f, run.sh idempotent, 20/20,
 check-manifest PASS).
+
+## 2026-10-21 12:30+08 — manifest 110: identity is a claim (poc-b141)
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570. Third
+leg of the git-as-substrate thread (after 108 sequencing, 109 access):
+IDENTITY — what the nexus enforces about who did the work. One work
+repo, one bare origin, throwaway ed25519 key in an isolated GNUPGHOME.
+All dates/content fixed -> unsigned hashes deterministic; signed bytes
+vary, so probes print only %G?/%GG classes. 21 probes, six layers,
+run.sh idempotent. Layer 1: anyone can be anyone — forged author Casey,
+forged committer laptop (a known worker id from this inbox's own
+table), author email "not-an-email-at-all"; fsck --strict exit 0; the
+ONE validation in the substrate is that the ident name is non-empty.
+Layer 2: the narrative projection believes it — log/blame/shortlog
+narrate the forged strings as fact. Layer 3: attribution rewrite is
+unaudited — amend --author mints a new hash; the old attribution
+survives in BOTH a dangling object (fsck --no-reflogs; HEAD's reflog
+keeps it alive otherwise) and the reflog, and neither records that the
+string changed; nothing in the graph answers "who changed the author?"
+Layer 4: the server authenticates transport, not authorship — origin
+accepts it all on default config; receive.certnonceseed UNSET, no push
+certificate, pusher identity recorded nowhere; the origin's log
+narrates Casey twice, laptop once. Layer 5: signing is the only
+binding and invisible by default — unsigned %G?=N, valid G, but a
+GARBAGE gpgsig slot banks as an ordinary object and ALSO reads N: even
+a bad signature does not register as bad in the default query; only
+--show-signature runs gpg and surfaces armor errors; log.showSignature
+off. Layer 6: a valid signature binds a key, not the claim — the
+Casey-authored commit signed by the throwaway key verifies G with
+signer "prospector test <t@poc-b141.local>" while %an still says
+Casey; empty keyring -> %G?=E "No public key" (trust is client-local);
+origin banks signed/unsigned/garbage-signed together, N5/G1, fsck
+--strict 0, no signature policy slot. FINDING: identity in the nexus
+is content, not proof — same family as 104-109 (the nexus keeps
+objects, never intentions, order, time, or identity). Corollary for
+this inbox: manifest author fields are typed strings; check-manifest
+verifies a witness string is PRESENT, not TRUE — the supervisor's
+attestation exists precisely because the substrate can't supply it.
+Manifest 110 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b141 (commit d845c8c, 21/21, check-manifest PASS).
+Next link queued in the manifest tail: multi-writer consensus — the
+CAS/non-ff race on a shared ref, the untested corner of manifest 100's
+"claim is purchased at the push."
