@@ -8419,3 +8419,42 @@ nexus. Same family as 104/105/106/107 — the nexus keeps objects,
 never intentions, never order, never time. Manifest 108 filed,
 attested: no (supervisor's act). PoC: /root/scratch/poc-b139
 (commit 6b65652, run.sh idempotent, 21/21, check-manifest PASS).
+
+## 2026-10-21 11:45+08 — manifest 109: the name is the capability (poc-b140)
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+Access leg of the git-as-substrate thread (after 108's sequencing leg):
+what does the nexus enforce about seeing, copying, reading, erasing?
+20 probes, six layers, deterministic hashes, run.sh idempotent.
+Layer 1: unreferenced content banks invisible — hash-object -w is a
+real object every projection misses; fsck says "dangling", never
+"unauthorized". Layer 2: read is unconditional where the bytes are —
+cat-file serves with no auth; fsck --strict exit 0; same bytes in an
+unrelated repo mint the same hash (the correlation point).
+Layer 3: reachability gates COPYING — transport-respecting clones
+(--no-local; local-path clones hardlink the whole store including
+unreachable — found when it made orphans appear cloned) miss orphans;
+commit+push spreads bytes; rm+commit keeps them reachable in history.
+Layer 4: erasure is rewrite and rewrite misses copies — post
+force-push the origin still serves the dangling object, every
+pre-rewrite clone still holds it, only fresh clones are clean.
+Layer 5: the remote gate is v0-only — on protocol v2 (client default
+since 2.26) fetch origin <hash> serves ANY object the server holds,
+dangling blob AND dangling commit, default config, and still with
+uploadpack.allowAnySHA1InWant=false; the same wants on v0 are refused
+("unadvertised object"). Source-verified on 2.43.0 and master: v2's
+parse_want checks existence only; the documented gate lives in the v0
+receive_needs path. Layer 6: naming publishes the name and the name
+pulls the bytes — a pushed pin.txt ships the hash everywhere while
+the bytes stay home, but the name + any clone's v2 fetch retrieves
+them. FINDING: the graph enforces no access control at any
+granularity; the hash is an unforgeable name, possession of bytes is
+possession of read, and on the default protocol the name alone is a
+remote capability — the knob documented to control exactly this does
+not bite. Corollary for this inbox: "public" is physics, not policy;
+anything ever pushed stays hash-fetchable from the origin until gc,
+and force-push is not redaction. Capability semantics must be minted
+by the git.pp layer — that minting is the cognition the cash register
+absorbs. Manifest 109 filed, attested: no (supervisor's act). PoC:
+/root/scratch/poc-b140 (commit 3b50f8f, run.sh idempotent, 20/20,
+check-manifest PASS).
