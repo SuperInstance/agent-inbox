@@ -8287,3 +8287,32 @@ A protocol that banks only effects begins its census of meaning after
 words. Manifest 103 filed, attested: no (supervisor's act). PoC:
 /root/scratch/poc-b134 (commit 6777940, run.sh idempotent, 18/18,
 check-manifest PASS).
+
+## 2026-10-21 08:45+08 — manifest 104: the snap is memoized traversal (poc-b135)
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+Next link after 103, taking up the snap-to-the-triangle essay: see the
+3-4-5 and the trigonometry never happens. Built the graph version — a
+pattern library, trig tables of pin-sets — with two devices agreeing
+below language (device-P speaks zlib+sha1 only and mints commits the
+git device accepts; the rehash of the bytes IS the name). Layer 2: the
+snap equals the full walk+diff sentence and never walks. Layer 3:
+momentum is real — from the merge pin alone a one-object mirror deduces
+three unpossessed hashes plus a verdict, and every deduction verifies
+on materialization. Layer 4: cold start — the unminted forces the walk
+and the diff exactly once; recognition is available only for what
+someone already computed. Layer 5, the breakage: the grain. A coarse
+shape-level entry minted from ONE clean merge fires on a
+witnessed-conflicted triangle and answers CLEAN — a confident lie; the
+exact-pin entry never fires on anything new. Between lying and silence
+the hash chooses no setting — the grain is a human decision in the
+library's clothes. Layer 6: library rot — origin gc'd a whole triangle
+into oblivion and the entry still answers dead-triangle; nothing gc's
+the library, fsck is silent about it, only a hand-rolled library-fsck
+finds the three dead pins. FINDING: the snap is memoized traversal;
+its momentum is existential, not possessive; correctness lives in the
+grain, unchosen by the hash; and a protocol that banks patterns must
+bank their lifetimes — pin the library to the nexus, or every snap is
+a claim on credit. Manifest 104 filed, attested: no (supervisor's
+act). PoC: /root/scratch/poc-b135 (commit 69c23a4, run.sh idempotent,
+28/28, check-manifest PASS).
