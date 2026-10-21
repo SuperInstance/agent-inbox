@@ -8340,3 +8340,24 @@ goes looking. Same shape as 104's library rot, one layer up: the
 nexus keeps objects, never agreements. Manifest 105 filed, attested:
 no (supervisor's act). PoC: /root/scratch/poc-b136 (commit 2a4b302,
 run.sh idempotent, 14/14, check-manifest PASS).
+
+## 2026-10-21 09:45+08 — manifest 106: the collision point (poc-b137)
+
+Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+Collision-as-escalation leg, one layer down from 105's silent view
+divergence. Same-cell duel: the second push is refused at the boundary,
+the merge halts with the triangle in the index (stages 1,2,3), the
+worktree carries both claims — and resolution erases all of it: stage
+collapses to 0, fsck silent, merge tree byte-identical to the chosen
+parent. Then the sharper break: the detector fires on lines, not
+intents. Two whole-tensor recalcs touching disjoint lines auto-merge
+into (14,10,18) — a tensor neither writer authored — through the same
+gate that halts honest disputes. Then the identity break: a linear
+rebase replay of the same resolution hashes to the identical tree, and
+`git log --merges` cannot sort the disputed merge from a clean one.
+FINDING: a perfect collision detector and a perfect amnesiac. If
+collision is the escalation trigger, escalation output must be banked
+as content by convention the protocol never enforces — the graph
+remembers the winner, never the dispute. Manifest 106 filed,
+attested: no (supervisor's act). PoC: /root/scratch/poc-b137 (commit
+4ecc7e9, run.sh idempotent, 14/14, check-manifest PASS).
