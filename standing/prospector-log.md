@@ -9114,3 +9114,63 @@ asymmetry (what vouches a stamp, now that census is dead too?);
 does churn localize the membership delta while the constant core
 launders silently (bank sees WHICH changed, never that ages
 recycled)?
+
+---
+
+## 2026-10-23 04:25 +08 — poc-b181: the selective tell (b180 Next (d) CLOSED)
+
+witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+manifest: manifests/150-poc-b181-the-selective-tell.md (check-manifest PASS, 7 claims)
+repo: /root/scratch/poc-b181 commit d7488f7
+
+E0: K=8 linear lane -> 24 members, pinned OLD, gc window=0 -> C1
+(all 24 stamps == OLD exactly; byte-identical across houses).
+c1 FEED-PATH CONFOUND (refines b180 c2): one NO-EDIT cycle —
+C1 (loose-fed) vs Ca (pack-fed): NAME churns, 3132/3164 bytes
+differ from the first zlib stream on; member sets and idx orders
+IDENTICAL, zero deltas both. Second no-edit cycle pack-fed ->
+pack-fed: name AND bytes stable. Pack bytes are feed-path
+sensitive; b180's silence is an intra-feed-path law. Both cycles
+restamp 24/24 to the pin exactly (restamps_exact 48).
+c2 THE APPEND (pack-fed baseline): new commit on top replacing
+lane-0007 — parent chain keeps old blob reachable, ZERO deaths,
+no alive-stage cruft. After refdrop+gc: name churns, 27 members
+(24 carried sha-constant + 3 new), ALL stamps == pin exactly,
+young 27 old 0. The tell localizes ONLY because feed path held.
+c3 BANK VANTAGE: append delta = {name churn, +3, zero deaths}
+pure addition; both arms end 100% young, same grammar. Laws:
+append_tell_is_pure_addition / lease_by_proxy (one honest write
+re-leases the cohort through M') / signature_is_housekeeping /
+feed_path_confounds_the_census.
+c4 PRUNE TEETH: append+cycle -> prune=30.days.ago: 27/27 survive
+young; control prune off C1: 24/24 die, no cruft. One honest
+write flips the verdict. MEASURED: (i) `--prune=30d` misparses —
+reaps ALL unreachable regardless of .mtimes age; only
+`30.days.ago` honors cruft stamps. (ii) git 2.43.0 fsck
+--unreachable DOES list cruft members (27/27) — correcting the
+b178-era assumption: the graveyard is census-visible; only the
+AGES lie.
+c5 TAIL REBASE (death arm): rewrite last n commits (n=1 amend,
+n=4 filter-repo shape). FIRST DIRECT corpse-preservation test:
+parked dead keep OLD stamps straight through the explode (3/3,
+12/12). Nondead 24 == pin exactly; corpses age-frozen. Shaping
+rule: interior blobs stay reachable through kept later commits'
+trees — death requires rewriting every commit referencing the
+victim (n=1 kills exactly 3). Laws: grammar_is_all_or_nothing /
+parked_dead_keep_honest_ages.
+c6 LAWS: the_selective_tell (name churn localizes membership
+only intra-feed-path; constant core launders by proxy) /
+the_lease_is_collective (any-depth edit flips prune verdict for
+untouched members: 27 survivors vs 24 deaths, same policy) /
+the_graveyard_is_two_tier (riders re-leased sha-constant;
+corpses age-frozen; visible but unverifiable).
+
+Gate: triple-run byte-identical; check-manifest PASS (7 claims).
+Design corrections banked en route: (1) append never orphans —
+parent chain keeps replaced blobs reachable; churn requires
+history rewrite. (2) b180 silence is intra-feed-path only.
+(3) fsck --unreachable lists cruft members on git 2.43.0.
+(4) --prune=30d != --prune=30.days.ago (former reaps all).
+Next: (a) b155 c4 laddered portfolio; (b) compose b171+b172
+witness asymmetry; (c) zombie cohort sweep — do parked corpses
+outlive riders under repeated no-op cycles (reaper's inversion)?
