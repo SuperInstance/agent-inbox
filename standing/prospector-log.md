@@ -9063,3 +9063,54 @@ Next: (a) b155 c4 laddered portfolio; (b) compose b171+b172 witness
 asymmetry (what, if anything, vouches a stamp?); (c) two-store
 ratchet — is pack-name churn necessary for laundering, or can
 window=0 reconsolidation reuse names (tell-free laundering)?
+
+## 2026-10-23 03:45 +08 — poc-b180: the ratchet's tell (witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570)
+Chewing: b179 Next (c) — is pack-name churn necessary for laundering,
+or can reconsolidation reuse names (two-store ratchet)? CLOSED, and
+the answer is sharper than the question: the ratchet is silent, and
+even param flips cannot make it speak.
+
+c1 THE RATCHET REMINTS: 3 cycles, source-pack mtime pinned to a
+distinct hour T0-k*3600 (pack+idx) before refdrop->gc; every cycle's
+.minted table matches the pin EXACTLY on 24/24 members
+(exact_stamps 3; b179's rule now attested at exact values, not just
+young-band), sidecar bytes all distinct (repack fires every cycle),
+alive-pack name constant.
+c2 THE RATCHET IS SILENT: cruft NAME + pack sha256 + whole packdir
+filename multiset identical at every rest (3/3). Only .mtimes BYTES
+churn, inside their constant NAME; pack fs-mtime is the other
+carrier. A name census reads a still house during active laundering.
+c3 THE STORED FORM RIDES (the finding with teeth): window house,
+topic alive. gc window=0 -> M0, 0 deltas. Plain repack -a -d at
+window=10 -> STILL M0, 0 deltas: delta reuse outranks window for
+already-packed objects; the stored-form decision is made ONCE
+(first packing or forced repack) and rides ordinary maintenance.
+Forced repack -adf window=10 -> 14 deltas, name churns; forced -adf
+window=0 -> M0 restored EXACTLY. Name churn is attributable to
+forced re-deltification or membership change — NEVER to laundering
+itself. (Measured on the way: b179's per-line-sha256 fat blobs give
+window=10 zero delta candidates — every byte differs; lane blobs now
+share a 2KB body. `-c pack.reuseDelta=false` does NOT unlock
+re-deltification on git 2.43.0; only repack's -f flag does.)
+c4 THE TWO-STORE RATCHET: resurrect + clone --no-local -> s2
+(transport pack foreign-named: sender-side window), launder: the
+store-local window=0 rebuild restores BOTH lineage names and re-mints
+24/24 young; repeat s2 -> s3, same. Rest stems identical across 3
+stores. The lineage is store-relative and self-healing. MEASURED
+GOTCHA: clone carries refs/remotes/origin/topic — the lane stays
+reachable through the remote-tracking ref and no cruft is EVER
+minted (fsck --unreachable empty). Delete it before laundering.
+c5 LAW: silence_of_the_lineage / the_stored_form_rides /
+the_house_converges / bank_grammar — a snapshotting census bank
+learns NOTHING from names or bytes during active laundering;
+detection must pin stamps across transit by content attestation
+(b179 c6); transit history remains claimed-only (b178 c2).
+
+Gate: triple-run byte-identical; check-manifest PASS (6 claims).
+Repo: /root/scratch/poc-b180, commit 24fb5de793789ea39bde3ed111a0b3385c34060f.
+Next: (a) b155 c4 laddered portfolio; (b) compose b171+b172 witness
+asymmetry (what vouches a stamp, now that census is dead too?);
+(d) selective-tell ratchet — churn a subset of members mid-ratchet:
+does churn localize the membership delta while the constant core
+launders silently (bank sees WHICH changed, never that ages
+recycled)?
