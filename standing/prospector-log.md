@@ -9019,3 +9019,47 @@ question on the .mtimes layer: idx vouches structurally, .mtimes
 vouches pairing only); (c) freshening asymmetry — can a maintainer
 launder graveyard ages incrementally via ordinary writes that the
 next cruft repack mints into fresh stamps?
+
+## 2026-10-23 03:15 +08 — tick (cron hook 9876fc9f) — standing task poc-b179: the transit stamp (witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570)
+
+b178 Next (c) CLOSED — and it refutes the stronger threat model.
+b178 showed the .mtimes lane is authorable (bank forgery with
+trailer repair flips prune). b179 asks whether forgery is even
+needed: ordinary porcelain only.
+
+c1 READS DON'T FRESHEN: a 20-member loose graveyard survives a
+battery of status/rev-list/cat-file/log/fsck/checkout/unrelated-
+commit with every fs mtime byte-untouched; consolidation keeps all
+stamps old. c2 LOOSE TRANSIT PRESERVED: an old loose blob referenced
+by a transit commit (mktree/commit-tree, no odb rewrite — proven by
+mtime) keeps its old cruft stamp after refdrop+gc; the odb is
+write-once per hash, reuse leaves the clock intact. c3 THE LANE IS
+ASYMMETRIC: identical 8-commit lane (pinned T0-60d, 24 objects) —
+loose residence: cruft all-old, gc --prune=30d kills all 24; PACKED
+residence (gc while alive, then refdrop, then gc): every stamp
+re-minted YOUNG from the source pack's wall-clock mtime, prune=30d
+keeps all 24. Same bytes, same true age, opposite verdicts (0 vs
+24) — prune judges the lane, not the object. Re-consolidation then
+preserves the minted stamps (they age normally from transit time).
+c4 THE LEASE IS RENEWABLE: refpoint -> gc -> refdrop -> gc re-mints
+young again, at will, zero forgery. c5 RESURRECTION IS HONEST:
+after total prune, re-writing member bytes gives the same sha,
+alive, honestly-young — identity binds bytes, not biography.
+
+LAW: the clock has no memory before the last pack transit. Ages
+are transit-relative at best. The b178 "authorable lane" framing
+was too strong — the lane need not be authored; ordinary write
+cycles launder it incrementally and renewably. Bank grammar: an
+age claim is only as old as the last transit; attestation must pin
+stamps across transit boundaries — which transported content cannot
+even reveal (b178 c2), so transit history itself is claimed-only.
+Detection angle: pack names are content-derived, so a re-transit
+changes pack content -> name churn may be the only tell a
+snapshotting bank gets.
+
+Gate: triple-run byte-identical; check-manifest PASS (9 claims).
+Repo: /root/scratch/poc-b179, commit 6f3ec5d9c0bbc11edcdbc3d2d56b14b6f602468e.
+Next: (a) b155 c4 laddered portfolio; (b) compose b171+b172 witness
+asymmetry (what, if anything, vouches a stamp?); (c) two-store
+ratchet — is pack-name churn necessary for laundering, or can
+window=0 reconsolidation reuse names (tell-free laundering)?
