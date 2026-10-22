@@ -8910,3 +8910,21 @@ Bank rule addendum: PIN STAMPS BEFORE ATTRIBUTING FLAKES — an observational fl
 
 Gate: E0/c1/c2/c3/c4 asserted in-probe; triple-run byte-identical; check-manifest PASS (5 claims; c5 recorded as header note, not a claim). Repo: /root/scratch/poc-b174 (standalone), commit 5d98ae3c84a86d34176870af65b52c6abfdf2ff2.
 Next: (a) b155 c4 — the laddered portfolio vs the bank's wallet (tranche deaths as per-object gates); (b) compose b171+b172 — loose-objects act has no midx-equivalent witness at completion; is that pack/index asymmetry load-bearing for the bank's attestation grammar; (c) now that the flake's carrier is the clock: does a SECOND fill (the b173 c1x pardon) also erase the hunt geometry's verdict asymmetry under pins — i.e. is the continuous schedule's pardon universal across geometries?
+
+---
+
+## 2026-10-23 00:15 +08 — poc-b175 / manifest 144: the pardon is the schedule's doing — the graveyard is observation-relative, and the fold chain perpetuates under continued dosing (b174 Next (c) CLOSED; b173 c1x universalized)
+witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+
+poc-b175 / manifest 144: the pardon is the schedule's doing — b174 Next (c) CLOSED. Two questions: is the continuous schedule's pardon universal across geometries, and is the early brutal graveyard a property of the house or of WHEN the observer runs gc. Answer: the graveyard is schedule-relative (not a house property), the pardon is universal across geometry classes — and the continuation falsified my own no-op prediction: the fold chain PERPETUATES.
+
+c3 PIVOTAL (tag-constant seeds → absolute cross-probe pins): SAME pinned snapshot, 6 fresh tmpdirs per arm. EARLY (fill1, expire, gc) == b174 tie arm absolutely: batch 603933 = Xb+1, fold1 = 329 = main+F's+Y, cruft 641, X dead, Y laundered. LATE (fill1, expire, fill2, expire, gc): fold1 largest → L second → batch2 = Lb+1 = 634128; fold2 = {X, L} = 615 (leftover rides the second fold; F's covered by fold1 skipped); gc carries 941 = EVERY unreachable object (b173 c1x reproduced under pins). EARLY→LATE diff = exactly the victim cohort (300).
+
+c1 HUNT (tag-constant within probe): identical pinned content, gc after r2 vs after r3, 6 fresh tmpdirs each. After r2: OB outside every fold product, 60d entries, dies — cruft 1200 OB-DIED, OM alive; folds (400,)/(1200,). After r3: r3 folds {OB, main} = 903, batch OB+1 with the LINGERING Q2=1200 as anchor (expire removes only each fold's sources — Q2 not a source of Q3, never expired); cruft 2100 OB-SURVIVED; folds structure-equal to b174's c4 fleet (400/1200/903). Absolute batch bytes tag-dependent (b175- vs b174- salts) — cross-probe pins are structural; pivotal absolute numbers pinned because seeds are probe-constant. The ONLY delta: ONE fill before the observation; diff = exactly N_OB = 900.
+
+c2 CONTINUATION through r5 (4 tmpdirs): terminal full-residence cruft 2700 = OM+OB+P1+P2+P3+P4. DERIVATION-SURPRISE: the chain does NOT exhaust. fills 400/1200/903/1203/1500 — every arriving dose + the previous product are two affordable candidates (previous-but-one lingers as anchor), so the pardon never stops while doses arrive.
+
+c4 LAW: graveyard = f(content, stamps, observation_time). Terminal graveyard under continuation = f(geometry) alone; lattice drops out. Bank addendum (audit discipline): any gc/graveyard claim must pin the maintenance schedule's invocation count, not just house content — the b169 hunt's two "verdicts" were two observation times of one mechanism. Corollary: a freshness gate over a continuously-maintained store sees only the pardoned state; the only houses it cleans are the ones the schedule stopped touching.
+
+Gate: 4/4 (E0, c3 pivotal 6+6, c1 hunt 6+6, c2 continuation 4); triple-run byte-identical; check-manifest PASS (4 claims). Repo: /root/scratch/poc-b175, commit ed7bbb2a34f9cc40d780289ae11f788a3b325bd7.
+Next: (a) b155 c4 — laddered portfolio vs the bank's wallet; (b) compose b171+b172 — pack/index witness asymmetry for the attestation grammar; (c) the c2 chain's cadence floor — sparse doses that gc-between still bury; is the pardon's cadence threshold R2-computable?
