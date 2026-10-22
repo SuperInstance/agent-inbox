@@ -8975,3 +8975,47 @@ Next: (a) b155 c4 laddered portfolio; (b) compose b171+b172 witness
 asymmetry; (c) gc-side transport: is a consolidated cruft pack's
 existence attestable from --no-local transport (prune --expire
 refuses recent mtimes)?
+
+## 2026-10-23 02:45 +08 — poc-b178: the lane moves inside (b177 Next (c) CLOSED)
+witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+scratch: /root/scratch/poc-b178 commit 9612be478d9fcc4b2ec94aeeeb414fec0fc40435
+manifest: 147
+
+c1 CONSOLIDATION. gc --prune=never (cruftPacks, window 0) packs all
+40 unreachable into ONE cruft pack; .mtimes spec parse (MTME/ver/
+hash-id, 40 x u32 idx-order, 40B trailer = pack sha + file sha) both
+checksums verified; table = 30 old + 10 young exactly; bank cold-read
+attests existence in place (alive 43 - reachable 3 = 40). c2 TRANSPORT
+STILL BLIND: local clone + cp -a census byte-equal INCL the .mtimes
+content hash; --no-local file:// carries exactly the 3 reachable,
+ZERO .mtimes — the cruft pack's existence is unattestable from
+protocol transport even consolidated; consolidation is not portable.
+c3 REFUSAL CROSSES THE BOUNDARY: loose prune --expire=30d refuses the
+young (10 survive, lane still fs); consolidated gc --prune=30d keeps
+exactly the young 10 (young stamps); --prune=now drops the whole pack.
+Semantics unchanged, residence moved. c4 THE LANE IS AUTHORABLE:
+hand-forged all-young table with trailer sha1s repaired per spec flips
+gc --prune=30d from 10 to 40 survivors — indistinguishable from a
+janitor-written table. c4b BITROT SILENT: loader checks SIZE only,
+trailer checksums never verified on load (git 2.43.0); all-old table
+with NO repair silently pruned all 40 (exit 0, no complaint, pack
+gone); fsck --strict exit 0, mtimes never mentioned. One corrupted
+lane + one ordinary prune = total silent graveyard loss.
+
+LAW: consolidation moves the mtime lane INSIDE the format as an
+unvouched authorable table; prune drinks it unverified; transport
+stays blind. Bank grammar (b177 c6 addendum): post-consolidation,
+existence/membership/bytes are format-vouched; AGES are claimed-only
+— semantic verification still needs an out-of-band witness (pinned
+stamps, b174). "Clone and audit" remains blind to unreachable mass,
+loose or packed.
+
+Gate: all arms asserted in-probe; triple-run byte-identical;
+check-manifest PASS (7 claims). Repo: /root/scratch/poc-b178, commit
+9612be478d9fcc4b2ec94aeeeb414fec0fc40435.
+Next: (a) b155 c4 — laddered portfolio vs the bank's wallet; (b)
+compose b171+b172 — pack/index witness asymmetry (b178 c4 is the same
+question on the .mtimes layer: idx vouches structurally, .mtimes
+vouches pairing only); (c) freshening asymmetry — can a maintainer
+launder graveyard ages incrementally via ordinary writes that the
+next cruft repack mints into fresh stamps?
