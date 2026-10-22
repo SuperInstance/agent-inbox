@@ -8948,3 +8948,30 @@ Bank rule addendum: a freshness gate's verdict is a function of the first-gc cen
 
 Gate: all arms asserted in-probe; triple-run byte-identical; check-manifest PASS (7 claims). Repo: /root/scratch/poc-b176, commit 14fbb523d12dd942bc97b8a680d48d61e469aac6.
 Next: (a) b155 c4 — laddered portfolio vs the bank's wallet (tranche deaths as per-object gates); (b) compose b171+b172 — pack/index witness asymmetry for the attestation grammar; (c) witness-lane: the b176 sim reads mtime+bytes+members from the stamped census — is the census itself attestable by a party who sees pack headers and idx entries but not the maintenance schedule (the bank's actual vantage)?
+
+## 2026-10-23 02:50 +08 — poc-b177: the mtime lane (b176 Next (c) CLOSED)
+witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570
+scratch: /root/scratch/poc-b177 commit 0dc11db7b4514d4232c34bc594549f212520dc6d
+manifest: 146
+
+Hunt-3 house. c1: bank cold-reads only .git/objects/pack (names,
+bytes, fs mtimes, idx members — no tags/T0/schedule) and b176's exact
+sim == measured folds 700/900/903 at every fill, fleet 3 — in-place
+attestable. c2: THE TRANSPORT SPLIT — local clone (hardlinks) keeps
+the graveyard byte-equal; `git clone --no-local file://` sends ONLY
+reachable (3 objects); every unreachable cohort/pile/product absent.
+c3: cp -a census byte-equal. c4: uniform-stamp corruption (all packs
+one mtime) → same schedule folds 903/-/- — main's tiny pack
+name-sorts first, test-before-add admits all riders; ONE fire vs the
+700/900/903 chain. The corrupted lane is a DIFFERENT HISTORY, sim
+still exact on it. c5: bank with mtime lane zeroed predicts
+703/703/903 — wrong at every fill. LAW: fold history =
+f(members, bytes, mtimes); only the first two are format content.
+pack/idx is attestation-silent about the lane the janitor reads.
+Bank grammar: in-place or bit-exact census + pinned stamps (b174)
++ b176 sim. "Clone and audit" is structurally blind to the graveyard.
+
+Next: (a) b155 c4 laddered portfolio; (b) compose b171+b172 witness
+asymmetry; (c) gc-side transport: is a consolidated cruft pack's
+existence attestable from --no-local transport (prune --expire
+refuses recent mtimes)?
