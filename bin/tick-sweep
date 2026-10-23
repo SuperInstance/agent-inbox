@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""tick-sweep v1 — the per-tick reader, deployed (b211; fixture economics b210).
+
+One in-process batch sweep per tick over the bank surface. Verdicts:
+
+  ledger mode (default) — first-seen memory held in a state dir that MUST
+    live OUTSIDE the swept store (state the store-writer can rewrite turns
+    CONVICT into a mirror — b209 c1, b211 r5):
+      NEW     first sighting; the ledger provisions from these bytes
+              (b204 c2: first-seen is a receipt, not a truth — the genesis
+              sweep records first contact, never honesty)
+      MATCH   bytes agree with the first-seen record (incl. resurrection: a
+              retired name re-arriving with identical bytes MATCHes — the
+              tombstone remembers)
+      CONVICT bytes differ from the first-seen record (drift since sighting)
+      GONE    retired from the store; the ledger RETAINS the sha (tombstone
+              archive — b210 c4; retirement is not drift)
+      ACCEPT  --accept: explicit re-base of CONVICTed entries — the
+              honest-edit round trip (b202 r6); logged, never silent
+  vault mode (--vault DIR; b210 semantics):
+      MATCH / CONVICT (bank != vault) / MISSING (banked-not-vaulted,
+      fail-closed — b188 at reader layer) / STALE (vault tombstone)
+
+Habit: read-log age vs --max-age (default 1800s) -> FRESH / HABIT-STALE
+(b210 c7: the reader's own DoS is silence; nothing else in-band notices).
+
+Exit 0 = clean sweep (MATCH/NEW/GONE only); 1 = CONVICT/MISSING present;
+2 = usage error. Wall time never enters verdicts; --tag overrides read-log
+timestamps so sweeps are replayable.
+"""
+import argparse
+import hashlib
+import os
+import sys
+import time
+
+DEFAULT_PATHS = ["manifests", "standing", "bin",
+               "README.md", "INSTALL.md", "PROTOCOL.md"]
+
+
+def sha256(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def collect(root, paths, skip_prefixes):
+    """Map relpath -> abspath for regular files under root/paths,
+    pruning .git and anything under a skip prefix (state/vault inside root)."""
+    files = {}
+    for rel in paths:
+        p = os.path.join(root, rel)
+        if not os.path.exists(p):
+            continue
+        if os.path.isfile(p):
+            if os.path.isfile(p) and not any(p.startswith(s) for s in skip_prefixes):
+                files[rel] = p
+            continue
+        for dirpath, dirnames, filenames in os.walk(p):
+            dirnames[:] = [d for d in sorted(dirnames)
+                           if d != ".git"
+                           and not any(os.path.join(dirpath, d).startswith(s)
+                                       for s in skip_prefixes)]
+            for fn in sorted(filenames):
+                fp = os.path.join(dirpath, fn)
+                rp = os.path.relpath(fp, root)
+                if any(fp.startswith(s) for s in skip_prefixes):
+                    continue
+                if os.path.isfile(fp) and not os.path.islink(fp):
+                    files[rp] = fp
+    return files
+
+
+def read_ledger(path):
+    entries = {}
+    if os.path.exists(path):
+        with open(path) as f:
+            for line in f:
+                line = line.rstrip("\n")
+                if not line:
+                    continue
+                sha, rel = line.split(" ", 1)
+                entries[rel] = sha
+    return entries
+
+
+def write_ledger(path, entries):
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        for rel in sorted(entries):
+            f.write(f"{entries[rel]} {rel}\n")
+    os.replace(tmp, path)
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="tick-sweep")
+    ap.add_argument("--root", default=".")
+    ap.add_argument("--state", default=None,
+                    help="state dir (ledger + read.log); MUST be outside --root. "
+                         "default: ~/.local/state/tick-sweep/<key>")
+    ap.add_argument("--vault", default=None, help="vault dir for vault mode")
+    ap.add_argument("--paths", nargs="*", default=None,
+                    help="relative paths under root to sweep")
+    ap.add_argument("--tag", default=None, help="read-log tag (default: UTC ISO)")
+    ap.add_argument("--max-age", type=float, default=1800.0)
+    ap.add_argument("--accept", action="store_true",
+                    help="re-base CONVICTed ledger entries (honest-edit round trip)")
+    args = ap.parse_args()
+
+    root = os.path.abspath(args.root)
+    paths = args.paths if args.paths else DEFAULT_PATHS
+
+    if args.state is None:
+        key = hashlib.sha1(root.encode()).hexdigest()[:12]
+        state = os.path.expanduser(os.path.join("~/.local/state/tick-sweep", key))
+    else:
+        state = os.path.abspath(args.state)
+    os.makedirs(state, exist_ok=True)
+    ledger_path = os.path.join(state, "ledger.txt")
+    log_path = os.path.join(state, "read.log")
+
+    # habit check BEFORE appending (age of the previous attention record)
+    if not os.path.exists(log_path):
+        print("HABIT FIRST-RUN")
+    else:
+        age = time.time() - os.path.getmtime(log_path)
+        if age > args.max_age:
+            print(f"HABIT-STALE age={age:.0f}s")
+        else:
+            print("HABIT FRESH")
+
+    tag = args.tag or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    skip = [state + os.sep]
+    if args.vault:
+        skip.append(os.path.abspath(args.vault) + os.sep)
+    files = collect(root, paths, skip)
+
+    if args.vault:
+        return sweep_vault(args, files, tag, log_path)
+    return sweep_ledger(args, files, ledger_path, log_path, tag)
+
+
+def log_lines(log_path, tag, rows, summary):
+    with open(log_path, "a") as lf:
+        for rel, verdict, sha in rows:
+            lf.write(f"{tag} {rel} {verdict} {sha}\n")
+        lf.write(f"{tag} {summary}\n")
+
+
+def sweep_ledger(args, files, ledger_path, log_path, tag):
+    entries = read_ledger(ledger_path)
+    rows = []
+    counts = {"NEW": 0, "MATCH": 0, "CONVICT": 0, "GONE": 0}
+    new_entries = dict(entries)
+    for rel in sorted(files):
+        cur = sha256(files[rel])
+        if rel not in entries:
+            verdict = "NEW"
+            new_entries[rel] = cur
+        elif entries[rel] == cur:
+            verdict = "MATCH"
+        else:
+            if args.accept:
+                rows.append((rel, "ACCEPT", f"{entries[rel]}->{cur}"))
+                new_entries[rel] = cur
+                verdict = "MATCH"
+            else:
+                verdict = "CONVICT"
+        counts[verdict] = counts.get(verdict, 0) + 1
+        rows.append((rel, verdict, cur))
+        print(f"FILE {rel} {verdict}")
+    for rel in sorted(set(entries) - set(files)):
+        counts["GONE"] += 1
+        rows.append((rel, "GONE", entries[rel]))
+        print(f"FILE {rel} GONE")
+    write_ledger(ledger_path, new_entries)
+    n = len(files)
+    summary = (f"SUMMARY files={n} new={counts['NEW']} match={counts['MATCH']} "
+               f"convict={counts.get('CONVICT', 0)} gone={counts['GONE']} "
+               f"vault=no mode=ledger")
+    print(summary)
+    log_lines(log_path, tag, rows, summary)
+    return 1 if counts.get("CONVICT", 0) else 0
+
+
+def sweep_vault(args, files, tag, log_path):
+    vault = os.path.abspath(args.vault)
+    root = os.path.abspath(args.root)
+    rows = []
+    counts = {"MATCH": 0, "CONVICT": 0, "MISSING": 0, "STALE": 0}
+    for rel in sorted(files):
+        cur = sha256(files[rel])
+        vp = os.path.join(vault, rel)
+        if not os.path.exists(vp):
+            verdict = "MISSING"
+        elif sha256(vp) == cur:
+            verdict = "MATCH"
+        else:
+            verdict = "CONVICT"
+        counts[verdict] += 1
+        rows.append((rel, verdict, cur))
+        print(f"FILE {rel} {verdict}")
+    for dirpath, dirnames, filenames in os.walk(vault):
+        dirnames[:] = [d for d in sorted(dirnames) if d != ".git"]
+        for fn in sorted(filenames):
+            fp = os.path.join(dirpath, fn)
+            rel = os.path.relpath(fp, vault)
+            if rel not in files:
+                counts["STALE"] += 1
+                rows.append((rel, "STALE", sha256(fp)))
+                print(f"FILE {rel} STALE")
+    n = len(files)
+    summary = (f"SUMMARY files={n} match={counts['MATCH']} convict={counts['CONVICT']} "
+               f"missing={counts['MISSING']} stale={counts['STALE']} vault=yes mode=vault")
+    print(summary)
+    log_lines(log_path, tag, rows, summary)
+    return 1 if (counts["CONVICT"] or counts["MISSING"]) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
