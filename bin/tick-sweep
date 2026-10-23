@@ -1,51 +1,37 @@
 #!/usr/bin/env python3
-"""tick-sweep v2 — the per-tick reader (b211) + the SEEN-erasure tripwire
-(b214, battery b213). One in-process batch sweep per tick over the bank
-surface. Two independent layers, one pass:
+"""tick-sweep v2.1 — v2 (b211 ledger + b214 erasure tripwire) + the
+root-mismatch guard (b219).
 
-  ledger mode (default) — first-seen byte memory held in a state dir that
-    MUST live OUTSIDE the swept store (enforced: --state inside --root is
-    REFUSED at startup — the b211 r5 mirror bound is structural in v2,
-    not a discipline):
-      NEW     first sighting; the ledger provisions from these bytes
-              (b204 c2: first-seen is a receipt, not a truth — the genesis
-              sweep records first contact, never honesty)
-      MATCH   bytes agree with the first-seen record (incl. resurrection:
-              a retired name re-arriving with identical bytes MATCHes —
-              the tombstone remembers)
-      CONVICT bytes differ from the first-seen record (drift since
-              sighting — honest edit OR attack; the round trip is
-              explicit --accept, logged, never silent)
-      GONE    retired from the store; the ledger RETAINS the sha
-              (tombstone archive — b210 c4; retirement is not drift)
-      ACCEPT  --accept: explicit re-base of CONVICTed entries — the
-              honest-edit round trip (b202 r6)
-  erasure mode (--erasure; b213) — arrival ledger (per-file sha ->
-    {seq, wall}, one json per name under <state>/arrival/) records EVERY
-    distinct tip; classification is a second read of the same table:
-      FRESH           first contact provisioned this pass (no arrival
-                      record existed — migration from v1 state upgrades
-                      here; genesis = receipt not truth, b204 c2)
-      MATCH           tip at max seq (steady, or forward edit recorded)
-      ATTENTION-FLAG  tip seen at an EARLIER seq while a later tip was
-                      recorded — a revert to previously-SEEN bytes: the
-                      erasure of appended claims, flagged without false
-                      positives on retirement/resurrection/forward churn
-      GONE            file absent, arrival record retained (tombstone)
-    Layers are independent by design (b213 c4): byte CONVICT + erasure
-    MATCH = new unaccepted work; byte CONVICT + erasure FLAG = copy-
-    forward or revert; byte MATCH + erasure FLAG = pure revert (the
-    revert is seen not drift). Exit 1 if either layer fires.
-  vault mode (--vault DIR; b210 semantics):
-      MATCH / CONVICT (bank != vault) / MISSING (banked-not-vaulted,
-      fail-closed — b188 at reader layer) / STALE (vault tombstone)
-    --erasure composes with ledger mode ONLY (--vault given = REFUSED).
+Guard, two halves:
 
-Habit: read-log age vs --max-age (default 1800s) -> FRESH / HABIT-STALE
-(b210 c7: the reader's own DoS is silence). Exit 0 = clean sweep
-(MATCH/NEW/GONE/FRESH only); 1 = CONVICT/ATTENTION-FLAG present; 2 =
-usage error / REFUSED. Wall time never enters verdicts; --tag overrides
-read-log timestamps and arrival walls so sweeps are replayable.
+  bind      a state dir records the store it watches: <state>/root.txt
+            holds the realpath of --root, written at provisioning. Opening
+            an existing state dir whose bind disagrees with the current
+            --root REFUSES loudly (exit 2, zero verdict lines — the same
+            loud-refusal shape as --arrival-strict, b215). An absent bind
+            provisions silently on open: first contact is a receipt, not
+            a truth (b204 c2). The bind does not make same-fate state
+            honest (b211 r5 stands; the inside-root refusal still fires
+            first) — it closes the cross-store class: a ledger built over
+            store A can never be silently re-pointed at store B, which is
+            exactly how a shadow ledger launders attention away from the
+            ledger of record.
+
+  loudness  --state omitted -> the default path
+            (~/.local/state/tick-sweep/<key>) is printed as
+            STATE-DEFAULT <path> on stdout. Bootstrap on a fresh box is
+            legitimate, so this is loudness, not refusal (b215: loud
+            policy, not silent green). The footgun it kills: an
+            invocation that means to read the deployed ledger of record
+            but omits --state used to spin/read a shadow with no in-band
+            signal at all (b218 footgun, re-measured live at b219's own
+            tick open: the shadow read MATCH on the store's own bytes —
+            self-consistent, invisible, wrong ledger).
+
+Everything else is v2 byte-for-byte: verdict semantics, erasure layer,
+vault mode, habit check, exit codes. r0 of the b219 battery asserts the
+byte-compat (v2 vs v2.1 stdout identical when --state is explicit and no
+guard event fires).
 """
 import argparse
 import hashlib
@@ -56,6 +42,8 @@ import time
 
 DEFAULT_PATHS = ["manifests", "standing", "bin",
                  "README.md", "INSTALL.md", "PROTOCOL.md"]
+
+STATE_BIND = "root.txt"
 
 
 def sha256(p):
@@ -152,6 +140,26 @@ def classify_tip(rec, sha):
     return "MATCH" if my == mx else "ATTENTION-FLAG"
 
 
+# --- root-mismatch guard (b219) -------------------------------------------
+
+def bind_root(state, root):
+    """Provision or verify <state>/root.txt. Returns an error string on
+    mismatch (caller refuses), None otherwise. Absent bind provisions
+    silently — first contact is a receipt, not a truth (b204 c2)."""
+    p = os.path.join(state, STATE_BIND)
+    if os.path.exists(p):
+        with open(p) as f:
+            bound = f.read().strip()
+        if bound != root:
+            return (f"REFUSED: root-mismatch guard (b219): state dir is bound "
+                    f"to root {bound!r}, got {root!r}; refusing to sweep a "
+                    f"different store on this ledger")
+        return None
+    with open(p, "w") as f:
+        f.write(root + "\n")
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser(prog="tick-sweep")
     ap.add_argument("--root", default=".")
@@ -173,11 +181,17 @@ def main():
     root = os.path.abspath(args.root)
     paths = args.paths if args.paths else DEFAULT_PATHS
 
+    default_state = False
     if args.state is None:
+        default_state = True
         key = hashlib.sha1(root.encode()).hexdigest()[:12]
         state = os.path.expanduser(os.path.join("~/.local/state/tick-sweep", key))
     else:
         state = os.path.abspath(args.state)
+    if default_state:
+        # loudness, not refusal: bootstrap on a fresh box is legitimate
+        # (b219; the b218 footgun was a shadow read with NO in-band signal)
+        print(f"STATE-DEFAULT {state}")
     if os.path.commonpath([state, root]) == root:
         print("REFUSED: --state must live outside --root (same-fate state "
               "launders CONVICT into MATCH — b211 r5)")
@@ -187,6 +201,10 @@ def main():
         return 2
     args.state = state
     os.makedirs(state, exist_ok=True)
+    err = bind_root(state, root)
+    if err:
+        print(err)
+        return 2
     ledger_path = os.path.join(state, "ledger.txt")
     log_path = os.path.join(state, "read.log")
 
