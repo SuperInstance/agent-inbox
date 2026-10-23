@@ -1,37 +1,36 @@
 #!/usr/bin/env python3
-"""tick-sweep v2.1 — v2 (b211 ledger + b214 erasure tripwire) + the
-root-mismatch guard (b219).
+"""tick-sweep v2.2 — v2.1 (b219 root-mismatch guard) + --state-require-explicit (b221).
 
-Guard, two halves:
+The b220 live finding: a same-root shadow ledger (provisioned by an
+unattributed default-state invocation) read plausible-green one tick
+later, and the slip channel was READER-SIDE DISCOVERY, not the hook —
+selection is reader-side, not hook-side. The candidate hardening named
+the same tick: --state-require-explicit. With the flag set, an invocation
+that omits --state REFUSES (exit 2, zero verdict lines, the refusal
+writes nothing — not even the default state dir is provisioned) naming
+the default path it would have used. Habit/deploy invocations that pass
+--state explicitly are unaffected: the flag is a pure no-op when --state
+is given (r0 byte-compat holds in BOTH geometries, b221 battery c11/c12).
 
-  bind      a state dir records the store it watches: <state>/root.txt
-            holds the realpath of --root, written at provisioning. Opening
-            an existing state dir whose bind disagrees with the current
-            --root REFUSES loudly (exit 2, zero verdict lines — the same
-            loud-refusal shape as --arrival-strict, b215). An absent bind
-            provisions silently on open: first contact is a receipt, not
-            a truth (b204 c2). The bind does not make same-fate state
-            honest (b211 r5 stands; the inside-root refusal still fires
-            first) — it closes the cross-store class: a ledger built over
-            store A can never be silently re-pointed at store B, which is
-            exactly how a shadow ledger launders attention away from the
-            ledger of record.
+Guard stack, in refusal order (all exit 2, zero verdict lines, nothing
+written):
 
-  loudness  --state omitted -> the default path
-            (~/.local/state/tick-sweep/<key>) is printed as
-            STATE-DEFAULT <path> on stdout. Bootstrap on a fresh box is
-            legitimate, so this is loudness, not refusal (b215: loud
-            policy, not silent green). The footgun it kills: an
-            invocation that means to read the deployed ledger of record
-            but omits --state used to spin/read a shadow with no in-band
-            signal at all (b218 footgun, re-measured live at b219's own
-            tick open: the shadow read MATCH on the store's own bytes —
-            self-consistent, invisible, wrong ledger).
+  require-explicit  --state-require-explicit and no --state -> REFUSED
+                    (b221; kills the default-state provisioning channel
+                    for invocations that opt in — the b218/b220 footgun
+                    class: silent shadow genesis at depth/shallow paths
+                    readable by later discovery searches)
+  inside-root       --state inside --root -> REFUSED (b211 r5)
+  composition       --erasure with --vault -> REFUSED (b214)
+  bind              existing <state>/root.txt disagreeing with --root ->
+                    REFUSED (b219; absent bind provisions silently —
+                    first contact is a receipt, not a truth, b204 c2)
 
-Everything else is v2 byte-for-byte: verdict semantics, erasure layer,
-vault mode, habit check, exit codes. r0 of the b219 battery asserts the
-byte-compat (v2 vs v2.1 stdout identical when --state is explicit and no
-guard event fires).
+Loudness (b219) is unchanged for legacy callers: without the flag, an
+omitted --state still prints STATE-DEFAULT <path> and provisions the
+default dir — bootstrap on a fresh box is legitimate, and the discipline
+answer for fleets is to pass the flag at every scheduled invocation.
+Everything else is v2/v2.1 byte-for-byte.
 """
 import argparse
 import hashlib
@@ -176,10 +175,25 @@ def main():
     ap.add_argument("--max-age", type=float, default=1800.0)
     ap.add_argument("--accept", action="store_true",
                     help="re-base CONVICTed ledger entries (honest-edit round trip)")
+    ap.add_argument("--state-require-explicit", action="store_true",
+                    help="refuse to run unless --state is given explicitly "
+                         "(b221): default-state provisioning is the b218/b220 "
+                         "shadow channel; the refusal writes nothing")
     args = ap.parse_args()
 
     root = os.path.abspath(args.root)
     paths = args.paths if args.paths else DEFAULT_PATHS
+
+    if args.state_require_explicit and args.state is None:
+        # the refusal names the path it would have used but writes NOTHING:
+        # no state dir, no read.log, no ledger (b219 law, extended to the
+        # no-op-before-work shape: the check precedes any filesystem act)
+        key = hashlib.sha1(root.encode()).hexdigest()[:12]
+        would = os.path.expanduser(
+            os.path.join("~/.local/state/tick-sweep", key))
+        print(f"REFUSED: --state-require-explicit: no --state given; would "
+              f"default to {would} — pass --state explicitly (b221)")
+        return 2
 
     default_state = False
     if args.state is None:
