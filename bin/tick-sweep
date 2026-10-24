@@ -1,16 +1,12 @@
 #!/usr/bin/env python3
-"""tick-sweep v2.2 — v2.1 (b219 root-mismatch guard) + --state-require-explicit (b221).
+"""tick-sweep v2.3-candidate (b224) — v2.2 + --repair-restore.
 
-The b220 live finding: a same-root shadow ledger (provisioned by an
-unattributed default-state invocation) read plausible-green one tick
-later, and the slip channel was READER-SIDE DISCOVERY, not the hook —
-selection is reader-side, not hook-side. The candidate hardening named
-the same tick: --state-require-explicit. With the flag set, an invocation
-that omits --state REFUSES (exit 2, zero verdict lines, the refusal
-writes nothing — not even the default state dir is provisioned) naming
-the default path it would have used. Habit/deploy invocations that pass
---state explicitly are unaffected: the flag is a pure no-op when --state
-is given (r0 byte-compat holds in BOTH geometries, b221 battery c11/c12).
+v2.2 lineage: v2.1 (b219 root-mismatch guard) + --state-require-explicit
+(b221); v2 (b214) added the SEEN-erasure tripwire. The b220 live
+finding: a same-root shadow ledger (provisioned by an unattributed
+default-state invocation) read plausible-green one tick later, and the
+slip channel was READER-SIDE DISCOVERY, not the hook — selection is
+reader-side, not hook-side.
 
 Guard stack, in refusal order (all exit 2, zero verdict lines, nothing
 written):
@@ -22,6 +18,14 @@ written):
                     readable by later discovery searches)
   inside-root       --state inside --root -> REFUSED (b211 r5)
   composition       --erasure with --vault -> REFUSED (b214)
+  composition       --repair-restore with --vault -> REFUSED (b224:
+                    repair is a ledger-mode write act)
+  composition       --repair-restore without --erasure -> REFUSED (b224:
+                    the repair leg's fire condition IS the tripwire's
+                    ATTENTION-FLAG — without the arrival ledger there is
+                    no safe auto-restore, only blind restore, and blind
+                    restore cannot distinguish a tamper from an honest
+                    in-flight edit, bytes-not-truth b186)
   bind              existing <state>/root.txt disagreeing with --root ->
                     REFUSED (b219; absent bind provisions silently —
                     first contact is a receipt, not a truth, b204 c2)
@@ -31,11 +35,45 @@ omitted --state still prints STATE-DEFAULT <path> and provisions the
 default dir — bootstrap on a fresh box is legitimate, and the discipline
 answer for fleets is to pass the flag at every scheduled invocation.
 Everything else is v2/v2.1 byte-for-byte.
+
+--repair-restore (b224): the worker-side first-responder leg (b223 c8
+measured restores are worker-side and ceremony-free). Opt-in WRITE act.
+Fire condition per file: CONVICT + ATTENTION-FLAG, i.e. the working
+bytes are a previously-SEEN sha that is not the max-seq tip — the pure
+revert class (b213 c1). In that shape HEAD still holds the newer honest
+committed bytes, so `git restore --worktree` heals to the ledger sha
+with zero risk to honest work: an honest in-flight edit produces FRESH
+unseen bytes and reads REPAIR-SKIP-FRESH, never restored. Everything
+else reads a loud N/A or FAIL and stays unhealed:
+
+  REVERT (FLAG)     tracked, HEAD != current  -> git restore; post-repair
+                    re-hash must equal the ledger sha, else REPAIR-FAIL
+  FRESH  (CONVICT,  -> REPAIR-SKIP-FRESH, untouched (honest-edit
+  not FLAG)           protection; a first-sighting convicting byte reads
+                     erasure MATCH on its own pass — record_arrival runs
+                     before classify — so the skip condition is ev != FLAG,
+                     not ev == FRESH; meaning is closed by attestation,
+                     not by the worker, b199/b212)
+  committed wound   HEAD == current != ledger -> REPAIR-N/A-COMMITTED
+                    (the reference itself moved; only a key-side re-mint
+                    heals, b223 c8 — the worker must not pretend)
+  untracked         git ls-files has no entry -> REPAIR-N/A-UNTRACKED
+  not-a-git-root    ls-files stderr names it  -> REPAIR-FAIL, nothing
+                    healed, nothing pretended
+
+Repair heals BYTES, not HISTORY: the arrival ledger is not rewritten
+by the repair (the wound sha stays in first-seen memory — the tombstone
+remembers, b211 r4; a repair that edited its own conviction record
+would be the mirror move, b209 c1). Healed flags do not force exit 1
+(the tick exits 0 self-healed but LOUD — every REPAIR line is an
+attention record in read.log). Unhealed convicts/flags exit 1 as ever.
+Without the flag the tool is byte-for-byte v2.2 (r0 battery cell).
 """
 import argparse
 import hashlib
 import json
 import os
+import subprocess
 import sys
 import time
 
@@ -139,6 +177,11 @@ def classify_tip(rec, sha):
     return "MATCH" if my == mx else "ATTENTION-FLAG"
 
 
+def git(*gargs, cwd):
+    return subprocess.run(["git", "-C", cwd, *gargs],
+                          capture_output=True, text=True)
+
+
 # --- root-mismatch guard (b219) -------------------------------------------
 
 def bind_root(state, root):
@@ -179,6 +222,11 @@ def main():
                     help="refuse to run unless --state is given explicitly "
                          "(b221): default-state provisioning is the b218/b220 "
                          "shadow channel; the refusal writes nothing")
+    ap.add_argument("--repair-restore", action="store_true",
+                    help="opt-in worker-side first-responder leg (b224): "
+                         "heals REVERT-CLASS uncommitted wounds (CONVICT + "
+                         "ATTENTION-FLAG) via git restore --worktree; "
+                         "requires --erasure; a WRITE act, loud in read.log")
     args = ap.parse_args()
 
     root = os.path.abspath(args.root)
@@ -212,6 +260,16 @@ def main():
         return 2
     if args.erasure and args.vault:
         print("REFUSED: --erasure composes with ledger mode only (--vault given)")
+        return 2
+    if args.repair_restore and args.vault:
+        print("REFUSED: --repair-restore composes with ledger mode only "
+              "(--vault given); repair is a write act on the swept store")
+        return 2
+    if args.repair_restore and not args.erasure:
+        print("REFUSED: --repair-restore requires --erasure: the fire "
+              "condition is the tripwire's ATTENTION-FLAG; without the "
+              "arrival ledger a restore is blind and cannot distinguish "
+              "tamper from an honest in-flight edit (b186)")
         return 2
     args.state = state
     os.makedirs(state, exist_ok=True)
@@ -259,6 +317,10 @@ def sweep_ledger(args, files, ledger_path, log_path, tag):
     counts = {"NEW": 0, "MATCH": 0, "CONVICT": 0, "GONE": 0}
     ecounts = {}
     new_entries = dict(entries)
+    healed = set()          # files where repair healed a FLAGged revert
+    repair_counts = {"REPAIR": 0, "REPAIR-SKIP-FRESH": 0,
+                     "REPAIR-N/A-COMMITTED": 0, "REPAIR-N/A-UNTRACKED": 0,
+                     "REPAIR-FAIL": 0}
     for rel in sorted(files):
         cur = sha256(files[rel])
         if rel not in entries:
@@ -273,9 +335,7 @@ def sweep_ledger(args, files, ledger_path, log_path, tag):
                 verdict = "MATCH"
             else:
                 verdict = "CONVICT"
-        counts[verdict] = counts.get(verdict, 0) + 1
-        rows.append((rel, verdict, cur))
-        print(f"FILE {rel} {verdict}")
+        ev = None
         if args.erasure:
             ap = arrival_path(args.state, rel)
             ever = os.path.exists(ap)
@@ -283,9 +343,57 @@ def sweep_ledger(args, files, ledger_path, log_path, tag):
             record_arrival(rec, cur, tag)
             write_arrival(ap, rec)
             ev = "FRESH" if not ever else classify_tip(rec, cur)
+        # --- worker-side first-responder leg (b224), opt-in WRITE act ---
+        repair_row = None
+        if args.repair_restore and verdict == "CONVICT" and not args.accept:
+            if ev == "ATTENTION-FLAG":
+                lf = git("ls-files", "--error-unmatch", "--", rel,
+                         cwd=args.root)
+                if lf.returncode != 0:
+                    if "not a git repository" in lf.stderr:
+                        repair_row = (rel, "REPAIR-FAIL", cur)
+                    else:
+                        repair_row = (rel, "REPAIR-N/A-UNTRACKED", cur)
+                else:
+                    hb = git("show", f"HEAD:{rel}", cwd=args.root)
+                    head_sha = (hashlib.sha256(hb.stdout.encode()).hexdigest()
+                                if hb.returncode == 0 else None)
+                    if head_sha is not None and head_sha == cur:
+                        # the reference itself moved; only a key-side
+                        # re-mint heals (b223 c8) — do not pretend
+                        repair_row = (rel, "REPAIR-N/A-COMMITTED", cur)
+                    else:
+                        rr = git("restore", "--worktree", "--", rel,
+                                 cwd=args.root)
+                        if rr.returncode != 0:
+                            repair_row = (rel, "REPAIR-FAIL", cur)
+                        else:
+                            new = sha256(files[rel])
+                            if new == entries[rel]:
+                                repair_row = (rel, "REPAIR", f"{cur}->{new}")
+                                verdict = "MATCH"  # post-repair re-classify
+                                healed.add(rel)
+                            else:
+                                repair_row = (rel, "REPAIR-FAIL",
+                                              f"{cur}->{new}")
+            elif ev != "ATTENTION-FLAG":
+                # honest in-flight edits produce fresh unseen bytes (a
+                # first-sighting convicting byte reads erasure MATCH on
+                # its own pass — record_arrival precedes classify, b224
+                # battery P2); bytes-not-truth (b186) — the worker does
+                # not restore what it cannot classify as a pure revert
+                repair_row = (rel, "REPAIR-SKIP-FRESH", cur)
+        counts[verdict] = counts.get(verdict, 0) + 1
+        rows.append((rel, verdict, cur))
+        print(f"FILE {rel} {verdict}")
+        if args.erasure:
             ecounts[ev] = ecounts.get(ev, 0) + 1
             erows.append((rel, ev, cur))
             print(f"ERASURE {rel} {ev}")
+        if repair_row:
+            repair_counts[repair_row[1]] += 1
+            rows.append(repair_row)
+            print(f"{repair_row[1]} {rel} {repair_row[2]}")
     for rel in sorted(set(entries) - set(files)):
         counts["GONE"] += 1
         rows.append((rel, "GONE", entries[rel]))
@@ -297,7 +405,17 @@ def sweep_ledger(args, files, ledger_path, log_path, tag):
     write_ledger(ledger_path, new_entries)
     n = len(files)
     flags = ecounts.get("ATTENTION-FLAG", 0)
-    if args.erasure:
+    flags_open = flags - len(healed)
+    if args.erasure and args.repair_restore:
+        summary = (f"SUMMARY files={n} new={counts['NEW']} match={counts['MATCH']} "
+                   f"convict={counts.get('CONVICT', 0)} gone={counts['GONE']} "
+                   f"vault=no mode=ledger+erasure flags={flags} "
+                   f"flags_open={flags_open} "
+                   f"repaired={repair_counts['REPAIR']} "
+                   f"skip={repair_counts['REPAIR-SKIP-FRESH']} "
+                   f"na={repair_counts['REPAIR-N/A-COMMITTED'] + repair_counts['REPAIR-N/A-UNTRACKED']} "
+                   f"fail={repair_counts['REPAIR-FAIL']}")
+    elif args.erasure:
         summary = (f"SUMMARY files={n} new={counts['NEW']} match={counts['MATCH']} "
                    f"convict={counts.get('CONVICT', 0)} gone={counts['GONE']} "
                    f"vault=no mode=ledger+erasure flags={flags}")
@@ -307,7 +425,7 @@ def sweep_ledger(args, files, ledger_path, log_path, tag):
                    f"vault=no mode=ledger")
     print(summary)
     log_lines(log_path, tag, rows, erows, summary)
-    return 1 if (counts.get("CONVICT", 0) or flags) else 0
+    return 1 if (counts.get("CONVICT", 0) or flags_open) else 0
 
 
 def sweep_vault(args, files, tag, log_path):
