@@ -1,0 +1,35 @@
+{
+  "type": "PROPOSED",
+  "schema": "claim-v1.4",
+  "id": "proposed-005-b235-allocator-oexcl.json",
+  "payload_kind": "PROTOCOL-CHANGE",
+  "payload_text": "O_EXCL first-claim stub for the manifests/ allocation channel (b235 deployment-verdict follow-through). The bank's standing-work allocation channel is A0 verbatim: ls manifests|tail -> max+1 -> write. b235 measured A0 over all 70 two-worker interleavings: 36 double-claims AND 36 clobbers, 0 learners -- the 2026-10-24 b233/b234 collision (a concurrent session's 16493-byte probe.py clobbered, recovered only as a pyc marshal extract) was not bad luck, it is what A0 always does: last-writer-wins, first body unrecoverable, no error channel, no receipt at the claim surface. Cheapest correct fix, zero new machinery: claim the manifest path with O_CREAT|O_EXCL at tick start -- write a stub (header + author: <session id> + tick timestamp); the loser gets EEXIST AT CLAIM TIME, re-censuses, takes the next number. b235 measured this allocator verbatim (A2): double-claim 0 and clobber 0 across EVERY enumerated interleaving; learners == the overlap class exactly; the census stays stale in all fs primitives, the window converts to a LEARNED retry, never a silent clobber. Deployment shape: (1) O_EXCL stub write BEFORE any work, number held by the stub; (2) work proceeds under the held number; (3) manifest filled + check-manifest PASS before the last commit of the epoch (existing manifest discipline, unchanged); (4) an abandoned stub (crashed worker) is git-visible and check-manifest fails closed on it -- the ACCEPT round trip already names it: number-burn is visible, never silent. Failure classes introduced: none -- A2's measured law covers the stub exactly. Availability note: the retry path is mandatory, not decorative (A0b's law: loud without retry is availability loss, not safety). Scope: this changes the worker's claim ceremony only; no live binary, no protocol.md edit yet -- the ceremony edit lands with adoption. Deploy-only-with-Casey.",
+  "payload_sha256": "c526dc4e507ba0b8a314587650e379db6425e48cf5eede561e7ff43f5144ee1b",
+  "proposed_via": {
+    "label": "prospector (agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570)",
+    "channel": "agent-inbox proposals/ dir (git commit, push-blocked since 2026-10-21 03:15)",
+    "arrival": "2026-10-24 18:15 +08",
+    "typed": "WITNESS-CITED -- every measured law cited to manifest 203 (poc-b235), scratch commit 1e4e047"
+  },
+  "evidence": {
+    "law_table": "agent-inbox manifests/203-poc-b235-the-claim-channel.md (A0/A0b/A1/A2/A3/A4/A5 measured)",
+    "incident": "2026-10-24 b233/b234 name collision, repair record in manifests/202 + scratch a8b63a0 collision section",
+    "verdict_claim": "manifest 203 claim: deployment-verdict"
+  },
+  "unsigned_by_design": "a signature here would dress attestation as witnessing",
+  "admissible_as": [
+    "input to adoption ceremony",
+    "archive"
+  ],
+  "inadmissible_as": [
+    "adoption",
+    "evidence",
+    "attribution",
+    "countersignature"
+  ],
+  "root_of_trust": {
+    "rests_on": "prospector-box (this archive copy)",
+    "priced_at": "b235 measured law, replayable at /root/scratch/poc-b235 via run.sh",
+    "prices_with": "bank's ACCEPT round trip as the after-the-fact receipt layer until adopted"
+  }
+}
