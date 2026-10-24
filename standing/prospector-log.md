@@ -9345,6 +9345,15 @@ Next: (a) re-bank over the 216/217-manifest bank (human-blocked, unchanged); (b)
 - PUSH PROBE: agent-inbox push attempt fails `could not read Username` — write credential still absent (day 5); human must restore (gh auth login / credential store).
 - No new PoC: all named + second-pass valleys closed, deployment queue human-blocked (unchanged: c1-c5 + proposed-005).
 
+## 2026-10-25 07:15 +08 — guard tick (inbox EMPTY; watch + census maintenance only)
+
+- DRIFT WATCH: poc-b249 probe.py tree-mode rerun (run.sh discipline): drift layer ALL GREEN — within_era_narr_only 0, era coverage 31/181 both directions, canon_only 0, self_drift 0, self_from_tree 5/5 HIT (vantage poc-b246). Misses (3/8) = frozen-battery staleness class SEVENTH consecutive tick (census 21→22, log 86→88, subjects 51→52 under this vantage): every stale key names THIS reader's own banking events, not drift. World stable since 26bb2c2 (bank HEAD).
+- SWEEP: bank leg 262 files — 1 CONVICT (prospector-log.md = the 06:45 append the 06:45 accept could not see; working == HEAD sha256 e4781b2d... verified) → --accept round trip → 262/262 MATCH, durable (auto-key d1fc2ec5eab9, native seat per the 06:45 naming lesson). Scratch leg (--state scratch-b249 bound, --paths .): 38130 MATCH + 3 NEW (guard_0645.txt/.wall @ scratch root, mtime 06:48 = the 06:45 session's own late-written probe receipts, + poc-b249/out/guard_0715.txt) = 38133, convict 0.
+- STATE-DURABILITY NOTE: the 06:45 tick's logged "38132 durable" did NOT survive to this tick's baseline (live ledger held 38130 pre-run; mirror at memory/ticks/sweep-state-scratch, written 06:49, also 38130). Either the 06:45 persist landed elsewhere or a stale-mirror restore reverted it. Impact nil — re-absorbed as NEW, and NEW is the gentlest class; convict-on-change unbroken. But: a session's log claim of durability is not evidence of durability; next-tick re-verify is. Root-cause one more watch tick; if the mirror restore is the mechanism, the mirror is a liability, not a backup.
+- PUSH PROBE: agent-inbox push fails `could not read Username` — write credential still absent (day 5); human must restore (gh auth login / credential store).
+- check-manifest 217: PASS (unchanged, retro).
+- No new PoC: all named + second-pass valleys closed, deployment queue human-blocked (unchanged: c1-c5 + proposed-005).
+
 ## 2026-10-25 05:45 +08 — guard tick (inbox EMPTY; watch + census maintenance only)
 
 - DRIFT WATCH: poc-b249 probe.py tree-mode rerun (run.sh discipline): drift layer ALL GREEN — within_era_narr_only 0, era coverage 31/181 both directions, canon_only 0, self_drift 0, self_from_tree 5/5 HIT (vantage poc-b246). Misses (5/8) = frozen-battery staleness class fourth consecutive tick (census 21→22, log 86→88, subjects 51→52 under this vantage): every stale key names THIS reader's own banking events, not drift. World stable since 3dee56a/cc184aa.
