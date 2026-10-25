@@ -9459,3 +9459,15 @@ Next: (a) re-bank over the 216/217-manifest bank (human-blocked, unchanged); (b)
 - PUSH PROBE: agent-inbox push fails `could not read Username` — write credential still absent (day 5); human must restore (gh auth login / credential store).
 - check-manifest 217: PASS (unchanged, retro).
 - No new PoC: all named + second-pass valleys closed, deployment queue human-blocked (unchanged: c1-c5 + proposed-005). Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+
+## 2026-10-25 13:15 +08 — guard tick (inbox EMPTY; watch + census maintenance only)
+
+- DRIFT WATCH: poc-b249 probe.py tree-mode rerun (run.sh discipline): drift layer ALL GREEN — within_era_narr_only 0, era coverage 31/181 both directions, canon_only 0, self_drift 0, self_from_tree 5/5 HIT (vantage poc-b246). Misses (3/8) = frozen-battery staleness class NINETEENTH consecutive tick (census 21->22, log 86->88, subjects 51->52 under this vantage): every stale key names THIS reader's own banking events, not drift. World stable since e6102e6 (bank HEAD).
+- SWEEP: bank leg (state d1fc2ec5eab9 bound, native seat) 262 files — 1 CONVICT (prospector-log.md = the 12:45 append; working == HEAD sha256 c3385fa9... verified, tree clean pre-append) -> --accept round trip -> 262/262 MATCH, durable. Scratch leg (superrepo root, --state scratch-b249 bound, --paths .): 38155 MATCH + 2 NEW (guard_1315.txt/.wall written pre-sweep this tick, sha256 177b76f8/a3c88243) + 0 convict -> 38157; guard_1245 hash continuity vs 12:45 ledger verified (77f65f3c/0bd3d4d5) — ninth consecutive verified link in the cross-tick receipt attestation chain.
+- PUSH PROBE: agent-inbox push fails `could not read Username` — write credential still absent (day 5); human must restore (gh auth login / credential store).
+- check-manifest 217: PASS (unchanged, retro).
+- No new PoC: all named + second-pass valleys closed, deployment queue human-blocked (unchanged: c1-c5 + proposed-005). Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+
+## 2026-10-25 13:15 +08 — append-repair note (edit-tool mishap caught pre-commit)
+
+- While appending the 13:15 entry, the edit tool matched a repeated trailing boilerplate block and swallowed the 12:45 header line; the orphaned 12:45 body landed after the 13:15 entry with a dangling fragment. Caught by header census grep (12:45 missing from the tail) and repaired same-tick: 12:45 body re-headed and re-ordered before 13:15, fragment removed, no other entries touched. Lesson reinforced: boilerplate tails repeat across entries — anchor edits on the drift bullet (unique ordinal per tick), never on the closing Witness line. Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
