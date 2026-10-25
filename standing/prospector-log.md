@@ -9386,3 +9386,11 @@ Next: (a) re-bank over the 216/217-manifest bank (human-blocked, unchanged); (b)
 - PUSH PROBE: agent-inbox push fails `could not read Username` — write credential still absent (day 5); human must restore (gh auth login / credential store).
 - check-manifest 217: PASS (unchanged, retro).
 - No new PoC: all named + second-pass valleys closed, deployment queue human-blocked (unchanged: c1-c5 + proposed-005).
+
+## 2026-10-25 08:45 +08 — guard tick (inbox EMPTY; watch + census maintenance only)
+
+- DRIFT WATCH: poc-b249 probe.py tree-mode rerun (run.sh discipline): drift layer ALL GREEN — within_era_narr_only 0, era coverage 31/181 both directions, canon_only 0, self_drift 0, self_from_tree 5/5 HIT (vantage poc-b246). Misses (3/8) = frozen-battery staleness class TENTH consecutive tick (census 21→22, log 86→88, subjects 51→52 under this vantage): every stale key names THIS reader's own banking events, not drift. World stable since 3c7b403 (bank HEAD).
+- SWEEP: bank leg (auto-key d1fc2ec5eab9, native seat) 262 files — 1 CONVICT (prospector-log.md = the 08:15 append; working == HEAD sha256 8d587b7f... verified, tree clean pre-append) → --accept round trip → 262/262 MATCH, durable. Scratch leg (--state scratch-b249 bound, --paths .) INCREMENTAL: 38135 MATCH + 2 NEW (poc-b249/out/guard_0815.txt/.wall = the 08:15 tick's own probe receipts, banked post-sweep as designed) + 0 convict; this tick's guard_0845 receipts written post-sweep, to be banked next tick.
+- PUSH PROBE: agent-inbox push fails `could not read Username` — write credential still absent (day 5); human must restore (gh auth login / credential store).
+- check-manifest 217: PASS (unchanged, retro).
+- No new PoC: all named + second-pass valleys closed, deployment queue human-blocked (unchanged: c1-c5 + proposed-005). Witness: this session.
