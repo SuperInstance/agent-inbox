@@ -9451,3 +9451,11 @@ Next: (a) re-bank over the 216/217-manifest bank (human-blocked, unchanged); (b)
 - PUSH PROBE: agent-inbox push fails `could not read Username` — write credential still absent (day 5); human must restore (gh auth login / credential store).
 - check-manifest 217: PASS (unchanged, retro).
 - No new PoC: all named + second-pass valleys closed, deployment queue human-blocked (unchanged: c1-c5 + proposed-005). Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+
+## 2026-10-25 12:45 +08 — guard tick (inbox EMPTY; watch + census maintenance only)
+
+- DRIFT WATCH: poc-b249 probe.py tree-mode rerun (run.sh discipline): drift layer ALL GREEN — within_era_narr_only 0, era coverage 31/181 both directions, canon_only 0, self_drift 0, self_from_tree 5/5 HIT (vantage poc-b246). Misses (3/8) = frozen-battery staleness class EIGHTEENTH consecutive tick (census 21->22, log 86->88, subjects 51->52 under this vantage): every stale key names THIS reader's own banking events, not drift. World stable since caa473b (bank HEAD).
+- SWEEP: bank leg (state d1fc2ec5eab9 bound, native seat) 262 files — 1 CONVICT (prospector-log.md = the 12:15 append; working == HEAD sha256 156689f0... verified, tree clean pre-append) -> --accept round trip -> 262/262 MATCH, durable. Scratch leg (superrepo root, --state scratch-b249 bound, --paths .): 38151 MATCH + 4 NEW (guard_1245.txt/.wall written pre-sweep this tick + guard_0915.txt/.wall stale backfill from an unbanked earlier tick, all banked same-tick) + 0 convict -> 38155; guard_1215 hash continuity vs 12:15 ledger verified (c2b24bd6/253d7a48) — eighth consecutive verified link in the cross-tick receipt attestation chain.
+- PUSH PROBE: agent-inbox push fails `could not read Username` — write credential still absent (day 5); human must restore (gh auth login / credential store).
+- check-manifest 217: PASS (unchanged, retro).
+- No new PoC: all named + second-pass valleys closed, deployment queue human-blocked (unchanged: c1-c5 + proposed-005). Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
