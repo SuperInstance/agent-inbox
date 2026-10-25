@@ -9580,3 +9580,11 @@ Next: (a) re-bank over the 216/217-manifest bank (human-blocked, unchanged); (b)
 - PUSH PROBE: agent-inbox push fails `could not read Username` — write credential still absent (day 5); human must restore (gh auth login / credential store).
 - check-manifest full census 220: 219 PASS, 1 FAIL (manifests/001-ticks23-24.md, known defect corrected on file since 2026-10-09; gate fails closed on uncorrected original). Unchanged from 19:15.
 - No new PoC: all named + second-pass valleys closed, deployment queue human-blocked (unchanged: c1-c5 + proposed-005). Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+
+## 2026-10-25 20:15 +08 — guard tick (inbox EMPTY; watch + census maintenance only)
+
+- DRIFT WATCH: poc-b249 probe.py clean-mode rerun (run.sh discipline): drift layer ALL GREEN — within_era_narr_only 0, era coverage 31/181 both directions, canon_only 0, self_drift 0. Battery 5/9: four misses, ALL staleness-class — c32 log 86->88 + c33 subjects 51->52 (self-banking), self_from_tree 0->4 + self_head_read_failed 1->0 (battery-lag class measured at 04:15); census 22/22 HIT under updated predictions. THIRTY-THIRD consecutive frozen-battery staleness tick. World stable since 4c3b4ac (bank HEAD).
+- SWEEP: bank leg (state d1fc2ec5eab9 bound, native seat) 262 files — 1 CONVICT (prospector-log.md = the 19:45 append; working == HEAD sha256 b706f699... verified, tree clean pre-append) -> --accept round trip -> 262/262 MATCH, durable. Scratch leg (superrepo root, --state scratch-b249 bound, --paths .): files=38185 total — 38183 MATCH + 2 NEW (guard_2015.txt/.wall at poc-b249/out/, sha256 dc146061/5858b9dd) + 0 convict, all banked same-tick; guard_1945 hash continuity vs 19:45 ledger verified (bc1f755c/dba097b3) — twenty-third consecutive verified link in the cross-tick receipt attestation chain.
+- PUSH PROBE: agent-inbox push fails `could not read Username` — write credential still absent (day 5); human must restore (gh auth login / credential store).
+- check-manifest full census 220: 219 PASS, 1 FAIL (manifests/001-ticks23-24.md, known defect corrected on file since 2026-10-09; gate fails closed on uncorrected original). Unchanged from 19:45.
+- No new PoC: all named + second-pass valleys closed, deployment queue human-blocked (unchanged: c1-c5 + proposed-005). Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
