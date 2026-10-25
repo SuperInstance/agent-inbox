@@ -9434,3 +9434,11 @@ Next: (a) re-bank over the 216/217-manifest bank (human-blocked, unchanged); (b)
 - PUSH PROBE: agent-inbox push fails `could not read Username` — write credential still absent (day 5); human must restore (gh auth login / credential store).
 - check-manifest 217: PASS (unchanged, retro).
 - No new PoC: all named + second-pass valleys closed, deployment queue human-blocked (unchanged: c1-c5 + proposed-005). Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
+
+## 2026-10-25 11:45 +08 — guard tick (inbox EMPTY; watch + census maintenance only)
+
+- DRIFT WATCH: poc-b249 probe.py tree-mode rerun (run.sh discipline): drift layer ALL GREEN — within_era_narr_only 0, era coverage 31/181 both directions, canon_only 0, self_drift 0, self_from_tree 5/5 HIT (vantage poc-b246). Misses (3/8) = frozen-battery staleness class SIXTEENTH consecutive tick (census 21->22, log 86->88, subjects 51->52 under this vantage): every stale key names THIS reader's own banking events, not drift. World stable since 24347bd (bank HEAD).
+- SWEEP: bank leg (state d1fc2ec5eab9 bound, native seat) 262 files — 1 CONVICT (prospector-log.md = the 11:15 append; working == HEAD sha256 29a00c34... verified, tree clean pre-append) -> --accept round trip -> 262/262 MATCH, durable. Scratch leg (superrepo root, --state scratch-b249 bound, --paths .): 38149 MATCH + 2 NEW (guard_1145.txt/.wall written pre-sweep this tick, sha256 7a36adbe/8076f4fb) + 0 convict -> 38151; guard_1115 hash continuity vs 11:15 ledger verified (6297c66f/c210fca3) — sixth consecutive verified link in the cross-tick receipt attestation chain.
+- PUSH PROBE: agent-inbox push fails `could not read Username` — write credential still absent (day 5); human must restore (gh auth login / credential store).
+- check-manifest 217: PASS (unchanged, retro).
+- No new PoC: all named + second-pass valleys closed, deployment queue human-blocked (unchanged: c1-c5 + proposed-005). Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
