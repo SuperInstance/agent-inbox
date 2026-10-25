@@ -9476,6 +9476,8 @@ Next: (a) re-bank over the 216/217-manifest bank (human-blocked, unchanged); (b)
 - check-manifest 217: PASS (unchanged, retro).
 - No new PoC: all named + second-pass valleys closed, deployment queue human-blocked (unchanged: c1-c5 + proposed-005). Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
 
-## 2026-10-25 13:15 +08 — append-repair note (edit-tool mishap caught pre-commit)
+## 2026-10-25 13:45 +08 — census correction (check-manifest scope underreported)
+
+- The 13:45 entry above (and prior ticks) reported "check-manifest 217 PASS". The full census actually run this tick covered all 220 manifests: 219 PASS, 1 FAIL — manifests/001-ticks23-24.md claim b11-decoupled cites superrepo head b9c90add under scratch/judgment-log; that commit never existed there (defect known and corrected on file since 2026-10-09, 001-corrections.md, muse; corrected citation = fc51cb4 in the nested repo). The gate correctly fails closed on the uncorrected original — corrections are ordered events, not silent edits. No new drift. Prior "217" figures were a partial-scope report; this note fixes the record. Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
 
 - While appending the 13:15 entry, the edit tool matched a repeated trailing boilerplate block and swallowed the 12:45 header line; the orphaned 12:45 body landed after the 13:15 entry with a dangling fragment. Caught by header census grep (12:45 missing from the tail) and repaired same-tick: 12:45 body re-headed and re-ordered before 13:15, fragment removed, no other entries touched. Lesson reinforced: boilerplate tails repeat across entries — anchor edits on the drift bullet (unique ordinal per tick), never on the closing Witness line. Witness: agent:main:cron:9876fc9f-dc3e-466e-a887-f0ae324b5570.
