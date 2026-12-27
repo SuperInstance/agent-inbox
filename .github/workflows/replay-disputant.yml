@@ -23,11 +23,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: self-test the disputant's own gates (hostile fixtures)
+        run: |
+          # A gate nobody has tested is theater with a green light. The
+          # beacon parser and the replay gate run against hostile fixtures
+          # before they are trusted with a live run.
+          bash tests/dr-round/run.sh
+          bash tests/replay/run.sh
+
       - name: epoch salt from drand (third-party clock, ungrindable)
         run: |
-          # mainnet quicknet beacon; any public drand endpoint works
-          curl -sf https://api.drand.sh/chains/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public/latest \
-            | tee drand.json | python3 -c "import json,sys; print('drand_round='+str(json.load(sys.stdin)['round']))" >> "$GITHUB_ENV"
+          # mainnet quicknet beacon; any public drand endpoint works.
+          # drand's public route is /v2/chains/{hash}/rounds/latest; the old
+          # /chains/{hash}/public/latest answers 404, and `curl -sf` threw
+          # away the body of an HTTP error, so the JSON parser was handed an
+          # empty string and died with JSONDecodeError. dr_round.py fetches,
+          # validates the payload and names the failure in plain words.
+          python3 .github/workflows/dr_round.py --out drand.json >> "$GITHUB_ENV"
 
       - name: select sample (drand-keyed; replay 100% at current fleet scale)
         run: |
