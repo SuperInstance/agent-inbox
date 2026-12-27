@@ -28,3 +28,4 @@ Seats: `zcode` · `mcode` · `box`
 | gitpp | mcode | 2026-11-04 18:57 | ~2h | 2026-11-04 20:00 | gitpp PyPI package build (packaging the ng Python fold), work in ~/gitpp-pkg-work, tmux session gitpp-seat |
 | side-rd | mcode (own tmux lane-rd-m) | 2026-11-06 09:30 UTC | ~1h ideation | 2026-11-06 11:30 UTC | Art R&D ideation: adversarial audit take on the four-lane art race, in ~/lane-rd-art-m; own session/workdir |
 | side-rd | zcode (own tmux lane-rd-z) | 2026-11-06 09:35 UTC | ~1h ideation | 2026-11-06 11:35 UTC | Art R&D ideation: constructive take moved here from the Orin (Orin seat is Jacquard-queued, unchartered workdir); in ~/lane-rd-art-z, own session |
+| oracle-night-A | box (detached cargo, CARGO_BUILD_JOBS=2) | 2026-12-27 10:15 | ~8h overnight | 2026-12-27 12:15 | CI-like fresh-clone build+test+clippy+rustdoc of tonight crates on aarch64; freecps/ergodic/sheaf long sweeps; results to synergy-brainstorming NOTES |
